@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天線原理深度導讀手冊 (Lecture 1: Antenna Fundamentals)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: rgba(22, 31, 48, 0.7);
+            --bg-card-hover: rgba(30, 41, 59, 0.9);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(56, 189, 248, 0.3);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --color-primary: #38bdf8; /* Aurora Blue */
+            --color-secondary: #a855f7; /* Electric Purple */
+            --color-accent: #34d399; /* Emerald Green */
+            --color-warning: #fbbf24; /* Amber */
+            
+            --gradient-accent: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+            --font-outfit: 'Outfit', 'Noto Sans TC', sans-serif;
+            --font-inter: 'Inter', 'Noto Sans TC', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.1) transparent;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: var(--font-inter);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 320px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.05) 0%, transparent 100%);
+        }
+
+        .sidebar-title {
+            font-family: var(--font-outfit);
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .progress-container {
+            margin-top: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 1.88%; /* 1 of 53 pages unlocked */
+            background: var(--gradient-accent);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .page-list {
+            list-style: none;
+            overflow-y: auto;
+            flex-grow: 1;
+            padding: 16px;
+        }
+
+        .page-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            font-size: 0.85rem;
+        }
+
+        .page-item.unlocked {
+            background-color: rgba(56, 189, 248, 0.05);
+            border-color: rgba(56, 189, 248, 0.15);
+            color: var(--text-primary);
+        }
+
+        .page-item.unlocked:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+            border-color: var(--color-primary);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+        }
+
+        .page-item.active {
+            background: var(--gradient-accent);
+            color: white;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .page-item.active .page-meta {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .page-item.locked {
+            color: var(--text-muted);
+            cursor: not-allowed;
+            background-color: transparent;
+        }
+
+        .page-item.locked:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--text-secondary);
+        }
+
+        .page-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-num {
+            font-family: var(--font-outfit);
+            font-weight: 600;
+            width: 24px;
+        }
+
+        .page-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+
+        .page-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            margin-left: 320px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+            transition: all 0.3s ease;
+        }
+
+        .header-section {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--color-primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .main-title {
+            font-family: var(--font-outfit);
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .main-title span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-description {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        /* Slide Preview Box */
+        .slide-preview-container {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-premium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-preview-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-accent);
+        }
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 12px;
+        }
+
+        .slide-header-title {
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Slide Simulation Card */
+        .slide-sim-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            padding: 40px;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
+        }
+
+        /* Page-specific Slide Simulations */
+        .slide-sim-page-1 {
+            background: linear-gradient(135deg, #0f172a 30%, #1e1b4b 100%);
+            text-align: center;
+            justify-content: space-between;
+            padding: 30px;
+        }
+
+        .slide-sim-page-1 .logo-area {
+            font-family: var(--font-outfit);
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 4px;
+            align-self: flex-start;
+        }
+
+        .slide-sim-page-1 .main-subject {
+            margin: auto 0;
+        }
+
+        .slide-sim-page-1 h1 {
+            font-family: var(--font-outfit);
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .slide-sim-page-1 h2 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .slide-sim-page-1 .author-info {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: right;
+            align-self: flex-end;
+            line-height: 1.5;
+        }
+
+        .slide-sim-page-1 .univ {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Deep Interpretation Cards */
+        .section-title {
+            font-family: var(--font-outfit);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .section-title i {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 960px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.03) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            background-color: var(--bg-card-hover);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-accent-border {
+            position: relative;
+        }
+
+        .card-accent-border::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-accent);
+        }
+
+        .card-title {
+            font-family: var(--font-outfit);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+
+        .card-title i {
+            color: var(--color-primary);
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card-text p {
+            margin-bottom: 12px;
+        }
+
+        .card-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-text {
+            color: var(--text-primary);
+            font-weight: 600;
+            background: linear-gradient(120deg, rgba(56, 189, 248, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Callout Box */
+        .callout {
+            background-color: rgba(251, 191, 36, 0.05);
+            border-left: 4px solid var(--color-warning);
+            border-radius: 0 12px 12px 0;
+            padding: 16px 20px;
+            margin: 24px 0;
+        }
+
+        .callout-title {
+            font-family: var(--font-outfit);
+            font-weight: 600;
+            color: var(--color-warning);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .callout-content {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Tech Spec List */
+        .spec-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .spec-item i {
+            color: var(--color-accent);
+            margin-top: 4px;
+        }
+
+        .spec-item strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        /* Toast Styling for Locked Chapters */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(17, 24, 39, 0.95);
+            border: 1px solid var(--color-primary);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(150%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        .toast i.lock-icon {
+            color: var(--color-secondary);
+            font-size: 1.25rem;
+        }
+
+        .toast-content {
+            font-size: 0.9rem;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-family: var(--font-outfit);
+            margin-bottom: 2px;
+        }
+
+        .toast-sub {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <span>天線學科深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">電子工程師專業學習計畫</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>課程解鎖進度</span>
+                    <strong>1 / 53 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+        
+        <ul class="page-list">
+            <!-- Unlocked Page 1 -->
+            <li class="page-item unlocked active" onclick="loadPage(1)">
+                <div class="page-info">
+                    <span class="page-num">01</span>
+                    <span class="page-title">天線基礎封面導讀</span>
+                </div>
+                <span class="page-meta">研讀中</span>
+            </li>
+            
+            <!-- Generate remaining pages as locked initially to create gamified progression -->
+            <!-- Scripted at bottom for compactness, but let's hardcode some key landmarks to look highly polished -->
+            <script>
+                const landmarks = {
+                    2: "課程大綱與經典文獻",
+                    3: "第一章課程目錄導覽",
+                    4: "1.1 收發器系統架構",
+                    5: "天線的定義：生物與電磁",
+                    6: "典型微波通訊系統架構",
+                    7: "微波射頻電路系統符號",
+                    8: "雙向收發器電路板實務",
+                    10: "TX 基頻訊號編碼 (1/3)",
+                    13: "數位調變的物理本質 (1/2)",
+                    14: "ASK/PSK/FSK/QAM 調變",
+                    18: "調變方案評估與 SNR",
+                    20: "射頻中頻放大器 (IF Amp)",
+                    21: "本地振盪器 (LO) 的負阻本質",
+                    23: "混頻器 (Mixer) 的非線性乘法",
+                    24: "射頻濾波器與諧波抑制",
+                    26: "功率放大器 (PA) 效率指標",
+                    27: "發射天線：電磁波的誕生",
+                    28: "無線電磁傳播與多路徑衰落",
+                    29: "雙徑傳播衰落數學推導 (1/4)",
+                    33: "接收天線：等效電路與動生電動勢",
+                    35: "低噪聲放大器 (LNA) 與噪聲係數",
+                    39: "1.2 天線是如何工作的？",
+                    40: "過渡結構：傳輸線與自由空間",
+                    41: "不產生輻射的電磁物理場場景",
+                    43: "動態時變場：輻射的誕生",
+                    45: "雙極天線上的電荷加速運動",
+                    47: "時變電磁線切離物理動態過程",
+                    51: "天線場區：反應近場/輻射近場/遠場",
+                    52: "1.3 天線關鍵電路與輻射參數",
+                    53: "阻抗/反射損耗/VSWR/增益/極化"
+                };
+
+                for(let i = 2; i <= 53; i++) {
+                    let title = landmarks[i] || `第 ${i} 頁：課程研討`;
+                    document.write(`
+                        <li class="page-item locked" onclick="showLockedMessage(${i}, '${title}')">
+                            <div class="page-info">
+                                <span class="page-num">${String(i).padStart(2, '0')}</span>
+                                <span class="page-title">${title}</span>
+                            </div>
+                            <span class="page-meta"><i class="fa-solid fa-lock"></i></span>
+                        </li>
+                    `);
+                }
+            </script>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="header-section">
+            <div class="badge">
+                <i class="fa-solid fa-unlock-keyhole"></i> 當前研讀章節：第一頁 (Page 01)
+            </div>
+            <h1 class="main-title">Lecture 1: <span>Antenna Fundamentals</span></h1>
+            <p class="main-description">
+                本章是天線學科的起航點。我們將以「國立臺北科技大學電子工程系陳彥升教授」在 2022 年春季開設的《天線》課程講義為藍本，針對每一頁的學術投影片進行極具深度的電子工程實務導讀。
+            </p>
+        </div>
+
+        <!-- Slide Preview -->
+        <div class="slide-preview-container">
+            <div class="slide-header">
+                <span class="slide-header-title">
+                    <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                </span>
+                <span>Page 1 of 53</span>
+            </div>
+            
+            <div class="slide-sim-card slide-sim-page-1">
+                <div class="logo-area">TAIPEI TECH</div>
+                <div class="main-subject">
+                    <h1>Lecture 1</h1>
+                    <h2>Antenna Fundamentals</h2>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem; font-weight: 500; font-family: var(--font-outfit);">天線 Antennas</p>
+                </div>
+                <div class="author-info">
+                    <strong>Dr. Yen-Sheng Chen</strong><br>
+                    <span>Spring 2022</span><br>
+                    <span class="univ">Electronic Engineering, Taipei Tech.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Interpretation Section -->
+        <div class="section-container">
+            <h2 class="section-title">
+                <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+            </h2>
+
+            <div class="grid-2">
+                <!-- Card 1 -->
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>1. 導言：為什麼天線是射頻系統的「最後一塊聖地」？</span>
+                    </div>
+                    <div class="card-text">
+                        <p>
+                            作為一名電子工程師，你可能非常熟悉數位晶片（SoC）、FPGA 的開發，或者類比前端的運算放大器設計。在過去數十年中，半導體製程嚴格遵循莫爾定律，將處理器、基頻模組（Baseband）、甚至是絕大多數的主被動高頻射頻元件（如 LNA, Mixer, LO 等）全部整合到了<span class="highlight-text">單一矽晶片</span>上（單片微波積體電路，MMIC）。
+                        </p>
+                        <p>
+                            然而，<strong style="color: var(--text-primary);">天線（Antenna）卻是那個唯一的例外</strong>。正如講義後續第 8 頁所指出的：<em>"Except for the antenna, all the components in a transceiver can be made easily on a single chip."</em>
+                        </p>
+                        <p>
+                            這是因為天線的物理尺寸與其工作的<span class="highlight-text">電磁波波長 ($\lambda$)</span> 具有不可分割的物理依存關係。天線本質上是一個將「導行波（Guided Wave）」與「自由空間輻射波（Free-space Wave）」進行相互轉換的<strong style="color: var(--color-primary);">過渡結構（Transitional Structure）</strong>。如果將天線無限縮小，將會導致其輻射效率斷崖式下跌。因此，天線的設計不僅僅是電路設計，更是結合了**空間電磁場、材料物理與微波工程**的綜合立體藝術。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-map"></i>
+                        <span>2. 天線學科的知識地圖與學習心法</span>
+                    </div>
+                    <div class="card-text">
+                        <p>
+                            陳彥升教授這門《天線》課程的規畫非常嚴謹且貼合工程實務。要徹底掌握天線，我們必須將知識版圖劃分為兩大支柱：
+                        </p>
+                        <ul class="spec-list">
+                            <li class="spec-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <div>
+                                    <strong>電路參數（Circuit Parameters）：</strong>
+                                    研究天線作為射頻電路負載時的表現。包含**輸入阻抗（Input Impedance $Z_{in}$）**、**反射損耗（Return Loss）**、**電壓駐波比（VSWR）**。核心目的是確保發射機的功率能夠**最大化地傳輸到天線**而不被反射回來（阻抗匹配理論）。
+                                </div>
+                            </li>
+                            <li class="spec-item">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <div>
+                                    <strong>輻射參數（Radiation Parameters）：</strong>
+                                    研究電磁波進入空間後的表現。包含**輻射方向圖（Radiation Pattern）**、**方向性（Directivity）**、**增益（Gain）**與**極化（Polarization）**。核心目的是確保能量往**正確的空間方向與角度**輻射，並與接收端的天線達成空間極化匹配。
+                                </div>
+                            </li>
+                        </ul>
+                        <p style="margin-top: 12px;">
+                            <strong>AI 導師的學習建議：</strong>不要死記硬背公式。要從**時變電磁場的物理圖像**（如電荷在導體末端反彈、電場線切離）去理解天線的輻射行為。本導讀將在後續章節為你鋪設直觀的物理圖像與嚴密的數學推導。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Callout for Reference Textbooks -->
+            <div class="card" style="margin-bottom: 40px;">
+                <div class="card-title" style="color: var(--color-primary);">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>3. 經典文獻解讀：天線工程師的案頭書 (Ref: Page 2)</span>
+                </div>
+                <div class="card-text">
+                    <p>
+                        講義第二頁列出了天線領域最權威的四本參考書，作為電子工程師，以下為你進行這四本書的「工程實務定位點評」，這能幫助你後續查閱文獻時有的放矢：
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px;">
+                        <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                            <h4 style="color: white; margin-bottom: 8px; font-family: var(--font-outfit); font-size: 0.95rem;">
+                                <span style="color: var(--color-accent); font-weight: 700;">[書目 1]</span> Antennas: For All Applications (John Kraus)
+                            </h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                                <strong>定位：天線領域的「聖經」</strong>。作者 John Kraus 是螺旋天線（Helical Antenna）的發明者。本書最大的特色是具有**極強的物理直覺與圖像解釋**，公式推導的物理意義極其清晰。對於建立天線的物理圖像（Intuition）是無可替代的首選。
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                            <h4 style="color: white; margin-bottom: 8px; font-family: var(--font-outfit); font-size: 0.95rem;">
+                                <span style="color: var(--color-accent); font-weight: 700;">[書目 3]</span> Microwave Engineering (David M. Pozar)
+                            </h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                                <strong>定位：微波工程的絕對權威</strong>。嚴格來說這不是一本專門講天線的書，而是講**微波主被動電路、傳輸線理論與阻抗匹配**。如果你要為天線設計微波匹配網絡、微帶線過渡（Microstrip Transition）或是研討 S 參數，這本書是全球公認寫得最嚴密、最適合工程師推公式的參考書。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px;">
+                        <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                            <h4 style="color: white; margin-bottom: 8px; font-family: var(--font-outfit); font-size: 0.95rem;">
+                                <span style="color: var(--color-accent); font-weight: 700;">[書目 2]</span> Antennas and Propagation (Simon Saunders)
+                            </h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                                <strong>定位：天線與信道傳播的實務指南</strong>。這本書不僅關注天線本身的結構，更偏重於**電磁波在實際環境（如城市、室內、行動通訊信道）中的傳播特型**。對於設計蜂巢式網路（Cellular Network）或需要解決多路徑衰落（Multipath Fading，如講義第 28 頁起）的系統級射頻工程師非常實用。
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                            <h4 style="color: white; margin-bottom: 8px; font-family: var(--font-outfit); font-size: 0.95rem;">
+                                <span style="color: var(--color-accent); font-weight: 700;">[書目 4]</span> RF and Microwave Wireless Systems (Kai Chang)
+                            </h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">
+                                <strong>定位：射頻系統級架構全書</strong>。張楷（Kai Chang）教授是微波元件與系統領域的名家。這本書從**系統級的角度**，將天線、收發器、混頻器、調變解調方案整合在一起討論。如果你想從電子工程師晉升為**射頻系統架構師（RF System Architect）**，理解整個收發鏈路（Link Budget）的平衡，本書是絕佳的橋樑。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Callout for Reflection -->
+            <div class="callout">
+                <div class="callout-title">
+                    <i class="fa-solid fa-lightbulb"></i> 工程師第一課思考題
+                </div>
+                <div class="callout-content">
+                    當我們設計一個工作在 $2.4\text{ GHz}$（WiFi 頻段）的偶極天線（Dipole Antenna）時，如果我們為了節省 PCB 空間，將天線長度壓縮到小於 $\lambda/10$，在電路匹配網絡上我們會遇到什麼樣的挑戰？這對天線的輻射效率（Radiation Efficiency）又會有什麼致命影響？（提示：可以從電阻與電抗隨尺寸縮減的變化趨勢思考）。
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Locked Toast Warning -->
+    <div class="toast" id="lockToast">
+        <i class="fa-solid fa-circle-exclamation lock-icon"></i>
+        <div class="toast-content">
+            <div class="toast-title" id="toastTitle">章節鎖定中 🔒</div>
+            <div class="toast-sub" id="toastSub">請與 Antigravity 對話解鎖該頁面的天線知識！</div>
+        </div>
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        function loadPage(pageNum) {
+            // Function to handle switching pages if multiple are unlocked.
+            // Currently only page 1 is active.
+            console.log("Loading unlocked page " + pageNum);
+        }
+
+        function showLockedMessage(pageNum, pageTitle) {
+            const toast = document.getElementById('lockToast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastSub = document.getElementById('toastSub');
+            
+            toastTitle.innerText = `第 ${pageNum} 頁尚未解鎖 🔒`;
+            toastSub.innerText = `請在對話中輸入：「我們來討論第 ${pageNum} 頁 (${pageTitle})」以解鎖深度導讀！`;
+            
+            toast.classList.add('show');
+            
+            // Auto hide
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遠場麥克斯韋輻射推導 (Lecture 4: How Do We Obtain Radiation)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <span>天線輻射參數研讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 4: Radiation Parameters</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">64 / 64 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 58 ~ 59 CONTENT -->
+        <div id="page-58" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 58 ~ 59 頁 (Page 58~59)
+                </div>
+                <h1 class="main-title">How Do We <span>Obtain Radiation?</span></h1>
+                <p class="main-description">
+                    本節我們正式跨入麥克斯韋電磁場論的數學核心 —— **如何從已知的源電流分佈 $I(\vec{r}')$ 推導出遠場的輻射場強 $\vec{E}$ 與 $\vec{H}$**。這是一切天線設計的終極物理基石。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>麥克斯韋相量輻射三步經典推導流程動態解剖儀 (Maxwell 3-Step Deduction Pipeline Animator)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            微調激發頻率與電流源大小，動態渲染電磁波如何由實體「源電流 $\vec{J}$」，藉由滯後格林位積分流向「中間磁向量位 $\vec{A}$」，再經旋度運算，最終轉化為遠場發散的橫電磁波平面波（$\vec{E}$ 與 $\vec{H}$）！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 290px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    源頭激發設定
+                                </div>
+                                
+                                <!-- Source Current I0 -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>源電流振幅 I₀ (A):</span>
+                                        <span id="val-i0-58" style="color: var(--color-primary); font-weight:700;">1.5 A</span>
+                                    </div>
+                                    <input type="range" id="slide-i0-58" min="0.5" max="3.0" step="0.1" value="1.5" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Source Frequency f -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>信號頻率 f (GHz):</span>
+                                        <span id="val-freq-58" style="color: var(--color-success); font-weight:700;">2.4 GHz</span>
+                                    </div>
+                                    <input type="range" id="slide-freq-58" min="1.0" max="5.0" step="0.1" value="2.4" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; width: 100%;">
+                                <!-- Canvas Frame -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 290px; position:relative; overflow:hidden;">
+                                    <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">MAXWELL FIELD PIPELINE FLOW</div>
+                                    <canvas id="canvas-maxwell-pipeline-58" width="310" height="270" style="max-height: 270px; max-width: 310px;"></canvas>
+                                </div>
+
+                                <!-- Math and physics contrast panel -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; font-size:0.72rem;">
+                                    <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><i class="fa-solid fa-route"></i> 經典三步推導電磁對位</span>
+                                    </div>
+                                    
+                                    <div id="math-pipeline-steps" style="font-family: var(--font-inter); line-height: 1.65; color: var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                                        <!-- Dynamic Math -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-route"></i>
+                        <span>經典電磁輻射三步工作流 (The Classical 3-Step Electromagnetics Workflow)</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在電動力學中，直接求解時變麥克斯韋方程組中的電場 $\vec{E}$ 與磁場 $\vec{H}$ 是極度困難的，因為源電荷與源電流會直接激發非齊次的電磁場耦合。
+                        為了簡化求解，百年來電磁學界建立起一套無懈可擊的**「三步工作流」**，通過引入輔助位函數 —— **磁向量位 (Vector Magnetic Potential, $\vec{A}$)**，來拆解這項難題：
+                        <br><br>
+                        * **第一步：求解磁向量位 $\vec{A}$**：
+                          $$\vec{A}(\vec{r}) = \frac{\mu}{4\pi} \int_{V'} \vec{J}(\vec{r}') \frac{e^{-j k R}}{R} dV'$$
+                          這一步將非齊次偏微分方程式轉化為空間格林函數積分，簡化了空間複雜度。
+                        * **第二步：由 $\vec{A}$ 求解磁場 $\vec{H}$**：
+                          $$\vec{H} = \frac{1}{\mu} \nabla \times \vec{A}$$
+                        * **第三步：由 $\vec{H}$ 求解電場 $\vec{E}$**：
+                          $$\vec{E} = \frac{1}{j\omega\epsilon} \nabla \times \vec{H}$$
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 60 ~ 61 CONTENT -->
+        <div id="page-60" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 60 ~ 61 頁 (Page 60~61)
+                </div>
+                <h1 class="main-title">The Infinitesimal <span>Dipole</span></h1>
+                <p class="main-description">
+                    本頁介紹了天線物理學中最經典的數學模型 —— **微小偶極天線 (Infinitesimal Dipole)**，並實時解析其遠場的物理行為。
+                </p>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                
+                <div class="card card-accent-border" style="margin-bottom: 24px;">
+                    <div class="card-title">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>理想化物理模型：微小偶極天線的電磁特徵</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        **微小偶極天線 (Infinitesimal Dipole)**，又稱赫茲偶極子 (Hertzian Dipole)，是一個理想的物理模型：它是一根放置於原點、沿 z 軸擺放的極短導線（長度 $l \ll \lambda$），其上的電流振幅 $I_0$ 被假設為**空間均勻分佈**。
+                        在赤道面（$\theta = 90^\circ$）觀測時，$\sin\theta = 1$，輻射強度達到最大值！這就是最經典的 **「甜甜圈狀 (Torus-shaped)」方向圖** 的成因。
+                    </div>
+                </div>
+
+                <!-- 霓虹仿真儀器：微小偶極天線實時電磁能流與輻射電阻計算儀 -->
+                <div class="interactive-container">
+                    <div class="card-title" style="margin-bottom:12px;">
+                        <i class="fa-solid fa-gauge-high" style="color:var(--color-primary);"></i>
+                        <span style="color:white; font-family:var(--font-outfit);">微小偶極天線實時電磁能流與輻射電阻計算儀</span>
+                    </div>
+                    <p style="color:var(--text-secondary); font-size:0.8rem; margin-bottom:20px; line-height:1.5;">
+                        拖動下方滑桿調整微小偶極子的電氣長度 $l/\lambda$ 與輸入電流振幅 $I_0$，實時觀察天線輻射出的 3D 剖面坡印廷能流甜甜圈方向圖，以及理論計算出的輻射電阻與總輻射功率。
+                    </p>
+
+                    <div class="control-panel">
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>電氣長度 $l/\lambda$ (Electrical Length)</span>
+                                <span class="value" id="len-val">0.050</span>
+                            </div>
+                            <input type="range" id="len-slider" min="0.005" max="0.100" step="0.005" value="0.050" class="custom-slider" style="accent-color:var(--color-primary);">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>電流振幅 $I_0$ (Current Amplitude)</span>
+                                <span class="value" id="current-val">1.0 A</span>
+                            </div>
+                            <input type="range" id="current-slider" min="0.2" max="5.0" step="0.2" value="1.0" class="custom-slider" style="accent-color:var(--color-primary);">
+                        </div>
+                    </div>
+
+                    <div class="viz-grid">
+                        <div class="canvas-container">
+                            <canvas id="dipoleCanvas" width="400" height="300" style="width:100%; height:100%; display:block;"></canvas>
+                        </div>
+
+                        <div class="stats-panel">
+                            <div class="stat-card">
+                                <span class="stat-card-title">輻射電阻 Radiation Resistance ($R_r$)</span>
+                                <span class="stat-card-value accent" id="rr-display">2.47 Ω</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono); margin-top:2px;">
+                                    $R_r = 80 \pi^2 (l/\lambda)^2$
+                                </span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-card-title">總輻射功率 Radiated Power ($P_{rad}$)</span>
+                                <span class="stat-card-value" id="prad-display">1.23 W</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono); margin-top:2px;">
+                                    $P_{rad} = \frac{1}{2} I_0^2 R_r$ (RMS Effective)
+                                </span>
+                            </div>
+                            <div class="stat-card" style="background:rgba(14,165,233,0.02); border-color:rgba(14,165,233,0.15);">
+                                <span class="stat-card-title" style="color:var(--color-secondary);">遠場電場峰值 Peak E-Field ($E_\theta$ @ 10m)</span>
+                                <span class="stat-card-value" id="efield-display">0.94 V/m</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono); margin-top:2px;">
+                                    $|E_\theta| = 60\pi \frac{I_0 (l/\lambda)}{r}$
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 62 ~ 63 CONTENT -->
+        <div id="page-62" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 62 ~ 63 頁 (Page 62~63)
+                </div>
+                <h1 class="main-title">Poynting Vector & <span>Radiation Intensity</span></h1>
+                <p class="main-description">
+                    本頁介紹了遠場時間平均能流密度（坡印廷向量 $S_{av}$）的數學物理形式，並導出與觀測距離無關的核心幾何物理量 —— **輻射強度 $U$**。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>坡印廷能流球面有功功率積分 3D 幾何可視化儀 (Poynting Energy Flow Globe Integration Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            滑動滑桿改變有功功率<b>積分限界角度 θ_limit</b>。左側可任意 3D 拖曳旋轉的幾何球體，會將坡印廷能流有功功率積分段投影呈發光的霓虹綠球冠帶，右側實時同步嚴密的球面微積分算式與有功功率比值！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 290px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    球面微積分限界
+                                </div>
+                                
+                                <!-- Theta limit slider -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>緯度限界夾角 θ_limit:</span>
+                                        <span id="val-theta-62" style="color: var(--color-primary); font-weight:700;">45.0°</span>
+                                    </div>
+                                    <input type="range" id="slide-theta-62" min="5" max="90" step="1" value="45" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    3D 視角手動調諧
+                                </div>
+
+                                <!-- Pitch -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>視角俯仰角 Tilt:</span>
+                                        <span id="val-pitch-62" style="color: var(--color-secondary); font-weight:800;">20°</span>
+                                    </div>
+                                    <input type="range" id="slide-pitch-62" min="5" max="85" step="1" value="20" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 15px; width: 100%;">
+                                <!-- Canvas Frame -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 290px; position:relative; overflow:hidden;">
+                                    <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">3D POYNTING SPHERICAL INTEGRAL</div>
+                                    <canvas id="canvas-poynting-globe-62" width="310" height="270" style="max-height: 270px; max-width: 310px; cursor: move;"></canvas>
+                                </div>
+
+                                <!-- Math and physics contrast panel -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; font-size:0.72rem;">
+                                    <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-success); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><i class="fa-solid fa-square-root-variable"></i> 球面能流積分實時求解</span>
+                                    </div>
+                                    
+                                    <div id="math-poynting-steps" style="font-family: var(--font-inter); line-height: 1.65; color: var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                                        <!-- Dynamic Math -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>坡印廷能流密度向輻射強度的躍遷</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        我們知道，時變電磁波在自由空間傳播時，其能量是以球面波的形式向外擴散的。單位面積上的功率流密度 —— **平均坡印廷向量 $\vec{S}_{av}$**，會遵循平方反比定律隨觀測距離 $r$ 的增加而急劇衰減。
+                        為了解決這個問題，天線工程學引入了**「輻射強度 $U(\theta, \phi)$」**的概念，定義為天線在**單位立體角 (Unit Solid Angle, Steradian - sr)** 內輻射的功率。這讓我們能夠站在「純立體幾何」的高度，跨越實體波束傳播空間，去精準對比天線各個角度上的發射強度。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 64 CONTENT -->
+        <div id="page-64" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 64 頁 (Page 64)
+                </div>
+                <h1 class="main-title">Total Radiated Power & <span>Radiation Resistance</span></h1>
+                <p class="main-description">
+                    本節我們完成赫茲偶極天線的最後一塊數學拼圖 —— **通過球面封閉有功功率積分，導出總發射功率 $P_{rad}$ 與天線輻射電阻 $R_r$ 定律**。
+                </p>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                
+                <div class="grid-2">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>球面幾何積分：微積分求導過程剖析</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.92rem; line-height: 1.65;">
+                            要計算天線向外發射的總功率，我們必須將坡印廷能流密度在一個包裹天線的無窮大閉合球面上進行面積分：
+                            $$P_{rad} = \int_0^{2\pi} d\phi \int_0^\pi \left( \frac{\eta}{8} \left(\frac{I_0 l}{\lambda}\right)^2 \sin^2\theta \right) \sin\theta d\theta$$
+                            將常數提取出來：
+                            $$P_{rad} = \frac{\eta}{8} \left(\frac{I_0 l}{\lambda}\right)^2 \int_0^{2\pi} d\phi \int_0^\pi \sin^3\theta d\theta$$
+                            因為 $\int_0^{2\pi} d\phi = 2\pi$，而 $\int_0^\pi \sin^3\theta d\theta = \frac{4}{3}$。
+                            相乘後可得：
+                            $$P_{rad} = \frac{\eta \pi}{3} \left(\frac{I_0 l}{\lambda}\right)^2 \approx 40\pi^2 I_0^2 \left(\frac{l}{\lambda}\right)^2 \text{ (W)}$$
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>輻射電阻的物理本質與工程局限</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.92rem; line-height: 1.65;">
+                            天線是一個將傳輸線內的引導電磁波轉換為空間輻射自由波的換能器。它所消耗的輻射能量在等效電路上，可以等效為一個耗能電阻 —— **輻射電阻 ($R_r$)**。
+                            依據電磁場有功功耗守恆，使用電流峰值 $I_0$ 時：
+                            $$P_{rad} = \frac{1}{2} I_0^2 R_r \quad \to \quad R_r = 80\pi^2 \left(\frac{l}{\lambda}\right)^2 \quad (\Omega)$$
+                            
+                            **工程師痛點解析**：
+                            如果我們將天線尺寸縮小至 $l = \lambda / 50$，$R_r$ 將暴跌至 **$0.31\ \Omega$**！此時金屬導體阻抗損耗與匹配電路的損耗將遠遠大於輻射電阻，導致天線發射效率徹底崩塌。這再次用嚴謹的微積分，印證了電小天線在物理上的效率死結！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 5;
+        const DEFAULT_PAGE = 58;
+    </script>
+    <script src="resource/common_l4.js"></script>
+
+    <!-- Visualizers Script -->
+    <script>
+    // --- PAGE 58: MAXWELL DEDUCTION PIPELINE ---
+    function initPageL4_58() {
+        const canvas = document.getElementById('canvas-maxwell-pipeline-58');
+        if (!canvas) return;
+
+        const slideI0 = document.getElementById('slide-i0-58');
+        const slideFreq = document.getElementById('slide-freq-58');
+
+        slideI0.oninput = update58;
+        slideFreq.oninput = update58;
+
+        // Particle stream inside mathematical pipes
+        const particles = [];
+        for (let i = 0; i < 24; i++) {
+            particles.push({
+                x: Math.random() * 260 + 20,
+                speed: 1.2 + Math.random() * 0.8,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        update58();
+
+        let animId = null;
+        function loop() {
+            const pageCard = document.getElementById('page-58');
+            if (pageCard && pageCard.classList.contains('active')) {
+                drawMaxwellPipeline(canvas, particles);
+                animId = requestAnimationFrame(loop);
+            }
+        }
+        loop();
+
+        function update58() {
+            const i0 = parseFloat(slideI0.value);
+            const f = parseFloat(slideFreq.value);
+
+            document.getElementById('val-i0-58').innerText = i0.toFixed(1) + ' A';
+            document.getElementById('val-freq-58').innerText = f.toFixed(1) + ' GHz';
+
+            const lambda = 30.0 / f; // cm
+            const k = (2 * Math.PI) / lambda; // rad/cm
+
+            const mathHtml = `
+                <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid var(--color-primary); padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                    <div>
+                        <strong>Step 1: 源電流 $\\vec{J}$ 激發磁位 $\\vec{A}$：</strong>
+                        工作波長：$\\lambda = ${lambda.toFixed(1)}\\text{ cm}$。波數：$k = \\mathbf{${k.toFixed(3)}\\text{ rad/cm}}$。<br>
+                        輔助向量磁位格林積分式：
+                        $$\\vec{A} = \\frac{\\mu_0}{4\\pi} \\int_V \\frac{${i0.toFixed(1)} e^{-j ${k.toFixed(2)} R}}{R} dV'$$
+                    </div>
+                    <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                        <strong>Step 2 & 3: 遠場相量橫波平面化投射：</strong>
+                        $$\\vec{E}_{far} \\approx -j \\omega (A_\\theta \\hat{\\theta} + A_\\phi \\hat{\\phi})$$
+                        $$\\vec{H}_{far} \\approx \\frac{\\hat{r} \\times \\vec{E}}{\\eta_0}$$
+                        在距離 $r$ 的遠場，時變電磁相量互為旋度，振幅隨 $1/r$ 衰減，維持純 TEM 偏振！
+                    </div>
+                </div>
+            `;
+            document.getElementById('math-pipeline-steps').innerHTML = mathHtml;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([document.getElementById('math-pipeline-steps')]);
+            }
+        }
+    }
+
+    function drawMaxwellPipeline(canvas, particles) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const slideI0 = document.getElementById('slide-i0-58');
+        const slideFreq = document.getElementById('slide-freq-58');
+        if(!slideI0 || !slideFreq) return;
+
+        const i0 = parseFloat(slideI0.value);
+        const f = parseFloat(slideFreq.value);
+
+        // Draw 3 pipeline reactor chambers
+        const xY = h / 2 - 10;
+        const cW = 65;
+        const cH = 45;
+
+        const ch1X = 40;
+        const ch2X = 135;
+        const ch3X = 230;
+
+        // Draw connecting glass tubes
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(ch1X + cW, xY + cH/2);
+        ctx.lineTo(ch2X, xY + cH/2);
+        ctx.moveTo(ch2X + cW, xY + cH/2);
+        ctx.lineTo(ch3X, xY + cH/2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(0, 242, 254, 0.08)';
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        // Draw Chamber 1: Source Current J
+        drawChamber(ctx, ch1X, xY, cW, cH, 'rgba(255, 99, 132, 0.25)', 'var(--color-danger)', 'Source J');
+        // Chamber 2: Vector Potential A
+        drawChamber(ctx, ch2X, xY, cW, cH, 'rgba(177, 99, 255, 0.25)', 'var(--color-secondary)', 'Vector A');
+        // Chamber 3: Far Fields E & H
+        drawChamber(ctx, ch3X, xY, cW, cH, 'rgba(0, 245, 160, 0.25)', 'var(--color-success)', 'Fields E,H');
+
+        // Connective formulas text
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.font = 'bold 5.5px Fira Code';
+        ctx.fillText('Green Integral', ch1X + cW + 4, xY + 12);
+        ctx.fillText('Curl (∇×)', ch2X + cW + 8, xY + 12);
+
+        // Animate particles
+        const t = Date.now() / 150;
+        particles.forEach(p => {
+            p.x += p.speed;
+            if (p.x > 280) p.x = 30;
+
+            let py = xY + cH/2 + Math.sin(p.x * 0.08 + t) * 3;
+            let pColor = '';
+
+            // Color based on location
+            if (p.x < ch2X) {
+                pColor = 'rgba(255, 99, 132, 0.8)'; // Red J
+            } else if (p.x < ch3X) {
+                pColor = 'rgba(177, 99, 255, 0.8)'; // Purple A
+            } else {
+                pColor = 'rgba(0, 245, 160, 0.8)'; // Green fields
+            }
+
+            ctx.fillStyle = pColor;
+            ctx.beginPath();
+            ctx.arc(p.x, py, 1.8, 0, Math.PI*2);
+            ctx.fill();
+        });
+    }
+
+    function drawChamber(ctx, x, y, w, h, fill, border, label) {
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.8;
+        
+        // Rounded rect
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 7px Inter';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x + w/2, y + h/2 + 3);
+        ctx.textAlign = 'start'; // reset
+    }
+
+    // --- PAGE 60: INFINTESIMAL DIPOLE ---
+    // (This is fully implemented in window.initPageL4_60 and is kept correct)
+
+    // --- PAGE 62: POYNTING SPHERE INTEGRATION ---
+    let isDragging62 = false;
+    let startMouseX62 = 0;
+    let startMouseY62 = 0;
+    let startTilt62 = 20;
+
+    function initPageL4_62() {
+        const canvas = document.getElementById('canvas-poynting-globe-62');
+        if (!canvas) return;
+
+        const slideTheta = document.getElementById('slide-theta-62');
+        const slidePitch = document.getElementById('slide-pitch-62');
+
+        slideTheta.oninput = update62;
+        slidePitch.oninput = update62;
+
+        canvas.onmousedown = (e) => {
+            isDragging62 = true;
+            startMouseX62 = e.clientX;
+            startPitch62 = parseFloat(slidePitch.value);
+        };
+        window.onmousemove = (e) => {
+            if (!isDragging62) return;
+            const dx = e.clientX - startMouseX62;
+            let newPitch = startPitch62 + dx * 0.4;
+            if (newPitch > 85) newPitch = 85;
+            if (newPitch < 5) newPitch = 5;
+            slidePitch.value = newPitch;
+            update62();
+        };
+        window.onmouseup = () => { isDragging62 = false; };
+
+        update62();
+
+        function update62() {
+            const th_limit = parseFloat(slideTheta.value);
+            const pitch = parseFloat(slidePitch.value);
+
+            document.getElementById('val-theta-62').innerText = th_limit.toFixed(1) + '°';
+            document.getElementById('val-pitch-62').innerText = pitch.toFixed(0) + '°';
+
+            // Fraction calculation
+            // For sin^2 theta Poynting vector, energy integral up to theta_limit is:
+            // P_part = \int_0^{2*PI} d(phi) \int_{PI/2 - th_lim_rad}^{PI/2 + th_lim_rad} sin^3(theta) d(theta)
+            // But we slide theta_limit from 0 to 90 degrees from the axis or赤道. Let's define theta_limit as the polar angle offset from Red(equator).
+            // Let's use standard: integral from theta_limit to PI - theta_limit
+            // Real physical ratio: For sin^3(theta) integral:
+            // Integral of sin^3(t) = -cos(t) + cos^3(t)/3
+            const th_limit_rad = th_limit * Math.PI / 180;
+            // Let's integrate from (90 - th_limit) to (90 + th_limit)
+            const t1 = Math.PI/2 - th_limit_rad;
+            const t2 = Math.PI/2 + th_limit_rad;
+            
+            const F = (cos_t) => -cos_t + Math.pow(cos_t, 3) / 3;
+            const integral_val = F(Math.cos(t2)) - F(Math.cos(t1));
+            const total_integral = 4.0 / 3.0;
+            const ratio = integral_val / total_integral;
+
+            const mathHtml = `
+                <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid var(--color-success); padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                    <div>
+                        <strong>1. 坡印廷有功功率積分區間：</strong>
+                        積分範圍：$\\theta \\in [${(90 - th_limit).toFixed(0)}^\\circ, ${(90 + th_limit).toFixed(0)}^\\circ]$ 赤道帶。<br>
+                        此區間立體角有功功率積分：
+                        $$P_{rad,part} = \\int_0^{2\\pi} d\\phi \\int_{90^\\circ - ${th_limit.toFixed(0)}^\\circ}^{90^\\circ + ${th_limit.toFixed(0)}^\\circ} U(\\theta) \\sin\\theta d\\theta$$
+                    </div>
+                    <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px; color:var(--color-primary);">
+                        <strong>2. 實時截獲能量佔比 (Energy Ratio)：</strong>
+                        $$\\text{Ratio} = \\frac{P_{rad,part}}{P_{rad,total}} = \\frac{\\int_{\\text{part}} \\sin^3\\theta d\\theta}{4/3} = \\mathbf{${(ratio*100).toFixed(2)}\\%}$$
+                        此處說明：僅僅赤道方向上下 $\\pm ${th_limit.toFixed(0)}^\\circ$ 的窄帶內，就濃縮了高達 $\\mathbf{${(ratio*100).toFixed(0)}\\%}$ 的總發射有功功率！這再次證明了偶極子側向聚光的幾何本質！
+                    </div>
+                </div>
+            `;
+            document.getElementById('math-poynting-steps').innerHTML = mathHtml;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([document.getElementById('math-poynting-steps')]);
+            }
+
+            drawPoyntingGlobe(canvas, th_limit_rad, pitch);
+        }
+    }
+
+    function drawPoyntingGlobe(canvas, th_limit_rad, pitch_deg) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const r_max = w * 0.42;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const rad_p = pitch_deg * Math.PI / 180;
+        function project(th, ph, radius_mult = 1.0) {
+            const r = r_max * radius_mult;
+            const x = r * Math.sin(th) * Math.cos(ph);
+            const y = r * Math.sin(th) * Math.sin(ph);
+            const z = r * Math.cos(th);
+            
+            const y1 = y * Math.cos(rad_p) - z * Math.sin(rad_p);
+            const z1 = y * Math.sin(rad_p) + z * Math.cos(rad_p);
+            return { x: cx + x, y: cy - y1, depth: z1 };
+        }
+
+        // Draw background mesh sphere grid
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.lineWidth = 0.5;
+
+        const steps_t = 10;
+        const steps_p = 18;
+
+        for (let i = 1; i < steps_t; i++) {
+            const th = (i / steps_t) * Math.PI;
+            ctx.beginPath();
+            for (let j = 0; j <= steps_p; j++) {
+                const ph = (j / steps_p) * 2 * Math.PI;
+                const p = project(th, ph);
+                if (j === 0) ctx.moveTo(p.x, p.y);
+                else ctx.lineTo(p.x, p.y);
+            }
+            ctx.stroke();
+        }
+
+        // 2. Draw Poynting flux vectors as orange 3D rays projecting outward
+        // Only a few select rays
+        ctx.strokeStyle = 'rgba(255, 120, 0, 0.5)';
+        ctx.lineWidth = 1.0;
+        for (let th_deg = 15; th_deg < 180; th_deg += 25) {
+            const th = th_deg * Math.PI / 180;
+            const sinTh = Math.sin(th);
+            const poyntingLength = sinTh * sinTh * 0.28; // U = sin^2 theta
+
+            for (let ph_deg = 0; ph_deg < 360; ph_deg += 45) {
+                const ph = ph_deg * Math.PI / 180;
+                
+                const p1 = project(th, ph, 1.0);
+                const p2 = project(th, ph, 1.0 + poyntingLength);
+                
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+
+                // Small arrow head
+                ctx.fillStyle = 'rgba(255, 120, 0, 0.7)';
+                ctx.beginPath();
+                ctx.arc(p2.x, p2.y, 1.2, 0, Math.PI*2);
+                ctx.fill();
+            }
+        }
+
+        // 3. Draw highlit green sphere zone representing integration boundaries (theta_limit)
+        // Zone: (PI/2 - th_limit_rad) <= theta <= (PI/2 + th_limit_rad)
+        const t_start = Math.PI/2 - th_limit_rad;
+        const t_end = Math.PI/2 + th_limit_rad;
+
+        // Draw boundaries rings
+        ctx.strokeStyle = 'var(--color-success)';
+        ctx.lineWidth = 1.5;
+
+        // Top ring
+        ctx.beginPath();
+        for (let j = 0; j <= steps_p; j++) {
+            const ph = (j / steps_p) * 2 * Math.PI;
+            const p = project(t_start, ph);
+            if (j === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+
+        // Bottom ring
+        ctx.beginPath();
+        for (let j = 0; j <= steps_p; j++) {
+            const ph = (j / steps_p) * 2 * Math.PI;
+            const p = project(t_end, ph);
+            if (j === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+
+        // Draw transparent shaded zone (using polygons)
+        const num_t_z = 8;
+        const polygons = [];
+        for (let i = 0; i < num_t_z; i++) {
+            const th1 = t_start + (i / num_t_z) * (t_end - t_start);
+            const th2 = t_start + ((i+1) / num_t_z) * (t_end - t_start);
+
+            for (let j = 0; j < steps_p; j++) {
+                const ph1 = (j / steps_p) * 2 * Math.PI;
+                const ph2 = ((j+1) / steps_p) * 2 * Math.PI;
+
+                const p11 = project(th1, ph1);
+                const p12 = project(th1, ph2);
+                const p21 = project(th2, ph1);
+                const p22 = project(th2, ph2);
+
+                const avg_depth = (p11.depth + p12.depth + p21.depth + p22.depth) / 4;
+                polygons.push({
+                    pts: [p11, p12, p22, p21],
+                    depth: avg_depth
+                });
+            }
+        }
+
+        // Painters sort
+        polygons.sort((a,b) => a.depth - b.depth);
+
+        polygons.forEach(poly => {
+            ctx.beginPath();
+            ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
+            for(let k=1; k<4; k++) ctx.lineTo(poly.pts[k].x, poly.pts[k].y);
+            ctx.closePath();
+            
+            ctx.fillStyle = 'rgba(0, 245, 160, 0.18)'; // Glowing green spherical band
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(0, 245, 160, 0.05)';
+            ctx.stroke();
+        });
+    }
+
+    // --- INITIALIZE ALL ---
+    window["initPageL4_58"] = function() {
+        initPageL4_58();
+    };
+    window["initPageL4_62"] = function() {
+        initPageL4_62();
+    };
+    </script>
+</body>
+</html>

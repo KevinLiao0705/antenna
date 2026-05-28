@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方向性係數與效率本質 (Lecture 4: Directivity & Aperture)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <span>天線輻射參數研讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 4: Radiation Parameters</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">64 / 64 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 16 ~ 18 CONTENT -->
+        <div id="page-16" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 16 ~ 18 頁 (Page 16~18)
+                </div>
+                <h1 class="main-title">Pattern <span>Terminologies Summary</span></h1>
+                <p class="main-description">
+                    本節我們正式跨入天線幾何指向性量化核心 —— **方向性係數 (Directivity)**。本頁先行彙整方向圖必備的學術指標與名詞總覽。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 18 of 64</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-18" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Pattern: Related Terminologies
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Governing Antenna Terms:</strong>
+                        <ul style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>HPBW (Half-Power Beamwidth)</strong>: The angle between two directions where the radiation intensity is half the maximum ($0.5$ or $-3\text{ dB}$).</li>
+                            <li><strong>FNBW (First-Null Beamwidth)</strong>: The angular span between the first nulls (zeros) of the pattern.</li>
+                            <li><strong>SLL (Sidelobe Level)</strong>: The ratio of the maximum peak of the largest sidelobe to the main lobe ($dB$ below peak).</li>
+                            <li><strong>FBR (Front-to-Back Ratio)</strong>: Ratio of forward peak gain to backward radiation ($180^\circ$ opposite).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-signal"></i> 副瓣電平 SLL 在天線佈局中的工程地位</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在現代雷達與衛星地面站天線設計中，半功率波束寬 (HPBW) 決定了天線的**解析度（Resolution）**，而副瓣電平 (SLL) 則決定了天線的**抗干擾能力與頻譜潔淨度**。
+                        <br><br>
+                        如果天線的副瓣電平過高（例如高於 $-10\text{ dB}$），系統會面臨兩個嚴峻問題：
+                        * **能量洩漏與環境干擾**：高頻發射時，大量的電磁能量會經由副瓣洩漏到不需要的方向，造成能量無端折損，且極易干擾周圍其他射頻設備。
+                        * **虛警干擾與雜波攔截**：雷達探測時，強反射物體的反射波會經由天線副瓣進入接收機，在顯示器上產生虛假的目標軌跡（Sidelobe Clutter），破壞探測精準度。
+                        因此，在相控陣列天線設計中，工程師常常使用 **Taylor 權重或 Chebyshev 振幅錐削技術**，動態降低邊緣單元的饋電振幅，以犧牲微小 HPBW 為代價，將副瓣壓低到 $-25\text{ dB}$ 以下！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 19 ~ 25 CONTENT -->
+        <div id="page-19" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 19 ~ 25 頁 (Page 19~25)
+                </div>
+                <h1 class="main-title">Directivity: <span>Mathematical Definition</span></h1>
+                <p class="main-description">
+                    本節我們跨入天線幾何指向性量化核心 —— **方向性係數 (Directivity)**。本頁介紹了其精確數學定義與 3D 空間聚光本質。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>各向同性 Isotropic vs. 定向波束 3D 空間聚光對比儀 (3D Radiation Contrast Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            實時 3D 渲染並對比各向同性天線（均勻無方向性）與定向天線（能量高度集中的 $\cos^n \theta$ 波束）。拖曳滑鼠或調整參數，直觀感受方向性係數如何藉由「將能量壓縮至特定方向」來極限提升增益！
+                        </p>
+
+                        <div style="display: grid; grid-template-columns: 280px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                           <!-- Control Panel -->
+                           <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                               <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                   天線輻射模式設定
+                               </div>
+                               
+                               <!-- Antenna Select -->
+                               <div>
+                                   <label style="font-size: 0.68rem; color: var(--text-secondary); display:block; margin-bottom: 4px;">對比模式 (Compare Mode):</label>
+                                   <select id="select-ant-type-19" style="width: 100%; background: #0f172a; color: white; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 5px; font-size: 0.72rem; cursor:pointer;">
+                                       <option value="iso">Isotropic (各向同性, D₀ = 0 dBi)</option>
+                                       <option value="dipole">Dipole (半波偶極子, sin² θ, D₀ = 1.76 dBi)</option>
+                                       <option value="directional" selected>Directional (定向 cosⁿ θ 波束)</option>
+                                   </select>
+                               </div>
+
+                               <!-- Parameter n -->
+                               <div id="div-param-n-19">
+                                   <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                       <span>集束參數 n (cosⁿ θ):</span>
+                                       <span id="val-n-19" style="color: var(--color-primary); font-weight:700;">4.0</span>
+                                   </div>
+                                   <input type="range" id="slide-n-19" min="1" max="24" step="1" value="4" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    3D 視角手動調諧
+                                </div>
+
+                                <!-- Pitch -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>俯仰角 (Pitch):</span>
+                                        <span id="val-pitch-19" style="color: var(--color-secondary); font-weight:800;">30°</span>
+                                    </div>
+                                    <input type="range" id="slide-pitch-19" min="-80" max="80" step="2" value="30" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Yaw -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>偏航角 (Yaw):</span>
+                                        <span id="val-yaw-19" style="color: var(--color-secondary); font-weight:800;">45°</span>
+                                    </div>
+                                    <input type="range" id="slide-yaw-19" min="-180" max="180" step="2" value="45" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 15px; width: 100%;">
+                                <!-- Canvas Frame -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 310px; position:relative; overflow:hidden;">
+                                    <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">3D PATTERN PROJECTOR</div>
+                                    <canvas id="canvas-3d-pattern-19" width="300" height="300" style="max-height: 290px; max-width: 290px; cursor: move;"></canvas>
+                                </div>
+
+                                <!-- Math and physics contrast panel -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; font-size:0.75rem;">
+                                    <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><i class="fa-solid fa-circle-info"></i> 空間能量高度對位解讀</span>
+                                        <span id="badge-d0-19" style="color:var(--color-primary); border:1px solid var(--color-primary); padding:1px 5px; border-radius:3px; font-size:0.62rem;">D₀ = 10.00 dBi</span>
+                                    </div>
+                                    
+                                    <div id="info-contrast-19" style="font-family: var(--font-inter); line-height: 1.6; color: var(--text-secondary); display:flex; flex-direction:column; gap:8px;">
+                                        <!-- Dynamic Text -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>方向性係數 D₀ 的嚴密代數與微積分定義</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        我們定義天線的**方向性係數 $D(\theta, \phi)$** 為：在給定方向上的輻射強度（Radiation Intensity）$U(\theta, \phi)$，與各向同性天線（Isotropic Source）產生平均輻射強度 $U_{av}$ 的比值：
+                        <div class="formula-box">
+                            $$D(\theta, \phi) = \frac{U(\theta, \phi)}{U_{av}} = \frac{4\pi U(\theta, \phi)}{P_{rad}}$$
+                        </div>
+                        其中，總輻射有功功率 $P_{rad}$ 為空間輻射強度對整個立體球面的微積分面積分：
+                        $$P_{rad} = \int_0^{2\pi} \int_0^\pi U(\theta, \phi) \sin\theta \, d\theta \, d\phi$$
+                        最大方向性係數 $D_0$ 即為 $D(\theta, \phi)$ 的最大值，通常簡稱為天線的**方向性 (Directivity)**：
+                        <div class="formula-box">
+                            $$D_0 = \frac{4\pi U_{max}}{P_{rad}}$$
+                        </div>
+                        
+                        ** Krauss 近似公式與 Kraus 靈魂折衷**：
+                        在實務工程中，如果無法精確求出複雜方向圖的微積分積分值，我們常使用 Kraus 的著名波束角度近似公式：
+                        $$D_0 \approx \frac{41253}{\Theta_{1d} \Phi_{2d}} \quad (\text{以度數作單位}) \quad \text{或 } D_0 \approx \frac{4\pi}{\theta_{1r} \phi_{2r}} \quad (\text{以弧度作單位})$$
+                        這項簡化公式說明：方向性與半功率波束寬的乘積呈反比！波束越窄，空間能量聚集度越高，方向性係數 $D_0$ 就越驚人。這再次揭示了聚光與發散之間的能量守恆折衷。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 26 ~ 31 CONTENT (BEAM AREA & VISUALIZER CONSOLE) -->
+        <div id="page-26" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-primary);"></i> 當前研讀章節：第 26 ~ 31 頁 (Page 26~31) - 波束立體角微積分求解儀
+                </div>
+                <h1 class="main-title">Beam Solid Angle <span>& Efficiency</span></h1>
+                <p class="main-description">
+                    本頁配備了核心的**波束面積、方向性係數與波束效率幾何微積分求解儀**。調整參數，看立體球冠投影與積分數值動態互鎖！
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>波束面積、方向性與波束效率幾何微積分求解儀 (Beam Solid Angle & Efficiency Micro-Calculus Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            調整主波束指向集束係數 $n$ 並滑動<b>主瓣限界角度 θ_main</b>。左側的高階幾何 Canvas 會實時渲染出三維球體冠面上的主副瓣覆蓋面積，右側則動態生成嚴密的解析微積分算式與實時積分結果！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 310px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    集束函數與積分區間
+                                </div>
+                                
+                                <!-- Source parameter n -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>餘弦指向參數 n (cosⁿ θ):</span>
+                                        <span id="val-cos-n" style="color: var(--color-primary); font-weight:700;">3.00</span>
+                                    </div>
+                                    <input type="range" id="slide-cos-n" min="0.0" max="15.0" step="0.5" value="3.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Theta Main lobe boundary -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>主瓣邊界角度 θ_main:</span>
+                                        <span id="val-theta-main" style="color: var(--color-success); font-weight:700;">45.0°</span>
+                                    </div>
+                                    <input type="range" id="slide-theta-main" min="10" max="90" step="1" value="45" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    等值球冠 3D 視角
+                                </div>
+
+                                <!-- Camera Rotation Pitch -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>視角俯仰角 Tilt:</span>
+                                        <span id="val-tilt-c" style="color: var(--color-secondary); font-weight:800;">25°</span>
+                                    </div>
+                                    <input type="range" id="slide-tilt-c" min="5" max="85" step="1" value="25" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & calculus dynamic steps -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex: 1;">
+                                    <!-- Left: 3D Spherical Crown Canvas -->
+                                    <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 290px; position:relative;">
+                                        <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">3D BEAM AREA ON SPHERE</div>
+                                        <canvas id="canvas-spherical-crown" width="280" height="280" style="max-height: 270px; max-width: 270px;"></canvas>
+                                    </div>
+
+                                    <!-- Right: Dynamic Math Solver steps -->
+                                    <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; min-height: 290px;">
+                                        <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                            <span><i class="fa-solid fa-square-root-variable"></i> 波束幾何微積分實時求解</span>
+                                        </div>
+                                        
+                                        <!-- Dynamic Math Steps -->
+                                        <div id="math-calculus-steps" style="font-family: var(--font-inter); font-size: 0.74rem; color: var(--text-secondary); line-height: 1.6; display:flex; flex-direction:column; gap:6px;">
+                                            <!-- Dynamic steps -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizer Script -->
+            <script>
+            function updateCalculusVisualizer() {
+                const n = parseFloat(document.getElementById('slide-cos-n').value);
+                const th_main = parseFloat(document.getElementById('slide-theta-main').value);
+                const tilt = parseFloat(document.getElementById('slide-tilt-c').value);
+                
+                document.getElementById('val-cos-n').innerText = n.toFixed(2);
+                document.getElementById('val-theta-main').innerText = th_main.toFixed(1) + '°';
+                document.getElementById('val-tilt-c').innerText = tilt + '°';
+                
+                // 1. Calculus Integration Values
+                // Omega_A = 2 * PI * \int_0^{PI/2} cos^n(theta) sin(theta) d(theta)
+                // Let u = cos(theta) => du = -sin(theta) d(theta)
+                // Omega_A = 2 * PI * [-cos^(n+1)(theta) / (n+1)]_0^{PI/2} = 2 * PI / (n+1)
+                const omega_A = (2 * Math.PI) / (n + 1);
+                
+                // D_0 = 4 * PI / Omega_A = 2 * (n + 1)
+                const d0 = 2 * (n + 1);
+                const d0_dB = 10 * Math.log10(d0);
+                
+                // Main Beam area: up to theta_main
+                // Omega_main = 2 * PI * \int_0^{th_main} cos^n(theta) sin(theta) d(theta)
+                //            = 2 * PI / (n+1) * [1 - cos^(n+1)(th_main)]
+                const th_main_rad = th_main * Math.PI / 180;
+                const cos_th = Math.cos(th_main_rad);
+                const val_term = Math.pow(cos_th, n + 1);
+                const omega_main = (2 * Math.PI / (n + 1)) * (1.0 - val_term);
+                
+                // Beam Efficiency = Omega_main / Omega_A = 1 - cos^(n+1)(theta_main)
+                const beam_eff = 1.0 - val_term;
+                const stray_eff = 1.0 - beam_eff;
+                
+                // Render Canvas
+                drawSphericalCrown(n, th_main_rad, tilt, beam_eff);
+                
+                // Dynamic Calculus Box Output
+                const math_html = `
+                    <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid var(--color-success); padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                        <span style="font-weight:bold; color:white; font-size:0.75rem;">📝 實時微積分求導狀態：</span>
+                        <div>
+                            <strong>1. 波束立體角 $\\Omega_A$ 精確積分：</strong>
+                            $$\\Omega_A = \\int_0^{2\\pi} \\int_0^{\\pi/2} \\cos^{${n.toFixed(1)}}\\theta \\sin\\theta \\, d\\theta \\, d\\phi$$
+                            $$\\Omega_A = \\frac{2\\pi}{n+1} = \\frac{2\\pi}{${(n+1).toFixed(2)}} \\approx \\mathbf{${omega_A.toFixed(4)}\\text{ rad}^2}$$
+                        </div>
+                        <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                            <strong>2. 最大方向性係數 $D_0$：</strong>
+                            $$D_0 = \\frac{4\\pi}{\\Omega_A} = 2(n + 1) = 2(${ (n+1).toFixed(2) }) = \\mathbf{${d0.toFixed(2)}}$$
+                            對數方向性：$D_{0,dB} = \\mathbf{${d0_dB.toFixed(2)}\\text{ dBi}}$。
+                        </div>
+                        <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                            <strong>3. 波束發射效率 $\\epsilon_M$ (界限 $\\theta_{main} = ${th_main.toFixed(0)}^\\circ$)：</strong>
+                            主瓣立體角：$\\Omega_{main} \\approx ${omega_main.toFixed(4)}\\text{ rad}^2$。
+                            $$\\epsilon_M = \\frac{\\Omega_{main}}{\\Omega_A} = 1 - \\cos^{n+1}(\\theta_{main})$$
+                            $$\\epsilon_M = 1 - \\cos^{${(n+1).toFixed(1)}}(${th_main.toFixed(0)}^\\circ) = \\mathbf{${(beam_eff*100).toFixed(2)}\\%}$$
+                            副瓣雜散效率：$\\epsilon_{stray} = \\mathbf{${(stray_eff*100).toFixed(2)}\\%}$。
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('math-calculus-steps').innerHTML = math_html;
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise([document.getElementById('math-calculus-steps')]);
+                }
+            }
+
+            function drawSphericalCrown(n, th_main, tilt_deg, beam_eff) {
+                const canvas = document.getElementById('canvas-spherical-crown');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const r_max = w * 0.43;
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                // Tilt rotation factor
+                const rad_tilt = tilt_deg * Math.PI / 180;
+                
+                // Project 3D sphere coordinate to 2D
+                function projectSphere(th, ph, radius_mult = 1.0) {
+                    // Spherical coordinates
+                    const r = r_max * radius_mult;
+                    const x = r * Math.sin(th) * Math.cos(ph);
+                    const y = r * Math.sin(th) * Math.sin(ph);
+                    const z = r * Math.cos(th);
+                    
+                    // Rotate along X-axis (Tilt)
+                    const y1 = y * Math.cos(rad_tilt) - z * Math.sin(rad_tilt);
+                    const z1 = y * Math.sin(rad_tilt) + z * Math.cos(rad_tilt);
+                    
+                    return {
+                        x: cx + x,
+                        y: cy - y1,
+                        depth: z1
+                    };
+                }
+                
+                // Draw sphere background mesh grid
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                ctx.lineWidth = 0.5;
+                
+                const steps_t = 12;
+                const steps_p = 18;
+                
+                // Draw latitude circles
+                for (let i = 1; i <= steps_t; i++) {
+                    const th = (i / steps_t) * (Math.PI / 2); // only upper hemisphere
+                    
+                    ctx.beginPath();
+                    for (let j = 0; j <= steps_p; j++) {
+                        const ph = (j / steps_p) * 2 * Math.PI;
+                        const p = projectSphere(th, ph);
+                        if (j === 0) ctx.moveTo(p.x, p.y);
+                        else ctx.lineTo(p.x, p.y);
+                    }
+                    ctx.stroke();
+                }
+                
+                // Draw longitude lines
+                for (let j = 0; j < steps_p; j++) {
+                    const ph = (j / steps_p) * 2 * Math.PI;
+                    
+                    ctx.beginPath();
+                    for (let i = 0; i <= steps_t; i++) {
+                        const th = (i / steps_t) * (Math.PI / 2);
+                        const p = projectSphere(th, ph);
+                        if (i === 0) ctx.moveTo(p.x, p.y);
+                        else ctx.lineTo(p.x, p.y);
+                    }
+                    ctx.stroke();
+                }
+                
+                // 2. Draw Main Lobe Area Crown (0 <= th <= th_main)
+                // Draw as a solid green transparent crown
+                const num_t_c = 15;
+                const num_p_c = 24;
+                const polygons = [];
+                
+                for (let i = 0; i < num_t_c; i++) {
+                    const th1 = (i / num_t_c) * th_main;
+                    const th2 = ((i + 1) / num_t_c) * th_main;
+                    
+                    for (let j = 0; j < num_p_c; j++) {
+                        const ph1 = (j / num_p_c) * 2 * Math.PI;
+                        const ph2 = ((j + 1) / num_p_c) * 2 * Math.PI;
+                        
+                        const p11 = projectSphere(th1, ph1);
+                        const p12 = projectSphere(th1, ph2);
+                        const p21 = projectSphere(th2, ph1);
+                        const p22 = projectSphere(th2, ph2);
+                        
+                        const avg_depth = (p11.depth + p12.depth + p21.depth + p22.depth) / 4;
+                        polygons.push({
+                            pts: [p11, p12, p22, p21],
+                            depth: avg_depth
+                        });
+                    }
+                }
+                
+                // Painters sort
+                polygons.sort((a,b) => a.depth - b.depth);
+                
+                polygons.forEach(poly => {
+                    ctx.beginPath();
+                    ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
+                    for(let k=1; k<4; k++) ctx.lineTo(poly.pts[k].x, poly.pts[k].y);
+                    ctx.closePath();
+                    
+                    ctx.fillStyle = 'rgba(0, 245, 160, 0.22)'; // Glowing green for main beam
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(0, 245, 160, 0.1)';
+                    ctx.stroke();
+                });
+                
+                // Draw boundary ring of Main Lobe
+                ctx.strokeStyle = 'var(--color-success)';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                for (let j = 0; j <= steps_p; j++) {
+                    const ph = (j / steps_p) * 2 * Math.PI;
+                    const p = projectSphere(th_main, ph);
+                    if (j === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                }
+                ctx.stroke();
+                
+                // Add labels on canvas
+                ctx.fillStyle = 'var(--color-success)';
+                ctx.font = 'bold 8.5px Inter';
+                // Find a projection point near edge of main lobe for labeling
+                const label_pt = projectSphere(th_main, 0);
+                ctx.fillText('θ_main', label_pt.x + 5, label_pt.y + 3);
+            }
+
+            // Register page visualizer initialization
+            window["initPageL4_26"] = function() {
+                const elements = [
+                    'slide-cos-n', 'slide-theta-main', 'slide-tilt-c'
+                ];
+                elements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', updateCalculusVisualizer);
+                    }
+                });
+                updateCalculusVisualizer();
+            };
+
+            // --- PAGE 19: 3D RADIATION CONTRAST VISUALIZER ---
+            let isDragging19 = false;
+            let startMouseX19 = 0;
+            let startMouseY19 = 0;
+            let startPitch19 = 30;
+            let startYaw19 = 45;
+
+            function initPageL4_19() {
+                const canvas = document.getElementById('canvas-3d-pattern-19');
+                if (!canvas) return;
+
+                const selectAnt = document.getElementById('select-ant-type-19');
+                const slideN = document.getElementById('slide-n-19');
+                const divN = document.getElementById('div-param-n-19');
+                const slidePitch = document.getElementById('slide-pitch-19');
+                const slideYaw = document.getElementById('slide-yaw-19');
+
+                // Toggle visibility of n slider
+                function toggleSliders() {
+                    if (selectAnt.value === 'directional') {
+                        divN.style.display = 'block';
+                    } else {
+                        divN.style.display = 'none';
+                    }
+                }
+
+                // Event Listeners
+                selectAnt.onchange = () => { toggleSliders(); update19(); };
+                if(slideN) slideN.oninput = update19;
+                slidePitch.oninput = update19;
+                slideYaw.oninput = update19;
+
+                // Mouse Dragging to Rotate
+                canvas.onmousedown = (e) => {
+                    isDragging19 = true;
+                    startMouseX19 = e.clientX;
+                    startMouseY19 = e.clientY;
+                    startPitch19 = parseFloat(slidePitch.value);
+                    startYaw19 = parseFloat(slideYaw.value);
+                };
+                window.onmousemove = (e) => {
+                    if (!isDragging19) return;
+                    const dx = e.clientX - startMouseX19;
+                    const dy = e.clientY - startMouseY19;
+                    let newYaw = startYaw19 - dx * 0.5;
+                    let newPitch = startPitch19 + dy * 0.5;
+                    
+                    if (newPitch > 80) newPitch = 80;
+                    if (newPitch < -80) newPitch = -80;
+                    while (newYaw > 180) newYaw -= 360;
+                    while (newYaw < -180) newYaw += 360;
+
+                    slidePitch.value = newPitch;
+                    slideYaw.value = newYaw;
+                    update19();
+                };
+                window.onmouseup = () => { isDragging19 = false; };
+
+                toggleSliders();
+                update19();
+
+                function update19() {
+                    const antType = selectAnt.value;
+                    const n = parseFloat(slideN.value);
+                    const pitch = parseFloat(slidePitch.value);
+                    const yaw = parseFloat(slideYaw.value);
+
+                    document.getElementById('val-n-19').innerText = n.toFixed(1);
+                    document.getElementById('val-pitch-19').innerText = Math.round(pitch) + '°';
+                    document.getElementById('val-yaw-19').innerText = Math.round(yaw) + '°';
+
+                    let d0 = 1.0;
+                    let descHtml = "";
+                    let badgeText = "";
+
+                    if (antType === 'iso') {
+                        d0 = 1.0;
+                        badgeText = "D₀ = 0.00 dBi (1.00)";
+                        descHtml = `
+                            <div style="background:rgba(255,255,255,0.03); padding:8px; border-radius:6px; border-left:3px solid var(--color-primary); font-size:0.71rem;">
+                                <strong style="color:white; font-size:0.74rem;">各向同性輻射模式 (Isotropic Source):</strong><br>
+                                • <b>物理定義</b>：能量無損耗地均勻向 $4\\pi$ 立體角球面擴散。<br>
+                                • <b>數學特徵</b>：$U(\\theta,\\phi) = U_{av}$，不隨角度變化。<br>
+                                • <b>方向性係數</b>：$D_0 = 1 \\Rightarrow 0\\text{ dBi}$。<br>
+                                <span style="color:var(--color-primary); font-weight:600;">※ 這是所有真實天線的基準參考。自然界中並不存在真正完美的各向同性點源天線。</span>
+                            </div>
+                        `;
+                    } else if (antType === 'dipole') {
+                        d0 = 1.64;
+                        badgeText = "D₀ = 2.15 dBi (1.64)";
+                        descHtml = `
+                            <div style="background:rgba(255,255,255,0.03); padding:8px; border-radius:6px; border-left:3px solid var(--color-success); font-size:0.71rem;">
+                                <strong style="color:white; font-size:0.74rem;">半波偶極子天線 (Half-Wave Dipole):</strong><br>
+                                • <b>物理特徵</b>：在 H 平面呈全向球對稱，但在 E 平面上下兩極存在輻射零點。<br>
+                                • <b>指向特徵</b>：能量被壓扁呈「甜甜圈 (Torus)」形狀，側面輻射最強。<br>
+                                • <b>數學強度</b>：$U(\\theta) \\approx \\sin^3\\theta$ (場強正比於 $\\sin\\theta$)。<br>
+                                • <b>方向性係數</b>：$D_0 = 1.64 \\Rightarrow 2.15\\text{ dBi}$。<br>
+                                <span style="color:var(--color-success); font-weight:600;">※ 由於將本應流向上下兩極的能量擠壓到了水平面，側向的能量密度提升了 2.15 dB！</span>
+                            </div>
+                        `;
+                    } else {
+                        d0 = 2 * (n + 1);
+                        const db_val = 10 * Math.log10(d0);
+                        badgeText = `D₀ = ${db_val.toFixed(2)} dBi (${d0.toFixed(1)})`;
+                        descHtml = `
+                            <div style="background:rgba(255,255,255,0.03); padding:8px; border-radius:6px; border-left:3px solid var(--color-warning); font-size:0.71rem;">
+                                <strong style="color:white; font-size:0.74rem;">定向 $\\cos^n \\theta$ 指向性波束 (n = ${n}):</strong><br>
+                                • <b>物理特徵</b>：將全部功率鎖定在正前方單向球冠內，波束高度收攏。<br>
+                                • <b>數學特徵</b>：$U(\\theta) = \\cos^{${n}}\\theta \\quad (0 \\le \\theta \\le 90^\\circ)$。<br>
+                                • <b>波束立體角</b>：$\\Omega_A = \\frac{2\\pi}{n+1} = ${(2*Math.PI/(n+1)).toFixed(4)}\\text{ rad}^2$。<br>
+                                • <b>方向性係數</b>：$D_0 = 2(n + 1) = ${d0.toFixed(1)} \\Rightarrow \\mathbf{${db_val.toFixed(2)}\\text{ dBi}}$。<br>
+                                <span style="color:var(--color-warning); font-weight:600;">※ 餘弦階數 n 越大，能量波束越窄，指向中央的能量密度被高倍率放大！</span>
+                            </div>
+                        `;
+                    }
+
+                    document.getElementById('badge-d0-19').innerText = badgeText;
+                    document.getElementById('info-contrast-19').innerHTML = descHtml;
+                    if (window.MathJax && window.MathJax.typesetPromise) {
+                        window.MathJax.typesetPromise([document.getElementById('info-contrast-19')]);
+                    }
+
+                    draw3DPattern(canvas, antType, n, pitch, yaw);
+                }
+            }
+
+            function draw3DPattern(canvas, type, n, pitch_deg, yaw_deg) {
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const r_max = w * 0.42;
+
+                ctx.clearRect(0, 0, w, h);
+
+                const rad_p = pitch_deg * Math.PI / 180;
+                const rad_y = yaw_deg * Math.PI / 180;
+
+                function project3D(x, y, z) {
+                    const x1 = x * Math.cos(rad_y) - y * Math.sin(rad_y);
+                    const y1 = x * Math.sin(rad_y) + y * Math.cos(rad_y);
+                    const y2 = y1 * Math.cos(rad_p) - z * Math.sin(rad_p);
+                    const z2 = y1 * Math.sin(rad_p) + z * Math.cos(rad_p);
+                    return { x: cx + x1, y: cy - y2, depth: z2 };
+                }
+
+                const steps_th = 20;
+                const steps_ph = 30;
+                const polygons = [];
+
+                for (let i = 0; i < steps_th; i++) {
+                    const th1 = (i / steps_th) * Math.PI;
+                    const th2 = ((i + 1) / steps_th) * Math.PI;
+
+                    for (let j = 0; j < steps_ph; j++) {
+                        const ph1 = (j / steps_ph) * 2 * Math.PI;
+                        const ph2 = ((j + 1) / steps_ph) * 2 * Math.PI;
+
+                        function getR(th, ph) {
+                            if (type === 'iso') return 1.0;
+                            if (type === 'dipole') return Math.sin(th) * Math.sin(th);
+                            if (type === 'directional') {
+                                if (th <= Math.PI / 2) return Math.pow(Math.cos(th), n);
+                                return 0.05;
+                            }
+                            return 1.0;
+                        }
+
+                        const r11 = getR(th1, ph1) * r_max;
+                        const r12 = getR(th1, ph2) * r_max;
+                        const r21 = getR(th2, ph1) * r_max;
+                        const r22 = getR(th2, ph2) * r_max;
+
+                        const p11 = project3D(r11 * Math.sin(th1) * Math.cos(ph1), r11 * Math.sin(th1) * Math.sin(ph1), r11 * Math.cos(th1));
+                        const p12 = project3D(r12 * Math.sin(th1) * Math.cos(ph2), r12 * Math.sin(th1) * Math.sin(ph2), r12 * Math.cos(th1));
+                        const p21 = project3D(r21 * Math.sin(th2) * Math.cos(ph1), r21 * Math.sin(th2) * Math.sin(ph1), r21 * Math.cos(th2));
+                        const p22 = project3D(r22 * Math.sin(th2) * Math.cos(ph2), r22 * Math.sin(th2) * Math.sin(ph2), r22 * Math.cos(th2));
+
+                        const avg_depth = (p11.depth + p12.depth + p21.depth + p22.depth) / 4;
+                        const avg_th = (th1 + th2) / 2;
+
+                        polygons.push({
+                            pts: [p11, p12, p22, p21],
+                            depth: avg_depth,
+                            th: avg_th
+                        });
+                    }
+                }
+
+                polygons.sort((a, b) => a.depth - b.depth);
+
+                polygons.forEach(poly => {
+                    ctx.beginPath();
+                    ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
+                    for (let k = 1; k < 4; k++) ctx.lineTo(poly.pts[k].x, poly.pts[k].y);
+                    ctx.closePath();
+
+                    const heat = 1.0 - (poly.th / Math.PI);
+                    let fillStyle = "";
+                    let strokeStyle = "";
+
+                    if (type === 'iso') {
+                        fillStyle = 'rgba(0, 242, 254, 0.12)';
+                        strokeStyle = 'rgba(0, 242, 254, 0.22)';
+                    } else if (type === 'dipole') {
+                        const eq_heat = Math.sin(poly.th);
+                        fillStyle = `rgba(${Math.floor(180 * eq_heat)}, 90, 255, 0.18)`;
+                        strokeStyle = `rgba(${Math.floor(180 * eq_heat)}, 90, 255, 0.3)`;
+                    } else {
+                        fillStyle = `rgba(255, ${Math.floor(200 * heat)}, 0, ${0.12 + heat * 0.15})`;
+                        strokeStyle = `rgba(255, ${Math.floor(200 * heat)}, 0, ${0.2 + heat * 0.2})`;
+                    }
+
+                    ctx.fillStyle = fillStyle;
+                    ctx.fill();
+                    ctx.strokeStyle = strokeStyle;
+                    ctx.lineWidth = 0.4;
+                    ctx.stroke();
+                });
+
+                // Draw Coordinate Axes (X, Y, Z)
+                const axis_len = r_max * 1.35;
+                const ax = project3D(axis_len, 0, 0);
+                const ay = project3D(0, axis_len, 0);
+                const az = project3D(0, 0, axis_len);
+                const aorigin = project3D(0, 0, 0);
+
+                ctx.lineWidth = 1.0;
+                ctx.strokeStyle = 'rgba(255, 99, 132, 0.5)';
+                ctx.beginPath(); ctx.moveTo(aorigin.x, aorigin.y); ctx.lineTo(ax.x, ax.y); ctx.stroke();
+                ctx.fillStyle = 'rgba(255, 99, 132, 0.8)';
+                ctx.font = '7px Fira Code'; ctx.fillText('X', ax.x + 3, ax.y + 3);
+
+                ctx.strokeStyle = 'rgba(75, 192, 192, 0.5)';
+                ctx.beginPath(); ctx.moveTo(aorigin.x, aorigin.y); ctx.lineTo(ay.x, ay.y); ctx.stroke();
+                ctx.fillStyle = 'rgba(75, 192, 192, 0.8)';
+                ctx.fillText('Y', ay.x + 3, ay.y + 3);
+
+                ctx.strokeStyle = 'rgba(54, 162, 235, 0.7)';
+                ctx.beginPath(); ctx.moveTo(aorigin.x, aorigin.y); ctx.lineTo(az.x, az.y); ctx.stroke();
+                ctx.fillStyle = 'rgba(54, 162, 235, 0.9)';
+                ctx.fillText('Z (Main Lobe)', az.x + 3, az.y - 3);
+            }
+
+            window.initPageL4_19 = initPageL4_19;
+
+            // --- PAGE 32: ANTENNA EFFECTIVE APERTURE & MISMATCH STREAMLINES ---
+            let animId32 = null;
+
+            function initPageL4_32() {
+                const canvas = document.getElementById('canvas-streamlines-32');
+                if (!canvas) return;
+
+                const slideAp = document.getElementById('slide-ap-32');
+                const slideEta = document.getElementById('slide-eta-ap-32');
+                const slideGamma = document.getElementById('slide-gamma-32');
+
+                slideAp.oninput = updateValues;
+                slideEta.oninput = updateValues;
+                slideGamma.oninput = updateValues;
+
+                const particles = [];
+                const maxParticles = 40;
+                for(let i=0; i<maxParticles; i++) {
+                    particles.push({
+                        x: Math.random() * -120,
+                        y: (i / maxParticles) * 230 + 20,
+                        speed: 1.6 + Math.random() * 0.4,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                const reflected = [];
+
+                updateValues();
+
+                if (animId32) cancelAnimationFrame(animId32);
+                function loop() {
+                    const pageCard = document.getElementById('page-32');
+                    if (pageCard && pageCard.classList.contains('active')) {
+                        drawApertureFlow(canvas, particles, reflected);
+                        animId32 = requestAnimationFrame(loop);
+                    }
+                }
+                loop();
+
+                function updateValues() {
+                    const ap = parseFloat(slideAp.value);
+                    const eta = parseFloat(slideEta.value) / 100;
+                    const gamma = parseFloat(slideGamma.value);
+
+                    document.getElementById('val-ap-32').innerText = ap.toFixed(1);
+                    document.getElementById('val-eta-ap-32').innerText = Math.round(eta*100) + '%';
+                    document.getElementById('val-gamma-32').innerText = gamma.toFixed(2);
+
+                    const ae = eta * ap;
+                    const mismatchFactor = 1.0 - (gamma * gamma);
+                    const aeRealized = mismatchFactor * ae;
+
+                    const mathHtml = `
+                        <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid var(--color-success); padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                            <div>
+                                <strong>1. 等效接收面積 $A_e$ (Effective Aperture)：</strong>
+                                $$A_e = \\eta_{ap} A_p$$
+                                $$A_e = ${eta.toFixed(2)} \\times ${ap.toFixed(1)}\\text{ cm}^2 = \\mathbf{${ae.toFixed(2)}\\text{ cm}^2}$$
+                            </div>
+                            <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                                <strong>2. 阻抗匹配失配因子 (Mismatch Loss Factor)：</strong>
+                                $$\\text{MLF} = 1 - |\\Gamma|^2 = 1 - ${gamma.toFixed(2)}^2 = \\mathbf{${mismatchFactor.toFixed(4)}}$$
+                                功率傳輸折損率：$\\mathbf{${((1 - mismatchFactor)*100).toFixed(1)}\\%}$。
+                            </div>
+                            <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px; color:var(--color-primary);">
+                                <strong>3. 實現等效接收面積 $A_{e,\\text{realized}}$：</strong>
+                                $$A_{e,\\text{realized}} = (1 - |\\Gamma|^2) A_e$$
+                                $$A_{e,\\text{realized}} = ${mismatchFactor.toFixed(4)} \\times ${ae.toFixed(2)}\\text{ cm}^2 = \\mathbf{${aeRealized.toFixed(2)}\\text{ cm}^2}$$
+                                <span style="font-size:0.65rem; color:var(--text-secondary);">※ 只有 $A_{e,\\text{realized}}$ 截獲的能量能真正傳輸給後級負載！</span>
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById('math-mismatch-steps').innerHTML = mathHtml;
+                    if (window.MathJax && window.MathJax.typesetPromise) {
+                        window.MathJax.typesetPromise([document.getElementById('math-mismatch-steps')]);
+                    }
+                }
+            }
+
+            function drawApertureFlow(canvas, particles, reflected) {
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const slideAp = document.getElementById('slide-ap-32');
+                const slideEta = document.getElementById('slide-eta-ap-32');
+                const slideGamma = document.getElementById('slide-gamma-32');
+                if (!slideAp || !slideEta || !slideGamma) return;
+
+                const ap = parseFloat(slideAp.value);
+                const eta = parseFloat(slideEta.value) / 100;
+                const gamma = parseFloat(slideGamma.value);
+
+                const antennaX = w * 0.8;
+                const antennaY = h / 2;
+                
+                const apHeight = ap * 1.5;
+                const aeHeight = apHeight * eta;
+
+                // 1. Draw Antenna physical shape (grey horn/patch shape)
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2.0;
+                ctx.fillStyle = 'rgba(30, 41, 59, 0.4)';
+                ctx.beginPath();
+                ctx.moveTo(antennaX, antennaY - apHeight/2);
+                ctx.lineTo(antennaX + 35, antennaY - 15);
+                ctx.lineTo(antennaX + 50, antennaY - 15);
+                ctx.lineTo(antennaX + 50, antennaY + 15);
+                ctx.lineTo(antennaX + 35, antennaY + 15);
+                ctx.lineTo(antennaX, antennaY + apHeight/2);
+                ctx.closePath();
+                ctx.stroke();
+                ctx.fill();
+
+                // Draw Physical Aperture Bar (Red dotted)
+                ctx.strokeStyle = 'rgba(255, 99, 132, 0.7)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(antennaX, antennaY - apHeight/2);
+                ctx.lineTo(antennaX, antennaY + apHeight/2);
+                ctx.stroke();
+
+                // Draw Effective Aperture Bar (Green glowing)
+                ctx.strokeStyle = 'rgba(0, 245, 160, 0.85)';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(antennaX - 4, antennaY - aeHeight/2);
+                ctx.lineTo(antennaX - 4, antennaY + aeHeight/2);
+                ctx.stroke();
+
+                // Text labels
+                ctx.fillStyle = 'rgba(255, 99, 132, 0.9)';
+                ctx.font = 'bold 7px Inter';
+                ctx.fillText(`Ap (Phys)`, antennaX + 6, antennaY - apHeight/2 - 3);
+
+                ctx.fillStyle = 'rgba(0, 245, 160, 1.0)';
+                ctx.fillText(`Ae (Eff)`, antennaX - 35, antennaY - aeHeight/2 - 3);
+
+                // Load indicator circle
+                const loadColor = `rgba(0, 242, 254, ${1.0 - gamma * gamma})`;
+                ctx.fillStyle = loadColor;
+                ctx.beginPath();
+                ctx.arc(antennaX + 43, antennaY, 5, 0, Math.PI*2);
+                ctx.shadowColor = 'var(--color-primary)';
+                ctx.shadowBlur = (1.0 - gamma * gamma) * 10;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // 2. Wavefront lines
+                ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+                ctx.lineWidth = 0.8;
+                const waveSpacing = 35;
+                const tFactor = (Date.now() / 250) % waveSpacing;
+                for (let wx = tFactor; wx < antennaX; wx += waveSpacing) {
+                    ctx.beginPath();
+                    ctx.moveTo(wx, 15);
+                    ctx.lineTo(wx, h - 15);
+                    ctx.stroke();
+                }
+
+                // 3. Move particles
+                particles.forEach(p => {
+                    p.x += p.speed;
+                    if (p.x >= antennaX) {
+                        p.x = -15;
+                        const dy = Math.abs(p.y - antennaY);
+                        if (dy <= aeHeight / 2) {
+                            if (Math.random() < (gamma * gamma)) {
+                                reflected.push({
+                                    x: antennaX - 5,
+                                    y: p.y,
+                                    speed: 2.2,
+                                    life: 1.0
+                                });
+                            }
+                        }
+                    }
+
+                    const dy = p.y - antennaY;
+                    let drawX = p.x;
+                    let drawY = p.y;
+
+                    const distToAnt = antennaX - p.x;
+                    if (distToAnt > 0 && distToAnt < 100) {
+                        const factor = (100 - distToAnt) / 100;
+                        if (Math.abs(dy) <= apHeight/2) {
+                            if (Math.abs(dy) <= aeHeight/2) {
+                                drawY = antennaY + dy * (1.0 - factor * 0.45);
+                            } else {
+                                drawY = antennaY + dy * (1.0 + factor * 0.25);
+                            }
+                        } else {
+                            drawY = antennaY + dy * (1.0 + factor * 0.08);
+                        }
+                    }
+
+                    ctx.strokeStyle = 'rgba(0, 242, 254, 0.07)';
+                    ctx.lineWidth = 0.6;
+                    ctx.beginPath();
+                    ctx.moveTo(Math.max(0, drawX - 30), p.y);
+                    ctx.lineTo(drawX, drawY);
+                    ctx.stroke();
+
+                    const dyAbs = Math.abs(p.y - antennaY);
+                    let color = 'rgba(255, 255, 255, 0.25)';
+                    if (dyAbs <= aeHeight / 2) {
+                        color = 'rgba(0, 245, 160, 0.85)';
+                    } else if (dyAbs <= apHeight / 2) {
+                        color = 'rgba(255, 99, 132, 0.4)';
+                    }
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.arc(drawX, drawY, 1.3, 0, Math.PI*2);
+                    ctx.fill();
+                });
+
+                // Reflected particles
+                for (let i = reflected.length - 1; i >= 0; i--) {
+                    const rp = reflected[i];
+                    rp.x -= rp.speed;
+                    rp.life -= 0.018;
+
+                    if (rp.life <= 0 || rp.x < 0) {
+                        reflected.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.fillStyle = `rgba(255, 159, 64, ${rp.life})`;
+                    ctx.beginPath();
+                    ctx.arc(rp.x, rp.y + Math.sin(rp.x * 0.15) * 3, 1.5, 0, Math.PI*2);
+                    ctx.fill();
+                }
+            }
+
+            window.initPageL4_32 = initPageL4_32;
+            </script>
+        </div>
+
+        <!-- PAGE 32 ~ 35 CONTENT -->
+        <div id="page-32" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 32 ~ 35 頁 (Page 32~35)
+                </div>
+                <h1 class="main-title">Aperture <span>Efficiency & Mismatch</span></h1>
+                <p class="main-description">
+                    本頁介紹了孔徑效率 (Aperture Efficiency)、天線接收等效面積 (Effective Aperture) 以及考量傳輸阻抗失配後的實現接收面積與其實現增益 (Realized Gain)。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>天線接收等效孔徑與阻抗失配流線捕獲儀 (Antenna Effective Aperture & Mismatch Streamlines Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            動態渲染入射電磁平面波被天線接收面「吞噬、截獲」的流線軌跡。透過滑動孔徑物理大小、孔徑效率以及傳輸線失配反射係數，直觀解剖物理孔徑 $A_p$、等效接收面積 $A_e$ 與最終被接收負載吸收的實現等效孔徑 $A_{e,\text{realized}}$ 之間的物理轉換！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 290px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    天線物理與效率參數
+                                </div>
+                                
+                                <!-- Physical Aperture Ap -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>物理孔徑 Ap (cm²):</span>
+                                        <span id="val-ap-32" style="color: var(--color-primary); font-weight:700;">60.0</span>
+                                    </div>
+                                    <input type="range" id="slide-ap-32" min="20" max="100" step="5" value="60" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Aperture Efficiency eta_ap -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>孔徑效率 η_ap (%):</span>
+                                        <span id="val-eta-ap-32" style="color: var(--color-success); font-weight:700;">70%</span>
+                                    </div>
+                                    <input type="range" id="slide-eta-ap-32" min="10" max="100" step="5" value="70" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-warning); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    傳輸線阻抗匹配
+                                </div>
+
+                                <!-- Reflection Coefficient |Gamma| -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>反射係數 |Γ| (Mismatch):</span>
+                                        <span id="val-gamma-32" style="color: var(--color-warning); font-weight:700;">0.30</span>
+                                    </div>
+                                    <input type="range" id="slide-gamma-32" min="0.0" max="0.9" step="0.05" value="0.3" style="width: 100%; margin-top: 4px; accent-color: var(--color-warning);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; width: 100%;">
+                                <!-- Canvas Frame -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 290px; position:relative; overflow:hidden;">
+                                    <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">APERTURE STREAMLINES FLOW</div>
+                                    <canvas id="canvas-streamlines-32" width="310" height="270" style="max-height: 270px; max-width: 310px;"></canvas>
+                                </div>
+
+                                <!-- Math and physics contrast panel -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; font-size:0.72rem;">
+                                    <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-success); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><i class="fa-solid fa-calculator"></i> 電磁能量轉換計算步序</span>
+                                    </div>
+                                    
+                                    <div id="math-mismatch-steps" style="font-family: var(--font-inter); line-height: 1.65; color: var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                                        <!-- Dynamic Math -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>實現增益：考量天線效率與阻抗匹配後的最終成果</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        我們已經知道，天線在特定方向的增益 $G(\theta, \phi)$ 是考量了熱輻射損耗效率 $\eta_{rad}$ 後的方向性修正：
+                        $$G(\theta, \phi) = \eta_{rad} D(\theta, \phi)$$
+                        但在真正的工程調試中，天線與前級射頻收發晶片（通常是 $50\,\Omega$）之間還存在著**阻抗失配**，這會引起能量的二次反射回波折損。
+                        
+                        **實現增益 (Realized Gain) 的最終定義**：
+                        為了表徵整個系統真正發射出去的電磁能量增益，我們必須將**阻抗失配因子 $1 - |\Gamma|^2$** 也納入考量！得到實現增益 $G_{realized}$：
+                        <div class="formula-box">
+                            $$G_{realized}(\theta, \phi) = (1 - |\Gamma|^2) G(\theta, \phi) = (1 - |\Gamma|^2) \eta_{rad} D(\theta, \phi)$$
+                        </div>
+                        其中，反射係數為 $\Gamma = \frac{Z_{in} - Z_0}{Z_{in} + Z_0}$。
+                        這項物理公式將我們在 **Lecture 3 學到的傳輸線失配**與 **Lecture 4 學到的天線空間方向性**完美合攏！這告訴射頻工程師一個鐵律：不論您的天線設計得如何巧奪天工，方向性 $D_0$ 如何高聳，如果阻抗匹配段沒有做好，大量的反射回波同樣會毀掉這一切，讓「實現增益」一敗塗地！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 2;
+        const DEFAULT_PAGE = 16;
+    </script>
+    <script src="resource/common_l4.js"></script>
+</body>
+</html>

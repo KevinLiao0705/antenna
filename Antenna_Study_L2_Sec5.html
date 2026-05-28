@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天線電路參數深度導讀手冊 (Lecture 2: Circuit Parameters)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-wave-square"></i>
+                <span>天線電路參數深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 2: Circuit Parameters</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>課程研讀解鎖進度</span>
+                    <strong id="unlocked-count">132 / 132 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100.0%;"></div>
+                </div>
+            </div>
+        </div>
+        
+        
+            <!-- 練習題入口 -->
+            <a href="Antenna_Study_L2_Questions.html" class="exercise-btn" style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(177, 99, 255, 0.15));
+                border: 1px solid rgba(0, 242, 254, 0.3);
+                border-radius: 10px;
+                padding: 10px 14px;
+                margin: 15px 0 5px;
+                color: #00f2fe;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.88rem;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(0, 242, 254, 0.1);
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0, 242, 254, 0.25)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 15px rgba(0, 242, 254, 0.1)';">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>100題精選解題手冊</span>
+                <span style="margin-left: auto; font-size: 0.75rem; background: rgba(0, 242, 254, 0.2); padding: 2px 6px; border-radius: 12px; color: white;">HOT</span>
+            </a>
+            <!-- 麥克斯韋方程入口 -->
+            <a href="Maxwell_Equations_Visualizer.html" class="maxwell-btn" style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(52, 211, 153, 0.15));
+                border: 1px solid rgba(52, 211, 153, 0.3);
+                border-radius: 10px;
+                padding: 10px 14px;
+                margin: 5px 0 15px;
+                color: #34d399;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.88rem;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(52, 211, 153, 0.1);
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(52, 211, 153, 0.25)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 15px rgba(52, 211, 153, 0.1)';">
+                <i class="fa-solid fa-compass-drafting"></i>
+                <span>麥克斯韋方程可視化</span>
+                <span style="margin-left: auto; font-size: 0.75rem; background: rgba(52, 211, 153, 0.2); padding: 2px 6px; border-radius: 12px; color: white;">LIVE</span>
+            </a>
+
+
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content wrapper -->
+    <main class="main-content">
+        <div class="section-content-wrapper">
+        
+        <!-- PAGE 124 -->
+        <div id="page-124" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 124 頁 (Page 124) - Section 2.5：天線阻抗與電路等效分析
+                </div>
+                <h1 class="main-title">Section 2.5: <span>Antenna Impedance</span></h1>
+                <p class="main-description">
+                    歡迎進入《天線 Lecture 2: Circuit Parameters》的手冊終章：<strong>天線輸入阻抗與等效電路分析 (Antenna Impedance & Equivalent Circuit)</strong>！<br>
+                    在前面的章節中，我們完美解剖了傳輸線模型、頻域反射、史密斯圓圖匹配以及有損耗衰減。然而，傳輸線的終端通常是<strong>天線 (Antenna)</strong>。天線扮演著將導行電磁波轉換為空間輻射電磁波的關鍵轉換角色。對於前級發射機與饋電電纜而言，天線可以等效為一個複數負載阻抗 $Z_A$。這個輸入阻抗是由什麼物理機制決定的？如何推導出天線的輻射電阻與高頻表面損耗？如何確保天線與傳輸線匹配以發揮最大輻射效率？本章節將為您解開天線電磁阻抗的本質！
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 124 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-124" style="background: #090f1d; padding: 30px; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 250px; border-radius: 8px;">
+                    <div style="font-family: var(--font-outfit); font-size: 2.2rem; font-weight: 800; color: white; margin-bottom: 10px; text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);">
+                        2.5 Antenna Impedance
+                    </div>
+                    <div style="font-family: var(--font-inter); font-size: 1.1rem; color: var(--color-primary); font-weight: 600; letter-spacing: 2px;">
+                        天線阻抗、等效電路與回波損耗匹配
+                    </div>
+                    <div style="margin-top: 20px; width: 80px; height: 3px; background: linear-gradient(90deg, var(--color-primary), #10b981);"></div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 124 -->
+
+        <!-- PAGE 125 -->
+        <div id="page-125" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 125 頁 (Page 125) - 發射天線之電磁等效電路與功率流向
+                </div>
+                <h1 class="main-title">Equivalent Circuit of <span>Transmitting Antennas</span></h1>
+                <p class="main-description">
+                    在<strong>發射模式 (Transmitting Mode)</strong> 下，發射機與饋電電纜可以簡化為帶有戴維寧等效源電壓 $V_S$ 與源阻抗 $Z_S$ 的信號源。傳輸線本身具有特性阻抗 $Z_0$。對於這條電纜而言，天線的物理存在可以完美簡化為一個<strong>複數輸入阻抗 $Z_A$</strong>：
+                    $$Z_A = R_{total} + j X_A = (R_r + R_L) + j X_A$$
+                    其中：<br>
+                    1. $R_r$ (輻射電阻)：代表天線將高頻電流能量轉化為自由空間無線電波輻射，永遠散逸不再返回的等效耗電電阻。<br>
+                    2. $R_L$ (損耗電阻)：代表天線金屬導體表面及介質摩擦產生的焦耳熱耗散電阻。<br>
+                    3. $X_A$ (天線電抗)：代表天線近場（反應場，Reactive Field）儲存的電場與磁場能量，不產生有功輻射。<br>
+                    本頁配備「發射天線能量匹配與反射動畫仿真儀」，動態展示阻抗失配時反射波與焦耳熱損耗的物理景象！
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 125 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-125" style="background: #090f1d; padding: 20px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Equivalent Circuit of Transmitting Antennas</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Transmitting Mode</span>
+                    </div>
+
+                    <div style="display: flex; width: 100%; gap: 15px; margin-top: 12px; flex-wrap: wrap;">
+                        <!-- Left Block: Circuits description -->
+                        <div style="flex: 1.1; min-width: 290px; display: flex; flex-direction: column; gap: 6px; font-size: 0.72rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.45; display: flex; flex-direction: column; gap: 4px;">
+                                <h3 style="color: var(--color-primary); margin: 0 0 3px 0; font-size: 0.85rem;">【發射天線阻抗核心物理定義】</h3>
+                                <span>• **複數天線阻抗 $Z_A$**: $Z_A = (R_r + R_L) + j X_A$</span>
+                                <span>• **輻射有功**: $R_r$ (Radiation resistance) $\rightarrow$ 離開天線輻射</span>
+                                <span>• **熱量耗散**: $R_L$ (Loss resistance) $\rightarrow$ 導體發熱歐姆損耗</span>
+                                <span>• **近場儲能**: $X_A$ (Reactance) $\rightarrow$ 天線周圍無功場</span>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.7rem; margin-top: 2px;">
+                                <div>
+                                    <span style="color: #94a3b8;">輻射阻值 $R_r$:</span>
+                                    <input type="range" id="rrSlider125" min="10" max="150" step="5" value="50" style="width: 100%;">
+                                </div>
+                                <div>
+                                    <span style="color: #94a3b8;">損耗阻值 $R_L$:</span>
+                                    <input type="range" id="rlSlider125" min="0" max="50" step="2" value="5" style="width: 100%;">
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: #94a3b8;">無功電抗 $X_A$:</span>
+                                        <span id="xaVal125_text" style="color: #f472b6; font-weight: bold;">+0 Ω</span>
+                                    </div>
+                                    <input type="range" id="xaSlider125" min="-100" max="100" step="5" value="0" style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Dynamic circuit simulation -->
+                        <div style="flex: 0.9; min-width: 250px; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+                            <div style="text-align: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600;">
+                                <i class="fa-solid fa-network-wired"></i> 發射機與天線等效電路能量流動仿真
+                            </div>
+                            <canvas id="canvasSmith125" width="220" height="150" style="background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; height: auto; max-width: 220px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 125
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div class="detailed-explanation">
+                <h2 class="section-title"><i class="fa-solid fa-chart-pie"></i> 天線能量傳輸效率與匹配分析 (Transmission Analysis Panel)</h2>
+                
+                <div class="grid-3-col">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <span>輸入功率狀態</span>
+                        </div>
+                        <div class="card-text">
+                            <ul style="margin: 0; padding-left: 15px; font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; line-height: 1.55;">
+                                <li>天線特性阻抗 $Z_A$: <strong id="resZA_125" style="color: #38bdf8; font-family: Fira Code, monospace;">50.0 + j0.0 Ω</strong></li>
+                                <li>反射係數 $|\Gamma_L|$: <strong id="resGamma_125" style="color: #ef4444; font-family: Fira Code, monospace;">0.00</strong></li>
+                                <li>天線吸收率 (Pacc): <strong id="resPacc_125" style="color: #34d399; font-family: Fira Code, monospace;">100.0%</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            <span>內部耗散比例</span>
+                        </div>
+                        <div class="card-text">
+                            <ul style="margin: 0; padding-left: 15px; font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; line-height: 1.55;">
+                                <li>有功輻射比率: <strong id="resPrad_125" style="color: #38bdf8; font-family: Fira Code, monospace;">90.9%</strong></li>
+                                <li>熱能損耗比率: <strong id="resPloss_125" style="color: #ef4444; font-family: Fira Code, monospace;">9.1%</strong></li>
+                                <li><strong>天線輻射效率 $\eta_{rad}$</strong>: <strong id="resEff_125" style="color: #10b981; font-size: 0.95rem; font-family: Fira Code, monospace;">90.9%</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>智慧阻抗調諧建議</span>
+                        </div>
+                        <div class="card-text">
+                            <div id="resAdvice125" style="background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2); padding: 8px 10px; border-radius: 4px; font-size: 0.75rem; color: #34d399; min-height: 65px;">
+                                偵測中...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 125 -->
+
+        <!-- PAGE 126 -->
+        <div id="page-126" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 126 頁 (Page 126) - 天線輸入電阻之功耗分配與輻射本質
+                </div>
+                <h1 class="main-title">Antenna Impedance <span>(1/4)</span></h1>
+                <p class="main-description">
+                    要對天線進行阻抗分析，首先必須給天線定義一對<strong>合適的輸入端子 (Input Terminals)</strong>。以此輸入端子作為參考基準，我們可以量測出流經端子的輸入高頻電流 $I_{in}$ 及其振幅 $|I_{in}|$。天線內部的輸入電阻 $R_{total}$ 即代表端子所能接收的所有能量耗散：
+                    $$P_{in} = \frac{1}{2} |I_{in}|^2 R_{total}$$
+                    依據能量守恆定律，高頻交變能量被輸入天線後，會以兩種截然不同的物理路徑<strong>被消耗 (Dissipated)</strong>：<br>
+                    1. <strong>輻射功率 (Radiated Power, $P_r$)</strong>：高頻交變電流在開路導體上急劇加速，激發出電磁波離開天線並射向無窮遠處的太空，永遠不再返回天線。這部分有功功率等效為在<strong>輻射電阻 ($R_r$)</strong> 上消耗的有功功率：$P_r = \frac{1}{2} |I_{in}|^2 R_r$。<br>
+                    2. <strong>熱損耗功率 (Ohmic Loss Power, $P_L$)</strong>：因為天線金屬導體存在表面電阻、介質存在漏電摩擦，部分高頻電能直接轉化為焦耳熱能，導致天線本體發熱。這部分損耗等效為在<strong>損耗電阻 ($R_L$)</strong> 上消耗的熱功率：$P_L = \frac{1}{2} |I_{in}|^2 R_L$。
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 126 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-126" style="background: #090f1d; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Antenna Impedance (1/4)</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Ohmic Dissipation & Radiation</span>
+                    </div>
+
+                    <div style="display: flex; width: 100%; gap: 15px; margin-top: 15px; flex-wrap: wrap; height: 100%;">
+                        <!-- Left Block: Outline of dissipation -->
+                        <div style="flex: 1.1; min-width: 290px; display: flex; flex-direction: column; gap: 8px; font-size: 0.72rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.45;">
+                                <h3 style="color: var(--color-primary); margin: 0 0 5px 0; font-size: 0.85rem;">【天線輸入有功功率分配】</h3>
+                                1. **輸入總功率 (Pin)**: $P_{in} = \frac{1}{2} |I_{in}|^2 (R_r + R_L)$<br>
+                                2. **有功輻射路徑**: 電磁能擴散發射，射入宇宙不返回 $\rightarrow P_r$<br>
+                                3. **熱能損耗路徑**: 高頻表面損耗、發熱耗散 $\rightarrow P_L$<br>
+                                4. **核心目標**: 最大化 $R_r$，極小化 $R_L$，使輻射效率接近 100%！
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Curve plotting or visual flow -->
+                        <div style="flex: 0.9; min-width: 250px; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center;">
+                            <div style="text-align: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600; margin-bottom: 2px;">
+                                <i class="fa-solid fa-shuffle"></i> 輸入能量流 (Power Flow) 分叉與分配動態圖
+                            </div>
+                            <canvas id="canvasSmith126" width="220" height="130" style="background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; height: auto; max-width: 220px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 126
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 126 -->
+
+        <!-- PAGE 127 -->
+        <div id="page-127" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 127 頁 (Page 127) - 微小偶極天線輻射電阻 Rr 定量計算法與經典數據
+                </div>
+                <h1 class="main-title">Antenna Impedance <span>(2/4) - Rr Calculation</span></h1>
+                <p class="main-description">
+                    如何定量計算天線的輻射功率 $P_r$，進而求得<strong>輻射電阻 ($R_r$)</strong>？<br>
+                    依據坡印廷定理 (Poynting Theorem)，我們可以通過對天線遠場 (Far Field) 包圍閉合球面上 Poynting 向量的實部進行面積分，求解出流出包絡面的淨輻射功率 $P_r$：
+                    $$P_r = \frac{1}{2} \iint_{s} \text{Re}(\mathbf{E} \times \mathbf{H}^*) \cdot d\mathbf{s}$$
+                    對於高頻領域最經典的<strong>微小偶極天線 (Short Dipole, $L \ll \lambda$)</strong>，若假設天線導線上高頻電流為均勻分佈，經極坐標積分推導，其輻射電阻呈現極具幾何特徵的平方項規律：
+                    $$R_r = 80 \pi^2 \left( \frac{L}{\lambda} \right)^2$$
+                    <strong>【重要物理警示】</strong>：微小偶極子的電磁尺寸 $L/\lambda$ 極小。這意味著：<br>
+                    - 當 $L/\lambda = 0.05$ 時，輻射電阻僅為 $R_r \approx 2.0\,\Omega$！<br>
+                    - 當 $L/\lambda = 0.1$ 時，輻射電阻也僅為 $R_r \approx 7.9\,\Omega$！<br>
+                    如此微小的輻射電阻在實際應用中極難與標準 $50\,\Omega$ 饋電電纜進行阻抗匹配，且容易使天線輻射效率被損耗電阻 $R_L$ 完全碾壓。本頁為您提供「微小偶極天線尺寸輻射電阻計算儀」！
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 127 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-127" style="background: #090f1d; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Antenna Impedance (2/4) - Rr</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Radiation Resistance of Short Dipoles</span>
+                    </div>
+
+                    <div style="display: flex; width: 100%; gap: 15px; margin-top: 12px; flex-wrap: wrap;">
+                        <!-- Left Block: Curves & Text -->
+                        <div style="flex: 1.1; min-width: 280px; display: flex; flex-direction: column; gap: 6px; font-size: 0.72rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.4;">
+                                <h3 style="color: var(--color-primary); margin: 0 0 4px 0; font-size: 0.85rem;">【微小偶極天線經典 Rr 數據對照】</h3>
+                                <ul style="margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 3px;">
+                                    <li>當 $L/\lambda = 0.05$ 時：$R_r \approx 80\pi^2(0.0025) \approx 1.97\,\Omega$ (阻值極低)</li>
+                                    <li>當 $L/\lambda = 0.10$ 時：$R_r \approx 80\pi^2(0.01) \approx 7.90\,\Omega$</li>
+                                    <li><strong>特點</strong>：天線電磁長度越小，輻射能力衰退越嚴重！</li>
+                                </ul>
+                            </div>
+                            <div style="margin-top: 4px; display: flex; align-items: center; gap: 8px;">
+                                <span style="color: #cbd5e1; font-weight: 600;">調節長度比 $L/\lambda$:</span>
+                                <input type="range" id="baSlider127" min="0.01" max="0.25" step="0.01" value="0.08" style="flex: 1;">
+                                <span id="baVal127_text" style="font-weight: bold; color: var(--color-primary); min-width: 45px; text-align: right;">0.08</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Dynamic Curve Plotting -->
+                        <div style="flex: 0.9; min-width: 250px; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+                            <div style="text-align: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600;">
+                                <i class="fa-solid fa-broadcast-tower"></i> 偶極子電磁輻射電場與 Rr 計算
+                            </div>
+                            <canvas id="canvasSmith127" width="220" height="170" style="background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; height: auto; max-width: 220px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 127
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div class="detailed-explanation">
+                <h2 class="section-title"><i class="fa-solid fa-server"></i> 偶極子電磁尺寸輻射有功即時解算盤 (Dipole Rr Solver)</h2>
+                
+                <div class="grid-2-col">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-cube"></i>
+                            <span>1. 幾何長度與工作頻率設定</span>
+                        </div>
+                        <div class="card-text" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.8rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: #cbd5e1;">偶極子物理總長 $L$:</span>
+                                <span style="font-weight: 700; color: white;"><span id="outL127">0.12</span> 米</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: #cbd5e1;">自由空間工作波長 $\lambda$:</span>
+                                <span style="font-weight: 700; color: white;"><span id="outLambda127">1.50</span> 米 (200 MHz)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-gauge"></i>
+                            <span>2. 輻射電阻計算讀數</span>
+                        </div>
+                        <div class="card-text">
+                            <div style="background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 4px; display: flex; flex-direction: column; gap: 3px;">
+                                <div style="color: #64748b; font-size: 0.68rem;">精密計算輻射電阻 (Radiation Resistance Rr)</div>
+                                <div id="resRr127" style="font-weight: 700; color: #fbbf24; font-family: Fira Code, monospace; font-size: 1.05rem;">5.05 Ω</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 127 -->
+
+        <!-- PAGE 128 -->
+        <div id="page-128" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 128 頁 (Page 128) - 導體高頻趨膚效應與天線歐姆熱損耗電阻定量計算
+                </div>
+                <h1 class="main-title">Antenna Impedance <span>(3/4) - Ohmic Loss</span></h1>
+                <p class="main-description">
+                    天線的<strong>損耗電阻 ($R_L$)</strong> 主要是由導體的歐姆損耗與電介質材料耗散引起的。對於普通直流電流，導線的電阻為 $R = \frac{L}{\sigma A}$。然而，在射頻高頻下，導體內部的電磁場會將交流電流強力推向導體的極表層傳輸，這就是著名的<strong>趨膚效應 (Skin Effect)</strong>！<br>
+                    電流在厚度方向上的分佈被嚴重縮減為一個特徵尺度，即<strong>趨膚深度 ($\delta_s$)</strong>：
+                    $$\delta_s = \frac{1}{\sqrt{\pi f \mu \sigma}}$$
+                    對於直徑為 $d$、長度為 $L$、相對導磁率為 $\mu$ 且電導率為 $\sigma$ 的細線天線導體，其電流僅存在於管狀表層，這使電流流通截面積大幅縮水為 $A \approx \pi d \delta_s$。因此，高頻細線天線的損耗電阻為：
+                    $$R_L = \frac{L}{\pi d \sigma \delta_s} = \frac{L}{d} \sqrt{\frac{f \mu}{\pi \sigma}}$$
+                    本頁為您提供「天線金屬高頻趨膚表面電阻求解儀」，直觀展示頻率越高、導體表面電流層越薄、發熱損耗越劇烈的物理本質！
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 128 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-128" style="background: #090f1d; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Antenna Impedance (3/4) - RL</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Ohmic Loss of Thin-wire Antennas</span>
+                    </div>
+
+                    <div style="display: flex; width: 100%; gap: 15px; margin-top: 12px; flex-wrap: wrap;">
+                        <!-- Left Block: Formula outline -->
+                        <div style="flex: 1.1; min-width: 280px; display: flex; flex-direction: column; gap: 6px; font-size: 0.72rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.45; display: flex; flex-direction: column; gap: 3px;">
+                                <h3 style="color: var(--color-primary); margin: 0 0 4px 0; font-size: 0.85rem;">【金線天線高頻歐姆損耗規律】</h3>
+                                <span>• **高頻表面截面面積 $A$**: $A \approx \pi d \delta_s$</span>
+                                <span>• **表面電阻 $R_s$**: $R_s = \sqrt{\frac{\pi f \mu}{\sigma}}$</span>
+                                <span>• **高頻總損耗阻值 $R_L$**: $R_L = \frac{L}{d} \sqrt{\frac{f \mu}{\pi \sigma}}$</span>
+                                <span>• **特徵**: 頻率 $f$ 越高，趨膚層 $\delta_s$ 越薄，電阻 $R_L$ 越大！</span>
+                            </div>
+                            
+                            <!-- Inputs -->
+                            <div style="display: flex; gap: 8px; font-size: 0.7rem; align-items: center; margin-top: 4px;">
+                                <span style="color: #cbd5e1; font-weight: bold;">材質:</span>
+                                <select id="metalSelect128" style="background: #0d1527; color: white; border: 1px solid rgba(255,255,255,0.15); padding: 3px 6px; border-radius: 4px; font-weight: bold;">
+                                    <option value="copper">純銅 (Copper)</option>
+                                    <option value="aluminum">純鋁 (Aluminum)</option>
+                                    <option value="iron">軟鐵 (Iron - 磁性大)</option>
+                                </select>
+                                <span style="color: #cbd5e1; font-weight: bold; margin-left: 5px;">頻率 $f$:</span>
+                                <input type="range" id="fSlider128" min="10" max="3000" step="50" value="800" style="flex: 1;">
+                                <span id="fVal128_text" style="font-weight: bold; color: var(--color-primary); min-width: 55px; text-align: right;">800 MHz</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Skin depth visual canvas -->
+                        <div style="flex: 0.9; min-width: 250px; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+                            <div style="text-align: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600;">
+                                <i class="fa-solid fa-ring"></i> 導體表面趨膚層高頻電流集中度圖
+                            </div>
+                            <canvas id="canvasSmith128" width="220" height="150" style="background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; height: auto; max-width: 220px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 128
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div class="detailed-explanation">
+                <h2 class="section-title"><i class="fa-solid fa-server"></i> 高頻趨膚表面電學數值即時求解盤 (Skin Depth Solver)</h2>
+                
+                <div class="grid-3-col">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-arrows-left-right"></i>
+                            <span>趨膚深度</span>
+                        </div>
+                        <div class="card-text" style="display: flex; flex-direction: column; justify-content: center; min-height: 70px;">
+                            <div style="color: #64748b; font-size: 0.65rem;">高頻趨膚深度 (Skin Depth, ds)</div>
+                            <div id="resDs128" style="font-weight: 700; color: #38bdf8; font-family: Fira Code, monospace; font-size: 1.05rem;">2.32 μm</div>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                            <span>表面電阻</span>
+                        </div>
+                        <div class="card-text" style="display: flex; flex-direction: column; justify-content: center; min-height: 70px;">
+                            <div style="color: #64748b; font-size: 0.65rem;">表面阻抗 (Surface Rs)</div>
+                            <div id="resRs128" style="font-weight: 700; color: #fbbf24; font-family: Fira Code, monospace; font-size: 1.05rem;">0.0074 Ω/sq</div>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-fire"></i>
+                            <span>天線損耗電阻</span>
+                        </div>
+                        <div class="card-text" style="display: flex; flex-direction: column; justify-content: center; min-height: 70px;">
+                            <div style="color: #64748b; font-size: 0.65rem;">天線高頻熱阻阻值 (RL)</div>
+                            <div id="resRl128" style="font-weight: 700; color: #ef4444; font-family: Fira Code, monospace; font-size: 1.05rem;">0.370 Ω</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 128 -->
+
+        <!-- PAGE 129 -->
+        <div id="page-129" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 129 頁 (Page 129) - 天線輸入電抗的無功儲能與電學諧振
+                </div>
+                <h1 class="main-title">Antenna Impedance <span>(4/4) - Reactance</span></h1>
+                <p class="main-description">
+                    天線輸入阻抗的虛部，即<strong>天線電抗 ($X_A$)</strong>，代表天線近場（感應近場）中儲存的電場與磁場能量。<br>
+                    - 當 $X_A \ne 0$ 時：信號源供給天線的電壓與電流產生相位差，導致源端必須為天線輸送<strong>無功功率 (Reactive Power)</strong>，能量在天線近場與電纜之間來回做無用吞吐，嚴重的無功電流會增加線路熱損耗。<br>
+                    - 當 $X_A = 0$ 時：代表輸入電壓與電流完全同相，此時天線達到<strong>諧振 (Resonance)</strong>，無功功率歸零，所有注入有功功率都完美流向輻射電阻 $R_r$ 與熱電阻 $R_L$。此時的工作頻率稱為<strong>諧振頻率 (Resonant Frequency)</strong>。<br>
+                    本頁為您提供「天線電抗無功相位示波器」，滑動調節頻率，實時觀看電壓與電流相位差以及瞬時功率在諧振與偏離時的動態波形！
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 129 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-129" style="background: #090f1d; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Antenna Impedance (4/4) - Reactance</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Energy Storage & Resonance</span>
+                    </div>
+
+                    <div style="display: flex; width: 100%; gap: 15px; margin-top: 12px; flex-wrap: wrap;">
+                        <!-- Left Block: Curves & Text -->
+                        <div style="flex: 1.1; min-width: 280px; display: flex; flex-direction: column; gap: 6px; font-size: 0.72rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.45; display: flex; flex-direction: column; gap: 3px;">
+                                <h3 style="color: var(--color-primary); margin: 0 0 4px 0; font-size: 0.85rem;">【天線電抗與近場儲存特徵】</h3>
+                                <span>• **電抗 $X_A \neq 0$**: 電容或電感無功性，高頻能量在天線近場來回吞吐</span>
+                                <span>• **諧振 $X_A = 0$**: 輸入無功歸零，純有功運作，輻射效能最高</span>
+                                <span>• **優化要求**: 調整工作頻率或增加外加匹配電感/電容使 $X_A = 0$！</span>
+                            </div>
+                            <div style="margin-top: 4px; display: flex; align-items: center; gap: 8px;">
+                                <span style="color: #cbd5e1; font-weight: 600;">調節頻率偏離諧振:</span>
+                                <input type="range" id="baSlider129" min="-90" max="90" step="5" value="0" style="flex: 1;">
+                                <span id="baVal129_text" style="font-weight: bold; color: var(--color-primary); min-width: 45px; text-align: right;">+0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Dynamic Curve Plotting -->
+                        <div style="flex: 0.9; min-width: 250px; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+                            <div style="text-align: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600;">
+                                <i class="fa-solid fa-chart-line"></i> 諧振電壓V/電流I與瞬時功率動態示波圖
+                            </div>
+                            <canvas id="canvasSmith129" width="220" height="150" style="background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; height: auto; max-width: 220px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 129
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div class="detailed-explanation">
+                <h2 class="section-title"><i class="fa-solid fa-network-wired"></i> 諧振功率相位與無功分量即時結算面板 (Phase Solver Panel)</h2>
+                
+                <div class="grid-2-col">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>1. 當前相位差及電抗性質</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px;">
+                                <div style="color: #64748b; font-size: 0.65rem;">天線阻抗電抗特性 (Reactance Nature)</div>
+                                <div id="resReactanceNature129" style="font-weight: 700; color: #34d399;">完美諧振狀態 (X = 0)</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px;">
+                                <div style="color: #64748b; font-size: 0.65rem;">電壓與電流相位差 (Phase Shift, theta)</div>
+                                <div id="resPhaseShift129" style="font-weight: 700; color: #38bdf8; font-family: Fira Code, monospace;">0.00 度 (同相運作)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-gauge-simple-high"></i>
+                            <span>2. 功率利用率結算</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px;">
+                                <div style="color: #64748b; font-size: 0.65rem;">天線功率因數 (Power Factor, cos theta)</div>
+                                <div id="resPf129" style="font-weight: 700; color: #fbbf24; font-family: Fira Code, monospace;">1.000 (100.0% 有功功率傳遞)</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px;">
+                                <div style="color: #64748b; font-size: 0.65rem;">近場無功功率吞吐比率 (Reactive Power Ratio)</div>
+                                <div id="resReactiveRatio129" style="font-weight: 700; color: #34d399; font-family: Fira Code, monospace;">0.00% (無任何能量滯留)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 129 -->
+
+        <!-- PAGE 130 -->
+        <div id="page-130" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 130 頁 (Page 130) - 反射係數與天線吸收功率分佈規律
+                </div>
+                <h1 class="main-title">Return Loss <span>(1/2) - Reflection</span></h1>
+                <p class="main-description">
+                    當饋電電纜特性阻抗 $Z_0$ 與天線輸入阻抗 $Z_A$ 不相等時，在天線與電纜對接端面上會發生波的反射。我們使用<strong>反射係數 ($\Gamma_L$)</strong> 來衡量這一失配程度：
+                    $$\Gamma_L = \frac{Z_A - Z_0}{Z_A + Z_0}$$
+                    反射係數 $|\Gamma_L|^2$ 的物理意義極為關鍵：它代表了饋電電纜輸送的入射功率中，<strong>被反射折返、未能注入天線的功率比例</strong>。相應地，天線所能真正吸收接受的功率（稱為 Accepted Power, $P_{accept}$）比例為：
+                    $$P_{accept} = P_{in} (1 - |\Gamma_L|^2)$$
+                    本頁與下一頁合併配備了「史密斯圓圖阻抗匹配大師求解面板」，請調整 sliders 控制天線阻抗 $Z_A = R_A + j X_A$，實時計算反射係數與能量吸收效率，並在史密斯圖上精確定位匹配點！
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 130 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-130" style="background: #090f1d; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Return Loss (1/2) - Reflection</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Reflection Coefficient Gamma</span>
+                    </div>
+
+                    <div style="display: flex; width: 100%; gap: 15px; margin-top: 12px; flex-wrap: wrap;">
+                        <!-- Left Block: Outline of reflection -->
+                        <div style="flex: 1.1; min-width: 280px; display: flex; flex-direction: column; gap: 6px; font-size: 0.72rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.45; display: flex; flex-direction: column; gap: 3px;">
+                                <h3 style="color: var(--color-primary); margin: 0 0 4px 0; font-size: 0.85rem;">【天線吸收功率與匹配】</h3>
+                                <span>• **反射係數 $\Gamma_L$**: $\Gamma_L = \frac{Z_A - Z_0}{Z_A + Z_0}$</span>
+                                <span>• **反射功率比例**: $|\Gamma_L|^2$ (Reflected Power Ratio)</span>
+                                <span>• **天線吸收功率**: $P_{accept} = Pin (1 - |\Gamma_L|^2)$</span>
+                                <span>• **極致匹配**: 當 $Z_A = Z_0$ 時，$\Gamma_L = 0 \rightarrow$ $100\%$ 電能注入天線！</span>
+                            </div>
+                            
+                            <!-- Impedance input sliders -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.7rem; margin-top: 4px;">
+                                <div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: #cbd5e1; font-weight: bold;">天線阻抗 $R_A$:</span>
+                                        <span id="raVal130_text" style="color: var(--color-primary); font-weight: bold;">50 Ω</span>
+                                    </div>
+                                    <input type="range" id="raSlider130" min="5" max="200" step="5" value="50" style="width: 100%;">
+                                </div>
+                                <div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: #cbd5e1; font-weight: bold;">天線電抗 $X_A$:</span>
+                                        <span id="xaVal130_text" style="color: #f472b6; font-weight: bold;">+0 Ω</span>
+                                    </div>
+                                    <input type="range" id="xaSlider130" min="-150" max="150" step="5" value="0" style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Dynamic Curve Plotting -->
+                        <div style="flex: 0.9; min-width: 250px; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+                            <div style="text-align: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600;">
+                                <i class="fa-solid fa-chart-pie"></i> 史密斯圖匹配位置與反射係數顯示
+                            </div>
+                            <canvas id="canvasSmith130" width="220" height="150" style="background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; height: auto; max-width: 220px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 130
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 130 -->
+
+        <!-- PAGE 131 -->
+        <div id="page-131" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 131 頁 (Page 131) - 回波損耗 (Return Loss) 定量分貝標準與業界匹配指標
+                </div>
+                <h1 class="main-title">Return Loss <span>(2/2) - Return Loss</span></h1>
+                <p class="main-description">
+                    為了精確量化反射比例，射頻工程界通常使用<strong>回波損耗 (Return Loss, RL)</strong>，單位為分貝 (dB)：
+                    $$\text{RL} = -10 \log_{10} |\Gamma_L|^2 = -20 \log_{10} |\Gamma_L| \quad (\text{dB})$$
+                    回波損耗的物理本質是：<strong>入射有功功率相比反射波有功功率高的分貝數</strong>。回波損耗 dB 數越大，代表反射功率越小，匹配程度越佳。<br>
+                    <strong>【射頻業界的三大經典匹配標準盤】</strong>：<br>
+                    1. **RL = 10 dB** (此時 $|\Gamma_L|^2 = 0.1$)：代表僅有 $10\%$ 的功率被反射折返，高達 <strong>90% 的功率成功被天線接受</strong>。這在天線與移動終端天線業界被公認為「良好匹配、VSWR $\le 2.0$、可正常商用」的黃金合格標準！<br>
+                    2. **RL = 6 dB** (此時 $|\Gamma_L|^2 = 0.25$)：代表 $25\%$ 的功率被反射，僅有 $75\%$ 功率被天線接受。匹配較為勉強。<br>
+                    3. **RL = 3 dB** (此時 $|\Gamma_L|^2 = 0.50$)：代表高達 $50\%$ 的能量被反射折返，天線僅拿到一半有功功率。這說明線路匹配極差，發射機有燒毀風險。
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 131 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-131" style="background: #090f1d; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Return Loss (2/2) - Return Loss</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Standard Benchmarks</span>
+                    </div>
+
+                    <div style="width: 100%; margin-top: 15px; overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.72rem; background: rgba(255,255,255,0.02); text-align: left; border: 1px solid rgba(255,255,255,0.08);">
+                            <thead>
+                                <tr style="background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.12); color: var(--color-primary);">
+                                    <th style="padding: 6px;">回波損耗 (Return Loss)</th>
+                                    <th style="padding: 6px;">反射功率比 $|\Gamma_L|^2$</th>
+                                    <th style="padding: 6px;">天線接受功率比 (Paccept)</th>
+                                    <th style="padding: 6px;">電磁匹配物理含意</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(16,185,129,0.08);" id="rowMatch10">
+                                    <td style="padding: 6px; font-weight: bold; color: #34d399;">10 dB</td>
+                                    <td style="padding: 6px; color: #cbd5e1;">0.10 (10%)</td>
+                                    <td style="padding: 6px; color: #cbd5e1; font-weight: bold;">90.0%</td>
+                                    <td style="padding: 6px; color: #34d399; font-weight: bold;">【商用優秀匹配 (VSWR &le; 2.0)】</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);" id="rowMatch6">
+                                    <td style="padding: 6px; font-weight: bold; color: #fbbf24;">6 dB</td>
+                                    <td style="padding: 6px; color: #cbd5e1;">0.25 (25%)</td>
+                                    <td style="padding: 6px; color: #cbd5e1; font-weight: bold;">75.0%</td>
+                                    <td style="padding: 6px; color: #fbbf24;">【勉強接收 (VSWR &le; 3.0)】</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);" id="rowMatch3">
+                                    <td style="padding: 6px; font-weight: bold; color: #ef4444;">3 dB</td>
+                                    <td style="padding: 6px; color: #cbd5e1;">0.50 (50%)</td>
+                                    <td style="padding: 6px; color: #cbd5e1; font-weight: bold;">50.0%</td>
+                                    <td style="padding: 6px; color: #ef4444;">【強烈失配 (一半能量反射!)】</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 131
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div class="detailed-explanation">
+                <h2 class="section-title"><i class="fa-solid fa-chart-column"></i> 阻抗回波損耗與駐波比 (VSWR) 高精算求解面板</h2>
+                
+                <div class="grid-2-col">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-square-poll-vertical"></i>
+                            <span>1. 匹配損耗精密數據結算</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px;">
+                                <div style="color: #64748b; font-size: 0.65rem;">回波損耗 (Return Loss, RL)</div>
+                                <div id="resRL_131" style="font-weight: 700; color: #fbbf24; font-family: Fira Code, monospace; font-size: 0.95rem;">26.02 dB</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <div style="color: #64748b; font-size: 0.65rem;">功率反射率 |Gamma|^2</div>
+                                    <div id="resRefPower131" style="font-weight: 700; color: #ef4444; font-family: Fira Code, monospace;">0.25%</div>
+                                </div>
+                                <div>
+                                    <div style="color: #64748b; font-size: 0.65rem;">電壓駐波比 (VSWR)</div>
+                                    <div id="resVswr131" style="font-weight: 700; color: #38bdf8; font-family: Fira Code, monospace;">1.10</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>2. 匹配物理反思</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.8rem; line-height: 1.55;">
+                            若天線阻抗 <span style="color: var(--color-primary); font-weight: bold;">$ZA$ 被調整為無限大 (開路) 或 0 (短路)</span>，反射係數的模 $|\Gamma_L|$ 都將完美歸一達到 $100\%$，此時回波損耗 $\text{RL} = 0\,\text{dB}$，輸入功率會全部被反射折返，天線完全無法發射訊號！只有當天線阻抗逼近饋電電纜特性阻抗時，回波損耗的分貝數才會呈對數級激增，代表能量幾乎無損注入天線！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 131 -->
+
+        <!-- PAGE 132 -->
+        <div id="page-132" class="page-content-card">
+            <!-- Badge & Header -->
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-compass" style="color: var(--color-primary);"></i> 當前研讀章節：第 132 頁 (Page 132) - 接收天線戴維寧等效電路與互易定理
+                </div>
+                <h1 class="main-title">Equivalent Circuit of <span>Receiving Antennas</span></h1>
+                <p class="main-description">
+                    天線除了用於發射，同樣廣泛用於<strong>接收模式 (Receiving Mode)</strong>。當外界電磁場入射並激發接收天線時，依據電磁場理論與電路原理，接收天線可以完美等效為一個<strong>戴維寧等效電路 (Thevenin Equivalent Circuit)</strong>：<br>
+                    1. <strong>戴維寧感應電壓 ($V_s$)</strong>：為空間入射電場 $\mathbf{E}$ 沿著天線導體幾何路徑的線積分：$V_s = \int \mathbf{E} \cdot d\mathbf{l}$。對於微小偶極天線而言，感應電壓可簡化為：$V_s \approx E_s \times L$（其中 $L$ 為偶極天線物理長度）。<br>
+                    2. <strong>天線等效內阻 ($Z_A'$)</strong>：這是本手冊最優美的電磁學結論！依據經典的<strong>互易定理 (Reciprocal Theorem)</strong>，接收天線內部的等效戴維寧內阻 $Z_A'$，在物理數值上與其作為發射天線時的輸入阻抗 $Z_A$ <strong>完全相同 (Identical)</strong>：
+                    $$Z_A' = Z_A = (R_r + R_L) + j X_A$$
+                    本頁配備「接收天線最大功率傳輸與阻抗共軛匹配仿真儀」，動態演示電磁互易性及接收端能量捕獲！
+                </p>
+            </div>
+
+            <!-- Slide Simulation -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 132 of 132</span>
+                </div>
+
+                <div class="slide-sim-card slide-sim-page-132" style="background: #090f1d; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; position: relative; width: 100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Equivalent Circuit of Receiving Antennas</span>
+                        <span style="font-size: 0.8rem; color: var(--color-primary); font-weight: 500;">Receiving Mode & Reciprocity</span>
+                    </div>
+
+                    <div style="display: flex; width: 100%; gap: 15px; margin-top: 12px; flex-wrap: wrap;">
+                        <!-- Left Block: Circuits description -->
+                        <div style="flex: 1.1; min-width: 280px; display: flex; flex-direction: column; gap: 6px; font-size: 0.72rem;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.45; display: flex; flex-direction: column; gap: 3px;">
+                                <h3 style="color: var(--color-primary); margin: 0 0 4px 0; font-size: 0.85rem;">【接收天線等效電阻與互易性】</h3>
+                                <span>• **等效戴維寧內阻 $Z_A'$**: 與發射阻抗 $Z_A$ 完美一致！</span>
+                                <span>• **戴維寧感應源電壓 $V_s$**: $V_s \approx E_s \times L$</span>
+                                <span>• **共軛匹配定理**: 當負載阻抗 $Z_L = Z_A'^*$（電阻相等、電抗相反抵消）時，負載可捕獲最大接收功率！</span>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.7rem; margin-top: 4px;">
+                                <div>
+                                    <span style="color: #94a3b8;">入射電場強度 $E_s$:</span>
+                                    <input type="range" id="esSlider132" min="1" max="15" step="1" value="5" style="width: 100%;">
+                                </div>
+                                <div>
+                                    <span style="color: #94a3b8;">天線物理長度 $L$:</span>
+                                    <input type="range" id="lSlider132" min="0.1" max="2.0" step="0.1" value="1.0" style="width: 100%;">
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: #94a3b8;">負載阻抗 $R_L$:</span>
+                                        <span id="rlVal132_text" style="color: #38bdf8; font-weight: bold;">50 Ω</span>
+                                    </div>
+                                    <input type="range" id="rlSlider132" min="5" max="150" step="5" value="50" style="width: 100%;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Block: Dynamic circuit simulation -->
+                        <div style="flex: 0.9; min-width: 250px; display: flex; flex-direction: column; gap: 4px; align-items: center;">
+                            <div style="text-align: center; color: #94a3b8; font-size: 0.7rem; font-weight: 600;">
+                                <i class="fa-solid fa-network-wired"></i> 接收天線能量捕獲與最大負載功率仿真
+                            </div>
+                            <canvas id="canvasSmith132" width="220" height="150" style="background: #07090e; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; width: 100%; height: auto; max-width: 220px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div style="font-size: 0.65rem; color: rgba(255,255,255,0.35); align-self: flex-end; margin-top: auto; padding-top: 10px;">
+                        Page 132
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div class="detailed-explanation">
+                <h2 class="section-title"><i class="fa-solid fa-calculator"></i> 接收天線端負載功率精密結算盤 (Receiving Power Panel)</h2>
+                
+                <div class="grid-2-col">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>1. 接收感應特徵</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.78rem; display: flex; flex-direction: column; gap: 6px;">
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px;">
+                                <div style="color: #64748b; font-size: 0.65rem;">天線等效戴維寧電動勢 (Vs)</div>
+                                <div id="resVs132" style="font-weight: 700; color: #fbbf24; font-family: Fira Code, monospace;">5.00 V</div>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 4px;">
+                                <div style="color: #64748b; font-size: 0.65rem;">負載接收到的實際功率 (Pload)</div>
+                                <div id="resPload132" style="font-weight: 700; color: #34d399; font-family: Fira Code, monospace;">0.125 W</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>2. 最大接收效率說明</span>
+                        </div>
+                        <div class="card-text" style="font-size: 0.8rem; line-height: 1.55;">
+                            依據戴維寧最大功率傳輸定理，空間感應出的總功率中，<span style="color: var(--color-primary); font-weight: bold;">最多僅有 50% 能成功傳遞到負載 $RL$ 上</span>，另外 50% 能量則無可避免地在天線等效戴維寧內阻 $Z_A'$ 上被二次輻射散逸（稱為散射場，Scattering Field）或化為天線熱量。這就是接收天線物理學中不可逾越的折衷宿命！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END OF PAGE 132 -->
+
+    </div> <!-- .section-content-wrapper -->
+    
+    <!-- JS Scripts -->
+    <script src="resource/common.js"></script>
+    <script>
+        const CURRENT_SECTION_ID = 5;
+        const DEFAULT_PAGE = 124;
+
+        // ==================== PAGE 125 INTERACTION LOGIC ====================
+        function initPage125() {
+            const rrSlider = document.getElementById("rrSlider125");
+            const rlSlider = document.getElementById("rlSlider125");
+            const xaSlider = document.getElementById("xaSlider125");
+            const canvas = document.getElementById("canvasSmith125");
+            
+            const xaText = document.getElementById("xaVal125_text");
+            const resZA = document.getElementById("resZA_125");
+            const resGamma = document.getElementById("resGamma_125");
+            const resPacc = document.getElementById("resPacc_125");
+            
+            const resPrad = document.getElementById("resPrad_125");
+            const resPloss = document.getElementById("resPloss_125");
+            const resEff = document.getElementById("resEff_125");
+            const resAdvice = document.getElementById("resAdvice125");
+            
+            if (!rrSlider || !rlSlider || !xaSlider || !canvas) return;
+            
+            let offset = 0;
+            let animFrame;
+            
+            const Z0 = 50.0; // Cable Z0
+            
+            function draw() {
+                const Rr = parseFloat(rrSlider.value);
+                const Rl = parseFloat(rlSlider.value);
+                const Xa = parseFloat(xaSlider.value);
+                
+                xaText.innerText = (Xa >= 0 ? "+" : "") + Xa + " Ω";
+                
+                const Ra = Rr + Rl;
+                resZA.innerText = Ra.toFixed(1) + (Xa >= 0 ? " + j" : " - j") + Math.abs(Xa).toFixed(1) + " Ω";
+                
+                // Reflection Gamma calculation
+                // Gamma = (ZA - Z0) / (ZA + Z0)
+                // ZA = Ra + j*Xa
+                const numR = Ra - Z0;
+                const numI = Xa;
+                const denR = Ra + Z0;
+                const denI = Xa;
+                
+                const denSq = denR * denR + denI * denI;
+                const gamR = (numR * denR + numI * denI) / denSq;
+                const gamI = (numI * denR - numR * denI) / denSq;
+                const gamMag = Math.sqrt(gamR * gamR + gamI * gamI);
+                
+                resGamma.innerText = gamMag.toFixed(3);
+                
+                // Pacc = 1 - |Gamma|^2
+                const pacc = 1.0 - gamMag * gamMag;
+                resPacc.innerText = (pacc * 100).toFixed(1) + "%";
+                
+                // Dissipation breakdown
+                const radRatio = Rr / (Rr + Rl);
+                const lossRatio = Rl / (Rr + Rl);
+                
+                // Active efficiency = Paccept * (Rr / (Rr+Rl))
+                const activeEff = pacc * radRatio * 100;
+                
+                resPrad.innerText = (radRatio * 100).toFixed(1) + "%";
+                resPloss.innerText = (lossRatio * 100).toFixed(1) + "%";
+                resEff.innerText = activeEff.toFixed(1) + "%";
+                
+                // Advice generator
+                if (gamMag < 0.1) {
+                    resAdvice.innerHTML = "<span style='color: #34d399;'><i class='fa-solid fa-circle-check'></i> <strong>完美電學匹配</strong></span><br>特性阻抗完全與 50Ω 電纜融合，反射功率趨近於 0！輻射效率高達 " + activeEff.toFixed(1) + "%，天線極致發揮效能！";
+                    resAdvice.style.background = "rgba(52, 211, 153, 0.08)";
+                    resAdvice.style.borderColor = "rgba(52, 211, 153, 0.2)";
+                } else if (Math.abs(Xa) > 40) {
+                    resAdvice.innerHTML = "<span style='color: #fbbf24;'><i class='fa-solid fa-triangle-exclamation'></i> <strong>電抗無功儲能高</strong></span><br>天線存在較強的電感/電容無功分量，導致相位偏移，反射係數顯著上升。建議在輸入端串/並聯電抗以抵消電抗！";
+                    resAdvice.style.background = "rgba(251, 191, 36, 0.08)";
+                    resAdvice.style.borderColor = "rgba(251, 191, 36, 0.2)";
+                } else if (Rl > 25) {
+                    resAdvice.innerHTML = "<span style='color: #ef4444;'><i class='fa-solid fa-triangle-exclamation'></i> <strong>金屬歐姆熱耗大</strong></span><br>雖然阻抗可能接近匹配，但天線材料歐姆熱耗 $R_L$ 過高，導致注入的電能有高達 " + (lossRatio*100).toFixed(1) + "% 變為焦耳熱浪費。建議採用高導電率材料！";
+                    resAdvice.style.background = "rgba(239, 68, 68, 0.08)";
+                    resAdvice.style.borderColor = "rgba(239, 68, 68, 0.2)";
+                } else {
+                    resAdvice.innerHTML = "<span style='color: #cbd5e1;'><i class='fa-solid fa-circle-info'></i> <strong>常規阻抗失配</strong></span><br>反射係數為 " + gamMag.toFixed(2) + "，存在部分信號反射。可以增加高頻匹配網路阻抗變換電路，提高傳輸效率。";
+                    resAdvice.style.background = "rgba(255, 255, 255, 0.03)";
+                    resAdvice.style.borderColor = "rgba(255, 255, 255, 0.08)";
+                }
+                
+                // Draw dynamic circuit power flow
+                const ctx = canvas.getContext("2d");
+                const W = canvas.width;
+                const H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                
+                ctx.fillStyle = "rgba(255,255,255,0.01)";
+                ctx.fillRect(0, 0, W, H);
+                
+                // Draw source (left),电纜(middle),天線(right)
+                ctx.strokeStyle = "rgba(255,255,255,0.1)";
+                ctx.lineWidth = 1;
+                ctx.strokeRect(5, 5, W - 10, H - 10);
+                
+                // Text labels
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "bold 6.5px Inter";
+                ctx.fillText("發射源 (Source)", 10, 16);
+                ctx.fillText("電纜 (Cable)", W/2 - 15, 16);
+                ctx.fillText("天線 (Antenna)", W - 55, 16);
+                
+                // Draw transmission line tubes
+                ctx.strokeStyle = "rgba(255,255,255,0.15)";
+                ctx.lineWidth = 2.0;
+                ctx.strokeRect(W/3, H/2 - 12, W/3, 24);
+                
+                // Draw energy balls rolling to the right (incident wave)
+                const speed = 1.5;
+                const ballCount = 4;
+                ctx.fillStyle = "#fbbf24";
+                for (let i = 0; i < ballCount; i++) {
+                    const bx = W/3 + ((offset * speed + i * (W/3 / ballCount)) % (W/3));
+                    ctx.beginPath();
+                    ctx.arc(bx, H/2 - 6, 2, 0, 2*Math.PI);
+                    ctx.fill();
+                }
+                
+                // Draw reflected wave returning to the left (depending on gamMag)
+                if (gamMag > 0.05) {
+                    ctx.fillStyle = `rgba(239, 68, 68, ${gamMag})`;
+                    for (let i = 0; i < ballCount; i++) {
+                        const bx = W/3 + (W/3 - ((offset * speed * 0.8 + i * (W/3 / ballCount)) % (W/3)));
+                        ctx.beginPath();
+                        ctx.arc(bx, H/2 + 6, 1.8, 0, 2*Math.PI);
+                        ctx.fill();
+                    }
+                }
+                
+                // Draw Antenna load box
+                ctx.fillStyle = "rgba(56, 189, 248, 0.1)";
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+                ctx.strokeRect((2*W)/3 + 10, H/2 - 20, W/3 - 20, 40);
+                ctx.fillRect((2*W)/3 + 10, H/2 - 20, W/3 - 20, 40);
+                
+                // Draw radiating ripples out of antenna (proportional to activeEff)
+                if (activeEff > 5) {
+                    ctx.strokeStyle = `rgba(56, 189, 248, ${activeEff/100})`;
+                    ctx.lineWidth = 1.5;
+                    const rippleCount = 3;
+                    const maxRadius = 35;
+                    const cx = W - 15;
+                    const cy = H/2;
+                    
+                    for (let i = 0; i < rippleCount; i++) {
+                        const r = ((offset * 0.5 + i * (maxRadius/rippleCount)) % maxRadius);
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, r, -Math.PI/2, Math.PI/2);
+                        ctx.stroke();
+                    }
+                }
+                
+                // Draw loss heat waves inside antenna load box (proportional to Rl)
+                if (Rl > 2) {
+                    ctx.strokeStyle = `rgba(239, 68, 68, ${Rl/50})`;
+                    ctx.lineWidth = 1.0;
+                    ctx.beginPath();
+                    const hx = (2*W)/3 + 20;
+                    const hy = H/2;
+                    // wiggle line representing heat
+                    ctx.moveTo(hx, hy - 12);
+                    for (let y = hy - 12; y <= hy + 12; y += 4) {
+                        const x = hx + 3 * Math.sin(offset + y * 0.8);
+                        ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+            }
+            
+            function animate() {
+                offset += 0.1;
+                draw();
+                animFrame = requestAnimationFrame(animate);
+            }
+            
+            rrSlider.oninput = draw;
+            rlSlider.oninput = draw;
+            xaSlider.oninput = draw;
+            animate();
+            
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) cancelAnimationFrame(animFrame); else animate();
+                });
+            });
+            obs.observe(canvas);
+        }
+
+        // ==================== PAGE 126 INTERACTION LOGIC ====================
+        function initPage126() {
+            const canvas = document.getElementById("canvasSmith126");
+            if (!canvas) return;
+            
+            let offset = 0;
+            let animFrame;
+            
+            function draw() {
+                const ctx = canvas.getContext("2d");
+                const W = canvas.width;
+                const H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                
+                ctx.fillStyle = "rgba(255,255,255,0.01)";
+                ctx.fillRect(0, 0, W, H);
+                
+                // Let's render a beautiful flow pipe dividing into two branches:
+                // Main Pipe (Gold): Input energy
+                // Upper Branch (Cyan): Radiated energy
+                // Lower Branch (Red): Ohmic Heat loss
+                
+                // Coordinates
+                const mx = 10;
+                const my = H/2 - 12;
+                const mw = W/3;
+                const mh = 24;
+                
+                // Main pipe outline
+                ctx.strokeStyle = "rgba(255,255,255,0.15)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(mx, my);
+                ctx.lineTo(mx + mw, my);
+                ctx.moveTo(mx, my + mh);
+                ctx.lineTo(mx + mw, my + mh);
+                ctx.stroke();
+                
+                // Divide junction
+                const jx = mx + mw;
+                // Upper pipe (radiation)
+                ctx.beginPath();
+                ctx.moveTo(jx, my);
+                ctx.quadraticCurveTo(jx + 25, my - 15, jx + 45, my - 20);
+                ctx.lineTo(W - 10, my - 20);
+                ctx.lineTo(W - 10, my - 8);
+                ctx.lineTo(jx + 48, my - 8);
+                ctx.quadraticCurveTo(jx + 33, my + 2, jx + 20, my + 8);
+                ctx.stroke();
+                
+                // Lower pipe (Ohmic heat)
+                ctx.beginPath();
+                ctx.moveTo(jx, my + mh);
+                ctx.quadraticCurveTo(jx + 25, my + mh + 15, jx + 45, my + mh + 20);
+                ctx.lineTo(W - 10, my + mh + 20);
+                ctx.lineTo(W - 10, my + mh + 8);
+                ctx.lineTo(jx + 48, my + mh + 8);
+                ctx.quadraticCurveTo(jx + 33, my + mh - 2, jx + 20, my + mh - 8);
+                ctx.stroke();
+                
+                // Draw flowing particles
+                const speed = 1.0;
+                // Main stream
+                ctx.fillStyle = "#fbbf24";
+                for (let i = 0; i < 6; i++) {
+                    const px = mx + ((offset * speed + i * (mw / 6)) % mw);
+                    ctx.beginPath();
+                    ctx.arc(px, H/2, 2.5, 0, 2*Math.PI);
+                    ctx.fill();
+                }
+                
+                // Upper stream (90% particles go here, glowing cyan)
+                ctx.fillStyle = "#38bdf8";
+                const uw = W - 10 - jx;
+                for (let i = 0; i < 4; i++) {
+                    const progress = ((offset * speed * 0.8 + i * (uw / 4)) % uw) / uw;
+                    // trace the curve
+                    const px = jx + uw * progress;
+                    const py = (H/2 - 6) - 22 * progress;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.0, 0, 2*Math.PI);
+                    ctx.fill();
+                }
+                
+                // Lower stream (10% particles, glowing red)
+                ctx.fillStyle = "#ef4444";
+                for (let i = 0; i < 3; i++) {
+                    const progress = ((offset * speed * 0.75 + i * (uw / 3)) % uw) / uw;
+                    const px = jx + uw * progress;
+                    const py = (H/2 + 6) + 22 * progress;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 1.8, 0, 2*Math.PI);
+                    ctx.fill();
+                }
+                
+                // Text labels
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "bold 6.5px Inter";
+                ctx.fillText("輸入有功能量 (Pin)", 15, H/2 - 16);
+                ctx.fillText("輻射耗散 (Prad, 90%)", W - 85, my - 24);
+                ctx.fillText("歐姆熱耗 (Ploss, 10%)", W - 85, my + mh + 28);
+            }
+            
+            function animate() {
+                offset += 0.12;
+                draw();
+                animFrame = requestAnimationFrame(animate);
+            }
+            
+            animate();
+            
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) cancelAnimationFrame(animFrame); else animate();
+                });
+            });
+            obs.observe(canvas);
+        }
+
+        // ==================== PAGE 127 INTERACTION LOGIC ====================
+        function initPage127() {
+            const slider = document.getElementById("baSlider127");
+            const canvas = document.getElementById("canvasSmith127");
+            const baText = document.getElementById("baVal127_text");
+            
+            const outL = document.getElementById("outL127");
+            const outLambda = document.getElementById("outLambda127");
+            const resRr = document.getElementById("resRr127");
+            
+            if (!slider || !canvas) return;
+            
+            let offset = 0;
+            let animFrame;
+            
+            function draw() {
+                const ratio = parseFloat(slider.value);
+                baText.innerText = ratio.toFixed(2);
+                
+                // Calculate Rr = 80 * pi^2 * (L/lambda)^2
+                const rr = 80 * Math.PI * Math.PI * Math.pow(ratio, 2);
+                resRr.innerText = rr.toFixed(2) + " Ω";
+                
+                // Assuming lambda is fixed at 1.50 meters
+                const lambda = 1.50;
+                outLambda.innerText = lambda.toFixed(2);
+                
+                const physicalL = ratio * lambda;
+                outL.innerText = physicalL.toFixed(3);
+                
+                const ctx = canvas.getContext("2d");
+                const W = canvas.width;
+                const H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                
+                ctx.fillStyle = "rgba(255,255,255,0.01)";
+                ctx.fillRect(0, 0, W, H);
+                
+                // Draw grids
+                ctx.strokeStyle = "rgba(255,255,255,0.03)";
+                ctx.lineWidth = 0.5;
+                ctx.beginPath();
+                for (let i = 1; i < 5; i++) {
+                    ctx.moveTo((W*i)/5, 0); ctx.lineTo((W*i)/5, H);
+                }
+                ctx.stroke();
+                
+                // Draw Dipole Antenna vertically in the center
+                const cx = W/2 - 30;
+                const cy = H/2;
+                const antH = Math.max(10, Math.min(80, ratio * 280)); // scale up length
+                
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                // Top arm
+                ctx.moveTo(cx, cy - 2);
+                ctx.lineTo(cx, cy - 2 - antH/2);
+                // Bottom arm
+                ctx.moveTo(cx, cy + 2);
+                ctx.lineTo(cx, cy + 2 + antH/2);
+                ctx.stroke();
+                
+                // Feed center gap
+                ctx.fillStyle = "#38bdf8";
+                ctx.beginPath();
+                ctx.arc(cx, cy, 2, 0, 2*Math.PI);
+                ctx.fill();
+                
+                // Draw Radiation E-field waves propagating outwards (grows based on ratio)
+                ctx.strokeStyle = `rgba(56, 189, 248, ${Math.min(1.0, ratio*4.0)})`;
+                ctx.lineWidth = 1.2;
+                const waveCount = 3;
+                const maxR = 60;
+                
+                for (let i = 0; i < waveCount; i++) {
+                    const r = ((offset * 0.6 + i * (maxR/waveCount)) % maxR);
+                    
+                    // Left wave
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, Math.PI/2 + 0.3, (3*Math.PI)/2 - 0.3);
+                    ctx.stroke();
+                    
+                    // Right wave
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, -Math.PI/2 + 0.3, Math.PI/2 - 0.3);
+                    ctx.stroke();
+                }
+                
+                // Let's plot Curve on the right: Rr vs L/lambda
+                const rx = W/2 + 15;
+                const ry = 20;
+                const rw = W - rx - 15;
+                const rh = H - 45;
+                
+                ctx.strokeStyle = "rgba(255,255,255,0.08)";
+                ctx.lineWidth = 0.8;
+                ctx.strokeRect(rx, ry, rw, rh);
+                
+                // plot Rr Curve: y = 80*pi^2 * x^2
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                for (let i = 0; i <= 40; i++) {
+                    const lx = 0.01 + (0.25 - 0.01) * (i / 40);
+                    const lrr = 80 * Math.PI * Math.PI * Math.pow(lx, 2); // max is 80*pi^2*(0.25^2) = 49.34
+                    const sx = rx + rw * (i / 40);
+                    const sy = ry + rh * (1 - (lrr / 50));
+                    if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+                }
+                ctx.stroke();
+                
+                // Plot current position
+                const activeX = rx + rw * ((ratio - 0.01) / (0.25 - 0.01));
+                const activeY = ry + rh * (1 - (rr / 50));
+                
+                ctx.strokeStyle = "rgba(56,189,248,0.4)";
+                ctx.lineWidth = 0.8;
+                ctx.setLineDash([2, 2]);
+                ctx.beginPath();
+                ctx.moveTo(activeX, ry);
+                ctx.lineTo(activeX, ry + rh);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = "#38bdf8";
+                ctx.beginPath();
+                ctx.arc(activeX, activeY, 3, 0, 2*Math.PI);
+                ctx.fill();
+                
+                // Label Curve
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "bold 5.5px Courier New";
+                ctx.fillText("Rr vs L/λ", rx + 4, ry + 8);
+                ctx.fillText("0.25", rx + rw - 15, ry + rh + 10);
+                ctx.fillText("0.01", rx - 4, ry + rh + 10);
+            }
+            
+            function animate() {
+                offset += 0.1;
+                draw();
+                animFrame = requestAnimationFrame(animate);
+            }
+            
+            slider.oninput = draw;
+            animate();
+            
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) cancelAnimationFrame(animFrame); else animate();
+                });
+            });
+            obs.observe(canvas);
+        }
+
+        // ==================== PAGE 128 INTERACTION LOGIC ====================
+        function initPage128() {
+            const metalSelect = document.getElementById("metalSelect128");
+            const fSlider = document.getElementById("fSlider128");
+            const canvas = document.getElementById("canvasSmith128");
+            const fText = document.getElementById("fVal128_text");
+            
+            const resDs = document.getElementById("resDs128");
+            const resRs = document.getElementById("resRs128");
+            const resRl = document.getElementById("resRl128");
+            
+            if (!metalSelect || !fSlider || !canvas) return;
+            
+            const mu0 = 4 * Math.PI * 1e-7;
+            
+            // Materials database
+            const matData = {
+                copper: { sigma: 5.8e7, mur: 1.0 },
+                aluminum: { sigma: 3.5e7, mur: 1.0 },
+                iron: { sigma: 1.0e7, mur: 200.0 }
+            };
+            
+            // Thin wire antenna geometry
+            const diameter = 1.0e-3; // 1 mm diameter
+            const length = 0.25; // 25 cm length
+            
+            function draw() {
+                const freq_M = parseFloat(fSlider.value);
+                fText.innerText = freq_M >= 1000 ? (freq_M/1000).toFixed(2) + " GHz" : freq_M + " MHz";
+                
+                const f = freq_M * 1e6;
+                const mat = matData[metalSelect.value];
+                const sigma = mat.sigma;
+                const mu = mat.mur * mu0;
+                
+                // Skin depth ds = 1 / sqrt(pi * f * mu * sigma)
+                const skin_d = 1.0 / Math.sqrt(Math.PI * f * mu * sigma);
+                resDs.innerText = (skin_d * 1e6).toFixed(2) + " μm";
+                
+                // Surface resistance Rs = sqrt(pi * f * mu / sigma)
+                const rs = Math.sqrt(Math.PI * f * mu / sigma);
+                resRs.innerText = rs.toFixed(4) + " Ω/sq";
+                
+                // Ohmic loss resistance RL = (L / (pi * d)) * Rs
+                const rl = (length / (Math.PI * diameter)) * rs;
+                resRl.innerText = rl.toFixed(3) + " Ω";
+                
+                // Draw visual cross section of the wire showing skin depth thickness
+                const ctx = canvas.getContext("2d");
+                const W = canvas.width;
+                const H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                
+                ctx.fillStyle = "rgba(255,255,255,0.01)";
+                ctx.fillRect(0, 0, W, H);
+                
+                // Draw 2D circle representing wire cross-section
+                const cx = W/2;
+                const cy = H/2;
+                const radius = 45;
+                
+                // Draw entire wire body (Dark copper/grey)
+                ctx.fillStyle = metalSelect.value === 'copper' ? "#3c1e08" : metalSelect.value === 'iron' ? "#222" : "#333";
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, 2*Math.PI);
+                ctx.fill();
+                
+                // Draw outer boundary
+                ctx.strokeStyle = "rgba(255,255,255,0.15)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // Visualize skin depth layer on outer rim (Cyan glowing ring)
+                // scale skin depth ds visually: ds of copper at 800MHz is ~2.3um. We scale it
+                // so that higher frequency = thinner rim.
+                const minRim = 1.5;
+                const maxRim = 12.0;
+                const visualRim = Math.max(minRim, Math.min(maxRim, 20.0 / Math.sqrt(freq_M)));
+                
+                // Glowing radial gradient for current concentration
+                const grad = ctx.createRadialGradient(cx, cy, radius - visualRim, cx, cy, radius);
+                grad.addColorStop(0, "rgba(56, 189, 248, 0.0)");
+                grad.addColorStop(0.5, "rgba(56, 189, 248, 0.45)");
+                grad.addColorStop(1, "rgba(56, 189, 248, 0.95)");
+                
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, 2*Math.PI);
+                ctx.arc(cx, cy, radius - visualRim, 0, 2*Math.PI, true); // counter-clockwise to carve hole
+                ctx.fill();
+                
+                // Labels inside wire
+                ctx.fillStyle = "white";
+                ctx.font = "bold 6.5px Inter";
+                ctx.fillText(`高頻趨膚層 ds = ${(skin_d*1e6).toFixed(2)}μm`, cx - 36, cy + 3);
+                ctx.fillStyle = "rgba(255,255,255,0.35)";
+                ctx.fillText("導線內部無電流區", cx - 28, cy + 15);
+            }
+            
+            metalSelect.onchange = draw;
+            fSlider.oninput = draw;
+            draw();
+        }
+
+        // ==================== PAGE 129 INTERACTION LOGIC ====================
+        function initPage129() {
+            const slider = document.getElementById("baSlider129");
+            const canvas = document.getElementById("canvasSmith129");
+            const baText = document.getElementById("baVal129_text");
+            
+            const resReactance = document.getElementById("resReactanceNature129");
+            const resPhase = document.getElementById("resPhaseShift129");
+            const resPf = document.getElementById("resPf129");
+            const resReactiveRatio = document.getElementById("resReactiveRatio129");
+            
+            if (!slider || !canvas) return;
+            
+            let animOffset = 0;
+            let animFrame;
+            
+            function draw() {
+                const shiftPercent = parseFloat(slider.value);
+                baText.innerText = (shiftPercent >= 0 ? "+" : "") + shiftPercent + "%";
+                
+                // Phase angle theta in degrees: max bias is 75 degrees
+                const thetaDeg = shiftPercent * 0.8;
+                const thetaRad = (thetaDeg * Math.PI) / 180;
+                
+                resPhase.innerText = thetaDeg.toFixed(2) + " 度" + 
+                    (thetaDeg > 0 ? " (電流滯後,感性電抗)" : thetaDeg < 0 ? " (電流超前,容性電抗)" : " (同相諧振!)");
+                
+                if (Math.abs(thetaDeg) < 2) {
+                    resReactance.innerText = "完美諧振狀態 (XA = 0)";
+                    resReactance.style.color = "#34d399";
+                } else if (thetaDeg > 0) {
+                    resReactance.innerText = "感性電抗狀態 (XA > 0)";
+                    resReactance.style.color = "#fbbf24";
+                } else {
+                    resReactance.innerText = "容性電抗狀態 (XA < 0)";
+                    resReactance.style.color = "#fbbf24";
+                }
+                
+                // Power Factor = cos(theta)
+                const pf = Math.cos(thetaRad);
+                resPf.innerText = pf.toFixed(3) + ` (${(pf*100).toFixed(1)}% 的有功效率)`;
+                
+                // Reactive ratio = sin(theta) * 100
+                const reactiveRatio = Math.abs(Math.sin(thetaRad)) * 100;
+                resReactiveRatio.innerText = reactiveRatio.toFixed(1) + "%";
+                if (reactiveRatio < 10) {
+                    resReactiveRatio.style.color = "#34d399";
+                } else {
+                    resReactiveRatio.style.color = "#ef4444";
+                }
+                
+                const ctx = canvas.getContext("2d");
+                const W = canvas.width;
+                const H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                
+                ctx.fillStyle = "rgba(255,255,255,0.01)";
+                ctx.fillRect(0, 0, W, H);
+                
+                // Draw waveforms: Voltage (Orange), Current (Blue)
+                ctx.strokeStyle = "rgba(255,255,255,0.08)";
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(15, H/2); ctx.lineTo(W - 15, H/2);
+                ctx.stroke();
+                
+                const drawW = W - 30;
+                const drawH = H - 35;
+                const steps = 100;
+                
+                // 1. Plot Voltage V(t) (Orange)
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                for (let i = 0; i <= steps; i++) {
+                    const progress = i / steps;
+                    const x = 15 + drawW * progress;
+                    const phase = animOffset + 4 * Math.PI * progress;
+                    const y = H/2 + 22 * Math.sin(phase);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                
+                // 2. Plot Current I(t) (Blue) with Phase Shift thetaRad
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                for (let i = 0; i <= steps; i++) {
+                    const progress = i / steps;
+                    const x = 15 + drawW * progress;
+                    // shifted phase
+                    const phase = animOffset + 4 * Math.PI * progress - thetaRad;
+                    const y = H/2 + 22 * Math.sin(phase);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                
+                // Labels
+                ctx.fillStyle = "#fbbf24";
+                ctx.font = "bold 6px Inter";
+                ctx.fillText("電壓 V(t)", 18, 15);
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillText("電流 I(t)", 65, 15);
+                
+                if (Math.abs(thetaDeg) > 0.5) {
+                    ctx.fillStyle = "rgba(255,255,255,0.3)";
+                    ctx.fillText(`相位偏移: ${Math.abs(thetaDeg).toFixed(0)}°`, W - 70, 15);
+                }
+            }
+            
+            function animate() {
+                animOffset -= 0.08;
+                draw();
+                animFrame = requestAnimationFrame(animate);
+            }
+            
+            slider.oninput = draw;
+            animate();
+            
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) cancelAnimationFrame(animFrame); else animate();
+                });
+            });
+            obs.observe(canvas);
+        }
+
+        // ==================== PAGE 130 & 131 INTERACTION LOGIC ====================
+        function initPage130() {
+            const raSlider = document.getElementById("raSlider130");
+            const xaSlider = document.getElementById("xaSlider130");
+            const canvas = document.getElementById("canvasSmith130");
+            
+            const raText = document.getElementById("raVal130_text");
+            const xaText = document.getElementById("xaVal130_text");
+            
+            // 131 elements
+            const resRL_131 = document.getElementById("resRL_131");
+            const resRefPower131 = document.getElementById("resRefPower131");
+            const resVswr131 = document.getElementById("resVswr131");
+            
+            const row10 = document.getElementById("rowMatch10");
+            const row6 = document.getElementById("rowMatch6");
+            const row3 = document.getElementById("rowMatch3");
+            
+            if (!raSlider || !xaSlider || !canvas) return;
+            
+            const Z0 = 50.0;
+            
+            function draw() {
+                const Ra = parseFloat(raSlider.value);
+                const Xa = parseFloat(xaSlider.value);
+                
+                raText.innerText = Ra + " Ω";
+                xaText.innerText = (Xa >= 0 ? "+" : "") + Xa + " Ω";
+                
+                // Reflection Gamma
+                const numR = Ra - Z0;
+                const numI = Xa;
+                const denR = Ra + Z0;
+                const denI = Xa;
+                
+                const denSq = denR*denR + denI*denI;
+                const gamR = (numR*denR + numI*denI) / denSq;
+                const gamI = (numI*denR - numR*denI) / denSq;
+                const gamMag = Math.sqrt(gamR*gamR + gamI*gamI);
+                
+                // Return Loss RL = -20 log10(gamMag)
+                let rl = 99.9; // default perfect match
+                if (gamMag > 1e-5) {
+                    rl = -20 * Math.log10(gamMag);
+                }
+                
+                // VSWR = (1 + gamMag) / (1 - gamMag)
+                let vswr = 99.9;
+                if (gamMag < 0.999) {
+                    vswr = (1.0 + gamMag) / (1.0 - gamMag);
+                }
+                
+                const refPowerPercent = gamMag * gamMag * 100;
+                
+                // Write to 131 panel
+                if (resRL_131) {
+                    resRL_131.innerText = rl >= 60 ? "Perfect Match (>60 dB)" : rl.toFixed(2) + " dB";
+                    resRefPower131.innerText = refPowerPercent.toFixed(2) + "%";
+                    resVswr131.innerText = vswr >= 20 ? "高超限 (>20)" : vswr.toFixed(2);
+                    
+                    // Highlighting tables
+                    if (row10 && row6 && row3) {
+                        row10.style.background = "transparent";
+                        row6.style.background = "transparent";
+                        row3.style.background = "transparent";
+                        
+                        if (rl >= 10.0) {
+                            row10.style.background = "rgba(16, 185, 129, 0.15)";
+                        } else if (rl >= 6.0) {
+                            row6.style.background = "rgba(251, 191, 36, 0.15)";
+                        } else {
+                            row3.style.background = "rgba(239, 68, 68, 0.15)";
+                        }
+                    }
+                }
+                
+                // Draw Smith Chart matching circle on Canvas
+                const ctx = canvas.getContext("2d");
+                const W = canvas.width;
+                const H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                
+                // Chart backgrounds
+                const cx = W/2;
+                const cy = H/2;
+                const R = 62; // main outer Smith circle radius
+                
+                ctx.strokeStyle = "rgba(255,255,255,0.08)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(cx, cy, R, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // Draw inner standard Smith circles (like r=1 constant resistance circle)
+                // Center of r=1 circle is at (cx + R/2, cy) and radius is R/2
+                ctx.beginPath();
+                ctx.arc(cx + R/2, cy, R/2, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // Draw green circle representing RL >= 10 dB boundary (VSWR <= 2.0 boundary circle)
+                // radius of VSWR=2 circle in Gamma plane is |Gamma| <= 1/3
+                // R_vswr2 = R / 3
+                ctx.strokeStyle = "rgba(52, 211, 153, 0.15)";
+                ctx.fillStyle = "rgba(52, 211, 153, 0.02)";
+                ctx.beginPath();
+                ctx.arc(cx, cy, R / 3, 0, 2*Math.PI);
+                ctx.stroke();
+                ctx.fill();
+                
+                // Plot current Gamma point
+                // Gamma complex point = gamR + j*gamI. Map to Screen coordinates:
+                // screenX = cx + gamR * R
+                // screenY = cy - gamI * R (Y points down in canvas)
+                const sx = cx + gamR * R;
+                const sy = cy - gamI * R;
+                
+                // Draw connector line from origin to point
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(sx, sy);
+                ctx.stroke();
+                
+                // Draw point
+                ctx.fillStyle = rl >= 10.0 ? "#34d399" : rl >= 6.0 ? "#fbbf24" : "#ef4444";
+                ctx.shadowColor = ctx.fillStyle;
+                ctx.shadowBlur = 8;
+                ctx.beginPath();
+                ctx.arc(sx, sy, 3.5, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.shadowBlur = 0; // reset
+                
+                // Axis labels
+                ctx.fillStyle = "#64748b";
+                ctx.font = "bold 5.5px Courier New";
+                ctx.fillText("史密斯阻抗圓盤 (Gamma 平面)", 10, 15);
+                ctx.fillText("Z0 (匹配)", cx - 20, cy + 12);
+                ctx.fillText("VSWR=2", cx - 18, cy - R/3 - 4);
+            }
+            
+            raSlider.oninput = draw;
+            xaSlider.oninput = draw;
+            draw();
+        }
+
+        // ==================== PAGE 132 INTERACTION LOGIC ====================
+        function initPage132() {
+            const esSlider = document.getElementById("esSlider132");
+            const lSlider = document.getElementById("lSlider132");
+            const rlSlider = document.getElementById("rlSlider132");
+            const canvas = document.getElementById("canvasSmith132");
+            
+            const rlText = document.getElementById("rlVal132_text");
+            const resVs = document.getElementById("resVs132");
+            const resPload = document.getElementById("resPload132");
+            
+            if (!esSlider || !lSlider || !rlSlider || !canvas) return;
+            
+            let offset = 0;
+            let animFrame;
+            
+            // Antenna impedance is fixed as pure 50 ohms for simplified demonstration
+            const RA = 50.0;
+            
+            function draw() {
+                const Es = parseFloat(esSlider.value);
+                const L = parseFloat(lSlider.value);
+                const Rl = parseFloat(rlSlider.value);
+                
+                rlText.innerText = Rl + " Ω";
+                
+                // Induced voltage Vs = Es * L
+                const vs = Es * L;
+                resVs.innerText = vs.toFixed(2) + " V";
+                
+                // Pload = (Vs * Rl / (RA + Rl))^2 / Rl
+                // Current I = Vs / (RA + Rl)
+                // Pload = I^2 * Rl
+                const I = vs / (RA + Rl);
+                const pload = I * I * Rl;
+                resPload.innerText = pload.toFixed(3) + " W" + 
+                    (Math.abs(Rl - RA) < 1.0e-5 ? " (共軛最大捕獲!)" : "");
+                
+                // Draw receiving circuit
+                const ctx = canvas.getContext("2d");
+                const W = canvas.width;
+                const H = canvas.height;
+                ctx.clearRect(0, 0, W, H);
+                
+                ctx.fillStyle = "rgba(255,255,255,0.01)";
+                ctx.fillRect(0, 0, W, H);
+                
+                ctx.strokeStyle = "rgba(255,255,255,0.1)";
+                ctx.lineWidth = 1;
+                ctx.strokeRect(5, 5, W - 10, H - 10);
+                
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "bold 6.5px Inter";
+                ctx.fillText("接收戴維寧等效源 (Antenna)", 10, 16);
+                ctx.fillText(`終端負載 (Load, RL=${Rl}Ω)`, W - 92, 16);
+                
+                // Draw voltage source symbol
+                const cx1 = W/4;
+                const cy = H/2;
+                
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(cx1, cy + 12, 10, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // wiggle inside source
+                ctx.beginPath();
+                ctx.moveTo(cx1 - 6, cy + 12);
+                ctx.quadraticCurveTo(cx1 - 3, cy + 8, cx1, cy + 12);
+                ctx.quadraticCurveTo(cx1 + 3, cy + 16, cx1 + 6, cy + 12);
+                ctx.stroke();
+                
+                // Label Vs
+                ctx.fillStyle = "#fbbf24";
+                ctx.fillText(`Vs = ${vs.toFixed(1)}V`, cx1 - 18, cy + 30);
+                
+                // Draw Antenna equivalent internal resistor RA
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(cx1, cy - 2);
+                // Resistor zig-zag
+                const rx_start = cx1;
+                const rx_end = W/2 + 10;
+                const r_len = rx_end - rx_start;
+                ctx.lineTo(rx_start + 6, cy - 2);
+                ctx.lineTo(rx_start + 9, cy - 7);
+                ctx.lineTo(rx_start + 13, cy + 3);
+                ctx.lineTo(rx_start + 17, cy - 7);
+                ctx.lineTo(rx_start + 21, cy + 3);
+                ctx.lineTo(rx_start + 25, cy - 2);
+                ctx.lineTo(rx_end, cy - 2);
+                ctx.stroke();
+                
+                ctx.fillStyle = "#38bdf8";
+                ctx.fillText("等效內阻 RA=50Ω", rx_start + 2, cy - 12);
+                
+                // Draw load resistor RL on the right
+                const cx2 = (3*W)/4 + 10;
+                ctx.strokeStyle = Rl === RA ? "#34d399" : "#fbbf24";
+                ctx.beginPath();
+                ctx.moveTo(cx2, cy - 12);
+                ctx.lineTo(cx2, cy - 4);
+                // zig-zag vertically
+                ctx.lineTo(cx2 - 4, cy - 1);
+                ctx.lineTo(cx2 + 4, cy + 3);
+                ctx.lineTo(cx2 - 4, cy + 7);
+                ctx.lineTo(cx2 + 4, cy + 11);
+                ctx.lineTo(cx2, cy + 14);
+                ctx.lineTo(cx2, cy + 22);
+                ctx.stroke();
+                
+                ctx.fillStyle = Rl === RA ? "#34d399" : "#cbd5e1";
+                ctx.fillText("負載 RL", cx2 + 8, cy + 4);
+                
+                // Close circuit loops
+                ctx.strokeStyle = "rgba(255,255,255,0.15)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(cx1, cy + 2); ctx.lineTo(cx1, cy - 2);
+                ctx.moveTo(rx_end, cy - 2); ctx.lineTo(cx2, cy - 12);
+                
+                ctx.moveTo(cx1, cy + 22); ctx.lineTo(cx2, cy + 22);
+                ctx.stroke();
+                
+                // Draw flowing electric energy particles (current I)
+                // Flow intensity proportional to I
+                if (pload > 0.001) {
+                    ctx.fillStyle = Rl === RA ? "#34d399" : "#fbbf24";
+                    const speed = I * 12.0; // scale speed with current
+                    const ballCount = 5;
+                    // Path: cx1 -> rx_end -> cx2 -> bottom wire back to cx1
+                    const pathL1 = (rx_end - cx1) + (cx2 - rx_end); // top wire
+                    const pathL2 = 34; // right down
+                    const pathL3 = cx2 - cx1; // bottom wire left
+                    const pathL4 = 20; // left up
+                    const totalPath = pathL1 + pathL2 + pathL3 + pathL4;
+                    
+                    for (let i = 0; i < ballCount; i++) {
+                        const d = ((offset * speed + i * (totalPath / ballCount)) % totalPath);
+                        let px = cx1;
+                        let py = cy - 2;
+                        
+                        if (d < pathL1) {
+                            // top wire
+                            px = cx1 + d;
+                            py = cy - 2;
+                        } else if (d < pathL1 + pathL2) {
+                            // right down
+                            px = cx2;
+                            py = (cy - 12) + (d - pathL1);
+                        } else if (d < pathL1 + pathL2 + pathL3) {
+                            // bottom wire left
+                            px = cx2 - (d - pathL1 - pathL2);
+                            py = cy + 22;
+                        } else {
+                            // left up
+                            px = cx1;
+                            py = (cy + 22) - (d - pathL1 - pathL2 - pathL3);
+                        }
+                        
+                        ctx.beginPath();
+                        ctx.arc(px, py, 2, 0, 2*Math.PI);
+                        ctx.fill();
+                    }
+                }
+            }
+            
+            function animate() {
+                offset += 0.1;
+                draw();
+                animFrame = requestAnimationFrame(animate);
+            }
+            
+            esSlider.oninput = draw;
+            lSlider.oninput = draw;
+            rlSlider.oninput = draw;
+            animate();
+            
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) cancelAnimationFrame(animFrame); else animate();
+                });
+            });
+            obs.observe(canvas);
+        }
+
+        // ==================== AUTO INITIALIZE AND REGISTRATION ====================
+        window.initPage124 = function() {};
+        window.initPage125 = initPage125;
+        window.initPage126 = initPage126;
+        window.initPage127 = initPage127;
+        window.initPage128 = initPage128;
+        window.initPage129 = initPage129;
+        window.initPage130 = initPage130;
+        window.initPage131 = initPage130; // shares matching calculations with 130
+        window.initPage132 = initPage132;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.querySelector('.section-content-wrapper');
+            if (wrapper) {
+                const unlockedLimit = (window.L2_STATE && window.L2_STATE.unlockedLimit) || 132;
+                for (let i = 124; i <= unlockedLimit; i++) {
+                    const initFn = window['initPage' + i];
+                    if (typeof initFn === 'function') {
+                        try { initFn(); } catch(e) { console.error('Error init page ' + i, e); }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

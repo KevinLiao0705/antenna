@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L型集中參數匹配網路 (Lecture 3: Lumped L-Section Networks)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>阻抗匹配網路深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 3: Matching Networks</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">129 / 129 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 39 CONTENT -->
+        <div id="page-39" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 39 頁 (Page 39)
+                </div>
+                <h1 class="main-title">Analysis vs. <span>Synthesis</span></h1>
+                <p class="main-description">
+                    本頁介紹了微波設計方法論中的兩個核心維度 —— 阻抗匹配網絡的「分析（Analysis）」與「合成（Synthesis）」思維。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 39 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-39" style="background: #090b16; padding: 30px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 800; border-bottom: 2px solid var(--color-primary); padding-bottom: 8px; width: 100%; margin-bottom: 20px;">
+                        Analysis vs. Synthesis
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; font-family: var(--font-inter); font-size: 0.8rem; line-height: 1.6;">
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 12px;">
+                            <strong style="color: var(--color-primary); display:block; margin-bottom:6px;">1. Analysis (分析):</strong>
+                            Given the matching circuit topology and specific component values (L, C), calculate the input impedance $Z_{in}(f)$, reflection coefficient $\Gamma(f)$, and VSWR. 
+                            <br><br>
+                            <em>- Straightforward mathematically.</em>
+                        </div>
+                        <div style="background: rgba(0, 242, 254, 0.03); border: 1px solid rgba(0, 242, 254, 0.15); border-radius: 6px; padding: 12px;">
+                            <strong style="color: var(--color-secondary); display:block; margin-bottom:6px;">2. Synthesis (合成):</strong>
+                            Given the complex load impedance $Z_L$, feedline $Z_0$, and center frequency $f_0$. Directly solve for the required circuit topology and exact component values to achieve perfect match!
+                            <br><br>
+                            <em>- High-level engineering challenge.</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-gears"></i> 射頻工程中合成思維的物理本質</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        作為電子工程師，你必須深刻理解**「分析」與「合成」**的本質區別。
+                        <br><br>
+                        * **分析是單向的**：這就像是給了你一個現成的電路，你帶入經典電解公式，即可算出它的頻率特性。這在數學上是非常直觀、唯一的。
+                        * **合成則是多向與發散的**：這是給了你天線的未知失配阻抗，要你從零開始「設計」出一套匹配電路。
+                        
+                        合成的挑戰在於**其解並非唯一**！在真實世界中，同樣的匹配目標，你可以使用 LC L型電路、也可以使用單分佈枝節（Stub），在 LC 電路中又至少有兩種以上的元件排列方案可以達到完美匹配。
+                        因此，工程師在「合成」時，必須綜合權衡多重工業指標：哪種拓撲的頻寬表現更好？哪種拓撲更易於 PCB 實體焊接加工？哪種元件的耐壓容量更大？這才是合成設計的精妙之處。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 40 ~ 43 CONTENT -->
+        <div id="page-40" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 40 ~ 43 頁 (Page 40~43)
+                </div>
+                <h1 class="main-title">Two Simplest Frames of <span>Matching Problems</span></h1>
+                <p class="main-description">
+                    本頁介紹了 L 型阻抗匹配網絡的八大核心拓撲，並界定了在負載電阻大於或小於饋線特徵阻抗時，並聯與串聯元件的幾何擺放約束。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 40 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-40" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Two Simplest Frames of L-Section Networks
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; margin-top: 20px; font-family: var(--font-inter); font-size: 0.72rem;">
+                        <!-- Frame 1 -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1.5px dashed var(--color-primary); border-radius: 8px; padding: 12px; display:flex; flex-direction:column; justify-content:space-between; height: 160px;">
+                            <div>
+                                <strong style="color:var(--color-primary); font-size:0.78rem;">1. If $R_L > Z_0$ (High Load):</strong>
+                                <p style="margin: 5px 0 0 0; color:var(--text-secondary); line-height: 1.5;">
+                                    The shunt component must be placed adjacent to the load $Z_L$.
+                                </p>
+                            </div>
+                            <div style="font-size:0.6rem; color:var(--text-muted); font-family:monospace; text-align:center; border:1px solid rgba(255,255,255,0.08); padding:5px; border-radius:4px;">
+                                Source ── [Series] ┬ ── Load (RL > Z0)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Shunt]
+                            </div>
+                        </div>
+                        
+                        <!-- Frame 2 -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1.5px dashed var(--color-secondary); border-radius: 8px; padding: 12px; display:flex; flex-direction:column; justify-content:space-between; height: 160px;">
+                            <div>
+                                <strong style="color:var(--color-secondary); font-size:0.78rem;">2. If $R_L < Z_0$ (Low Load):</strong>
+                                <p style="margin: 5px 0 0 0; color:var(--text-secondary); line-height: 1.5;">
+                                    The shunt component must be placed adjacent to the source $Z_0$.
+                                </p>
+                            </div>
+                            <div style="font-size:0.6rem; color:var(--text-muted); font-family:monospace; text-align:center; border:1px solid rgba(255,255,255,0.08); padding:5px; border-radius:4px;">
+                                Source ┬ ── [Series] ── Load (RL < Z0)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Shunt]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>並聯靠近哪一端？阻抗在圓圖「匹配禁區」幾何本質的解讀</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        為什麼 L 型匹配網路中，並聯元件在 $R_L > Z_0$ 時必須靠近負載，而在 $R_L < Z_0$ 時必須靠近源端？
+                        這背後隱含著史密斯圓圖上極其嚴苛的**「匹配圓禁區物理學」**：
+                        <br><br>
+                        * **史密斯圓圖上的「匹配阻抗圓」** 是指實部 $r = 1$ 的圓（通過圓心的圓）。
+                        * **「匹配導納圓」** 則是實部 $g = 1$ 的圓（對稱於虛軸的圓，圓心在 $\Gamma = -0.5$ 處）。
+                        
+                        **並聯與串聯元件的幾何旋轉軌跡：**
+                        1. **串聯虛抗**（串聯電感或電容）會迫使阻抗點沿著**等電阻圓 $r = \text{const}$** 移動。
+                        2. **並聯電納**（並聯電容或電感）會迫使導納點沿著**等電導圓 $g = \text{const}$** 移動。
+                        
+                        這意味著，不論如何調諧，串聯元件「絕不可能改變實部電阻 $r$」，並聯元件也「絕不可能改變實體電導 $g$」。
+                        為了讓最終的總阻抗合攏到圓圖中心點（$r=1, x=0$），**倒數第二步的阻抗點，必須已經落在 $r=1$ 圓上，或者其導納點已經落在 $g=1$ 圓上！**
+                        <br><br>
+                        * **當負載阻抗的實部 $R_L > Z_0$ 時**：
+                          歸一化電阻 $r_L > 1$。此點位於 $r=1$ 圓的內部。如果我們先串聯元件，阻抗點只能沿 $r_L > 1$ 的等阻抗圓移動，它將永遠不可能與中心 $r=1$ 圓相交。
+                          因此，我們**必須先將其並聯**！並聯可以把點的實部導納進行變換，使其軌跡穿過 $r=1$ 的等電阻圓。
+                        * **當負載阻抗的實部 $R_L < Z_0$ 時**：
+                          歸一化電阻 $r_L < 1$。此點位於 $r=1$ 圓的外側。此時我們必須先將其**串聯調諧**，使其阻抗軌跡沿等電阻圓旋轉，與 $g=1$ 的匹配導納圓相交，最後再並聯一個元件將電納歸零。
+                        
+                        如果擺放位置相反，阻抗點在圓圖上將「永遠繞行不到中心匹配點」，這在射頻設計中稱為**幾何匹配禁區 (Forbidden Region)**。陳彥升教授這張目錄的經典總結，本質上是用極其簡潔的工程經驗，將圓圖的共形映射禁區高度凝練成的黃金設計常識！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 44 ~ 52 CONTENT & SIMULATION CONSOLE -->
+        <div id="page-44" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-primary);"></i> 當前研讀章節：第 44 ~ 52 頁 (Page 44~52) - 史密斯圓圖 L型匹配軌跡展示儀
+                </div>
+                <h1 class="main-title">L-Section <span>Smith Chart Solutions</span></h1>
+                <p class="main-description">
+                    本頁展示了 EX 3.3 L型匹配設計，並配備了最具視覺震撼力的**史密斯圓圖幾何軌跡調諧仿真儀**。拖動滑桿，開啟您的圓圖繞行匹配之旅！
+                </p>
+            </div>
+
+            <!-- Premium Simulation Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>L型阻抗匹配史密斯圓圖幾何設計軌跡動態展示儀 (L-Section Smith Chart Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            調整<b>歸一化負載阻抗 $z_L$</b>，選擇<b>匹配電路拓撲</b>，然後滑動下方兩個<b>並聯/串聯調諧滑桿</b>。左側的高階 Canvas 史密斯圓圖會精確繪製出圓網格與阻抗在圖上行進的動態曲線。當您的黃色終值點完美重合於圓圖正中心時，將解鎖匹配霓虹特效與實體元件計算報告！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 310px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    負載阻抗與拓撲設定
+                                </div>
+                                
+                                <!-- Load r_L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>歸一化電阻 rL:</span>
+                                        <span id="val-rl-l" style="color: var(--color-primary); font-weight:700;">1.50</span>
+                                    </div>
+                                    <input type="range" id="slide-rl-l" min="0.1" max="4.0" step="0.1" value="1.5" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Load x_L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>歸一化電抗 xL:</span>
+                                        <span id="val-xl-l" style="color: var(--color-warning); font-weight:700;">+0.50</span>
+                                    </div>
+                                    <input type="range" id="slide-xl-l" min="-2.0" max="2.0" step="0.1" value="0.5" style="width: 100%; margin-top: 4px; accent-color: var(--color-warning);">
+                                </div>
+
+                                <!-- Topology selection -->
+                                <div style="margin-top: 5px;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display:block; margin-bottom:4px;">匹配網絡拓撲選擇:</span>
+                                    <select id="select-topo-l" style="width:100%; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.15); border-radius:5px; padding:5px 8px; font-size:0.65rem; font-weight:600; outline:none; cursor:pointer;">
+                                        <option value="A" style="background:#0f172a;">方案 A: 並聯電容 + 串聯電感 (低通)</option>
+                                        <option value="B" style="background:#0f172a;">方案 B: 串聯電容 + 並聯電感 (高通)</option>
+                                    </select>
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    調諧無源元件值
+                                </div>
+
+                                <!-- Component 1: Shunt B or Series X -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span id="label-val1" style="font-weight:bold;">並聯電納 b_p:</span>
+                                        <span id="val-val1" style="color: var(--color-secondary); font-weight:800;">0.00</span>
+                                    </div>
+                                    <input type="range" id="slide-val1" min="-3.0" max="3.0" step="0.02" value="0.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Component 2: Series X or Shunt B -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span id="label-val2" style="font-weight:bold;">串聯電抗 x_s:</span>
+                                        <span id="val-val2" style="color: var(--color-secondary); font-weight:800;">0.00</span>
+                                    </div>
+                                    <input type="range" id="slide-val2" min="-3.0" max="3.0" step="0.02" value="0.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Shortcut button -->
+                                <button onclick="autoSolveL()" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--color-success); font-size: 0.65rem; padding: 6px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-weight:bold; margin-top: 5px;">
+                                    <i class="fa-solid fa-bolt"></i> 自動求解與定位匹配點
+                                </button>
+                            </div>
+
+                            <!-- Screen Readouts & Twin Canvases -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 15px; flex: 1;">
+                                    <!-- Left: Smith Chart Canvas -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; min-height: 290px;">
+                                        <div id="match-neon-glow" style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-success); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-success); background:rgba(16,185,129,0.1); display:none; animation: pulseL 1s infinite;">MATCHED!</div>
+                                        <canvas id="canvas-smith-l" width="280" height="280" style="max-height: 270px; max-width: 270px;"></canvas>
+                                    </div>
+
+                                    <!-- Right: Real-time steps & component values -->
+                                    <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; min-height: 290px;">
+                                        <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                            <span><i class="fa-solid fa-square-root-variable"></i> L型匹配動態代數計算機 (f = 2.4 GHz)</span>
+                                        </div>
+                                        
+                                        <!-- Dynamic Math Text Box -->
+                                        <div id="math-steps-l" style="font-family: var(--font-inter); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; display:flex; flex-direction:column; gap:8px;">
+                                            <!-- Will be dynamically generated -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <style>
+            @keyframes pulseL {
+                0% { opacity: 0.7; box-shadow: 0 0 5px rgba(16,185,129,0.4); }
+                50% { opacity: 1.0; box-shadow: 0 0 15px rgba(16,185,129,0.8); }
+                100% { opacity: 0.7; box-shadow: 0 0 5px rgba(16,185,129,0.4); }
+            }
+            </style>
+
+            <!-- Interactive Script -->
+            <script>
+            function updateLSectionVisualizer() {
+                const rl = parseFloat(document.getElementById('slide-rl-l').value);
+                const xl = parseFloat(document.getElementById('slide-xl-l').value);
+                const topo = document.getElementById('select-topo-l').value;
+                const val1 = parseFloat(document.getElementById('slide-val1').value);
+                const val2 = parseFloat(document.getElementById('slide-val2').value);
+                
+                document.getElementById('val-rl-l').innerText = rl.toFixed(2);
+                document.getElementById('val-xl-l').innerText = (xl >= 0 ? '+' : '') + xl.toFixed(2);
+                document.getElementById('val-val1').innerText = (val1 >= 0 ? '+' : '') + val1.toFixed(2);
+                document.getElementById('val-val2').innerText = (val2 >= 0 ? '+' : '') + val2.toFixed(2);
+                
+                // Adjust labels based on topology
+                const lbl1 = document.getElementById('label-val1');
+                const lbl2 = document.getElementById('label-val2');
+                if (topo === 'A') {
+                    lbl1.innerText = "並聯電納 b_p (容性+ / 感性-):";
+                    lbl2.innerText = "串聯電抗 x_s (感性+ / 容性-):";
+                } else {
+                    lbl1.innerText = "串聯電抗 x_s (感性+ / 容性-):";
+                    lbl2.innerText = "並聯電納 b_p (容性+ / 感性-):";
+                }
+                
+                // Math logic to calculate trajectories
+                // z_L = rl + j * xl
+                // y_L = 1 / z_L
+                const den_l = rl*rl + xl*xl;
+                const gl = rl / den_l;
+                const bl = -xl / den_l;
+                
+                let p1_x = 0, p1_y = 0; // step 1 Gamma coordinate
+                let p2_x = 0, p2_y = 0; // step 2 Gamma coordinate
+                
+                let z1_r = rl, z1_i = xl;
+                let z2_r = rl, z2_i = xl;
+                
+                if (topo === 'A') {
+                    // Topology A: Shunt first, then Series
+                    // y_1 = y_L + j * b_p = gl + j * (bl + val1)
+                    const g1 = gl;
+                    const b1 = bl + val1;
+                    const den1 = g1*g1 + b1*b1;
+                    
+                    z1_r = g1 / den1;
+                    z1_i = -b1 / den1;
+                    
+                    // z_total = z_1 + j * x_s = z1_r + j * (z1_i + val2)
+                    z2_r = z1_r;
+                    z2_i = z1_i + val2;
+                } else {
+                    // Topology B: Series first, then Shunt
+                    // z_1 = z_L + j * x_s = rl + j * (xl + val1)
+                    z1_r = rl;
+                    z1_i = xl + val1;
+                    
+                    // y_1 = 1 / z_1
+                    const den1 = z1_r*z1_r + z1_i*z1_i;
+                    const g1 = z1_r / den1;
+                    const b1 = -z1_i / den1;
+                    
+                    // y_total = y_1 + j * b_p = g1 + j * (b1 + val2)
+                    const g2 = g1;
+                    const b2 = b1 + val2;
+                    const den2 = g2*g2 + b2*b2;
+                    
+                    z2_r = g2 / den2;
+                    z2_i = -b2 / den2;
+                }
+                
+                // Convert complex impedances to Gamma coordinates
+                // Gamma = (z - 1) / (z + 1)
+                function toGamma(r, x) {
+                    const d = (r + 1)*(r + 1) + x*x;
+                    const u = ((r - 1)*(r + 1) + x*x) / d;
+                    const v = (2 * x) / d;
+                    return { u: u, v: v };
+                }
+                
+                const gL = toGamma(rl, xl);
+                const g1 = toGamma(z1_r, z1_i);
+                const gTotal = toGamma(z2_r, z2_i);
+                
+                // Draw chart
+                drawSmithL(gL, g1, gTotal, topo, rl, xl, val1, val2);
+                
+                // Detect match
+                const distToCenter = Math.sqrt(gTotal.u*gTotal.u + gTotal.v*gTotal.v);
+                const neon = document.getElementById('match-neon-glow');
+                const isMatched = distToCenter < 0.035;
+                if (isMatched) {
+                    neon.style.display = 'block';
+                } else {
+                    neon.style.display = 'none';
+                }
+                
+                // Real-world values (f = 2.4 GHz)
+                const f = 2.4e9;
+                const w = 2 * Math.PI * f;
+                const z0 = 50.0;
+                
+                let comp1_text = "";
+                let comp2_text = "";
+                
+                if (topo === 'A') {
+                    // Val1 = b_p. Shunt component.
+                    if (val1 >= 0) {
+                        // Capacitor. b = w * C * Z0 => C = b / (w * Z0)
+                        const c = val1 / (w * z0);
+                        comp1_text = `並聯電容 C = ${((c * 1e12)).toFixed(3)}\\text{ pF}`;
+                    } else {
+                        // Inductor. b = -1 / (w * L * Y0) = -Z0 / (w * L) => L = Z0 / (w * -b)
+                        const l = z0 / (w * (-val1));
+                        comp1_text = `並聯電感 L = ${((l * 1e9)).toFixed(3)}\\text{ nH}`;
+                    }
+                    
+                    // Val2 = x_s. Series component.
+                    if (val2 >= 0) {
+                        // Inductor. x = w * L / Z0 => L = x * Z0 / w
+                        const l = (val2 * z0) / w;
+                        comp2_text = `串聯電感 L = ${((l * 1e9)).toFixed(3)}\\text{ nH}`;
+                    } else {
+                        // Capacitor. x = -1 / (w * C * Z0) => C = -1 / (w * x * Z0)
+                        const c = -1.0 / (w * val2 * z0);
+                        comp2_text = `串聯電容 C = ${((c * 1e12)).toFixed(3)}\\text{ pF}`;
+                    }
+                } else {
+                    // Val1 = x_s. Series component first.
+                    if (val1 >= 0) {
+                        const l = (val1 * z0) / w;
+                        comp1_text = `串聯電感 L = ${((l * 1e9)).toFixed(3)}\\text{ nH}`;
+                    } else {
+                        const c = -1.0 / (w * val1 * z0);
+                        comp1_text = `串聯電容 C = ${((c * 1e12)).toFixed(3)}\\text{ pF}`;
+                    }
+                    
+                    // Val2 = b_p. Shunt component second.
+                    if (val2 >= 0) {
+                        const c = val2 / (w * z0);
+                        comp2_text = `並聯電容 C = ${((c * 1e12)).toFixed(3)}\\text{ pF}`;
+                    } else {
+                        const l = z0 / (w * (-val2));
+                        comp2_text = `並聯電感 L = ${((l * 1e9)).toFixed(3)}\\text{ nH}`;
+                    }
+                }
+                
+                const status_color = isMatched ? 'var(--color-success)' : 'var(--color-secondary)';
+                const status_title = isMatched ? '🎉 匹配成功！完美對齊中心點' : '🔧 正在手動調諧阻抗點...';
+                
+                const math_html = `
+                    <div style="background: rgba(0, 242, 254, 0.02); border-left:3px solid ${status_color}; padding:8px; border-radius:4px; font-size:0.75rem; display:flex; flex-direction:column; gap:5px;">
+                        <span style="font-weight:bold; color:white; font-size:0.8rem;">${status_title}</span>
+                        <div>
+                            <strong>1. 負載點狀態：</strong>
+                            歸一化阻抗 $z_L = ${rl.toFixed(2)} ${xl >= 0 ? '+' : '-'} j${Math.abs(xl).toFixed(2)}$。
+                            對應導納 $y_L = ${gl.toFixed(3)} ${bl >= 0 ? '+' : '-'} j${Math.abs(bl).toFixed(3)}$。
+                        </div>
+                        <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                            <strong>2. 當前調諧中間值 z₁:</strong>
+                            $z_1 = ${z1_r.toFixed(3)} ${z1_i >= 0 ? '+' : '-'} j${Math.abs(z1_i).toFixed(3)}$。
+                        </div>
+                        <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                            <strong>3. 最終輸入阻抗 Zin:</strong>
+                            $z_{in} = ${z2_r.toFixed(3)} ${z2_i >= 0 ? '+' : '-'} j${Math.abs(z2_i).toFixed(3)}$。
+                            中心偏離距 $\\Delta\\Gamma = ${distToCenter.toFixed(4)}$。
+                        </div>
+                        <div style="border-top:1.5px solid rgba(255,255,255,0.1); padding-top:6px; margin-top:2px;">
+                            <strong style="color:var(--color-secondary); display:block; margin-bottom:2px;">實體電路元件值 (2.4 GHz):</strong>
+                            第一元件 (${topo === 'A' ? '並聯' : '串聯'}): <span style="color:white; font-weight:bold;">$${comp1_text}$</span>
+                            <br>
+                            第二元件 (${topo === 'A' ? '串聯' : '並聯'}): <span style="color:white; font-weight:bold;">$${comp2_text}$</span>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('math-steps-l').innerHTML = math_html;
+                
+                if (window.MathJax) {
+                    const stepsEl = document.getElementById('math-steps-l');
+                    if (stepsEl) {
+                        if (window.MathJax.typesetPromise) {
+                            window.MathJax.typesetPromise([stepsEl]).catch(err => console.log(err));
+                        } else if (window.MathJax.typeset) {
+                            window.MathJax.typeset([stepsEl]);
+                        }
+                    }
+                }
+            }
+            
+            function autoSolveL() {
+                const rl = parseFloat(document.getElementById('slide-rl-l').value);
+                const xl = parseFloat(document.getElementById('slide-xl-l').value);
+                const topo = document.getElementById('select-topo-l').value;
+                
+                const z0 = 50.0;
+                // Analytical L-section solver:
+                // Solve for Topology A (Shunt first, then Series)
+                // Let y_L = gl + j * bl. Shunt B cancels bl, moves to g=1 circle.
+                const den_l = rl*rl + xl*xl;
+                const gl = rl / den_l;
+                const bl = -xl / den_l;
+                
+                if (topo === 'A') {
+                    // Check if matching is physically possible with Topology A (requires gl < 1 => rl > 1)
+                    if (gl >= 1.0) {
+                        alert("當前負載不適用方案A！請切換為方案B！");
+                        return;
+                    }
+                    
+                    // b1 = -bl +- sqrt(gl * (1 - gl))
+                    const sqrt_term = Math.sqrt(gl * (1 - gl));
+                    const b1_sol1 = -bl + sqrt_term;
+                    const b1_sol2 = -bl - sqrt_term;
+                    
+                    // Choose first solution (usually capacitive b_p > 0)
+                    const b_shunt = b1_sol1;
+                    
+                    // Corresponding z1 = 1 / (gl + j * (bl + b_shunt))
+                    // z1 = 1 / (gl + j * sqrt_term) = (gl - j * sqrt_term) / (gl^2 + gl - gl^2) = 1 - j * sqrt_term / gl
+                    // Since z_in = z1 + j * x_s = 1, we require x_s = sqrt_term / gl
+                    const x_series = sqrt_term / gl;
+                    
+                    document.getElementById('slide-val1').value = b_shunt.toFixed(2);
+                    document.getElementById('slide-val2').value = x_series.toFixed(2);
+                } else {
+                    // Topology B: Series first, then Shunt (requires rl < 1)
+                    if (rl >= 1.0) {
+                        alert("當前負載不適用方案B！請切換為方案A！");
+                        return;
+                    }
+                    
+                    // x1 = -xl +- sqrt(rl * (1 - rl))
+                    const sqrt_term = Math.sqrt(rl * (1 - rl));
+                    const x_series = -xl + sqrt_term;
+                    
+                    // corresponding y1 = 1 / (rl + j * sqrt_term) = 1 - j * sqrt_term / rl
+                    // y_total = y1 + j * b_p = 1 => b_shunt = sqrt_term / rl
+                    const b_shunt = sqrt_term / rl;
+                    
+                    document.getElementById('slide-val1').value = x_series.toFixed(2);
+                    document.getElementById('slide-val2').value = b_shunt.toFixed(2);
+                }
+                
+                updateLSectionVisualizer();
+            }
+            
+            function drawSmithL(gL, g1, gTotal, topo, rl, xl, val1, val2) {
+                const canvas = document.getElementById('canvas-smith-l');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const r_max = w * 0.44; // scale factor to fit unit circle
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                // 1. Draw outer unit circle
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r_max, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // 2. Draw Horizontal Real Axis
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(cx - r_max, cy);
+                ctx.lineTo(cx + r_max, cy);
+                ctx.stroke();
+                
+                // 3. Draw matching constant resistance r = 1 circle (Passes through center)
+                // Center at (0.5 * r_max, 0), radius = 0.5 * r_max
+                ctx.strokeStyle = 'rgba(14, 165, 233, 0.45)'; // Bright blue matching circle
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.arc(cx + 0.5 * r_max, cy, 0.5 * r_max, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // 4. Draw matching constant conductance g = 1 circle (對稱於虛軸)
+                // Center at (-0.5 * r_max, 0), radius = 0.5 * r_max
+                ctx.strokeStyle = 'rgba(177, 99, 255, 0.45)'; // Neon purple matching circle
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.arc(cx - 0.5 * r_max, cy, 0.5 * r_max, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // 5. Draw some helper constant r circles (r=0.5, r=2.0)
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+                // r = 0.5 => center = (0.5/(1.5) * r_max, 0) = (0.333, 0), radius = 1/1.5 = 0.667
+                ctx.beginPath();
+                ctx.arc(cx + 0.333 * r_max, cy, 0.667 * r_max, 0, 2*Math.PI);
+                // r = 2.0 => center = (2/3 * r_max, 0) = (0.667, 0), radius = 1/3 = 0.333
+                ctx.arc(cx + 0.667 * r_max, cy, 0.333 * r_max, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // Helper labels
+                ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                ctx.font = '7px monospace';
+                ctx.fillText('匹配阻抗圓(r=1)', cx + 0.25 * r_max, cy - 6);
+                ctx.fillText('匹配導納圓(g=1)', cx - 0.75 * r_max, cy - 6);
+                
+                // Map complex coordinates to screen pixel coordinates
+                function toPixel(pt) {
+                    return {
+                        x: cx + pt.u * r_max,
+                        y: cy - pt.v * r_max
+                    };
+                }
+                
+                const pL = toPixel(gL);
+                const p1 = toPixel(g1);
+                const pTotal = toPixel(gTotal);
+                
+                // Draw path lines
+                // Step 1: Load to Mid
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.8)'; // Green dashed path for step 1
+                ctx.lineWidth = 2.2;
+                ctx.setLineDash([2, 2]);
+                ctx.beginPath();
+                ctx.moveTo(pL.x, pL.y);
+                ctx.lineTo(p1.x, p1.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                // Step 2: Mid to Final
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)'; // Yellow path for step 2
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(pTotal.x, pTotal.y);
+                ctx.stroke();
+                
+                // Draw point dots
+                // Load Dot (Red)
+                ctx.fillStyle = 'var(--color-danger)';
+                ctx.beginPath();
+                ctx.arc(pL.x, pL.y, 4.5, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 8px monospace';
+                ctx.fillText('zL', pL.x + 6, pL.y - 4);
+                
+                // Mid Dot (Green)
+                ctx.fillStyle = 'var(--color-success)';
+                ctx.beginPath();
+                ctx.arc(p1.x, p1.y, 4, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillText('z1', p1.x + 6, p1.y - 4);
+                
+                // Final Dot (Glowing Yellow)
+                const isMatched = Math.sqrt(gTotal.u*gTotal.u + gTotal.v*gTotal.v) < 0.035;
+                const dotColor = isMatched ? 'var(--color-success)' : 'var(--color-warning)';
+                
+                if (isMatched) {
+                    ctx.shadowColor = 'var(--color-success)';
+                    ctx.shadowBlur = 10;
+                }
+                ctx.fillStyle = dotColor;
+                ctx.beginPath();
+                ctx.arc(pTotal.x, pTotal.y, 5.5, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.shadowBlur = 0; // reset
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(pTotal.x, pTotal.y, 2, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 8px monospace';
+                ctx.fillText('zin', pTotal.x + 7, pTotal.y - 5);
+            }
+            
+            // Register page visualizer initialization
+            window["initPageL3_44"] = function() {
+                const elements = [
+                    'slide-rl-l', 'slide-xl-l', 'slide-val1', 'slide-val2', 'select-topo-l'
+                ];
+                elements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', updateLSectionVisualizer);
+                        if (el.tagName === 'SELECT') {
+                            el.addEventListener('change', updateLSectionVisualizer);
+                        }
+                    }
+                });
+                updateLSectionVisualizer();
+            };
+            </script>
+        </div>
+
+        <!-- PAGE 53 CONTENT -->
+        <div id="page-53" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 53 頁 (Page 53)
+                </div>
+                <h1 class="main-title">Which One Has <span>Better Bandwidth?</span></h1>
+                <p class="main-description">
+                    本頁對 L 型匹配網絡中的方案 A 與方案 B 進行頻寬效能對比，解鎖高頻匹配設計中「品質因數」對頻寬的決定性效應。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 53 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-53" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Which One Has Better Bandwidth?
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Bandwidth and Q-Factor comparison:</strong>
+                        <ul style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 8px;">
+                            <li>The bandwidth of a matching network is inversely proportional to its loaded Q-factor: <span style="color: var(--color-warning); font-weight:bold;">$\text{BW} \propto 1/Q$</span>.</li>
+                            <li>For different L-section solutions (Solution A vs. Solution B), they trace different paths on the Smith Chart, resulting in different intermediate node impedance values.</li>
+                            <li>The solution that stays <strong>closer to the center of the Smith Chart</strong> (lower intermediate Q) always yields a <strong>broader bandwidth</strong>!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>圓圖幾何路徑圍繞面積與節點 Q 值的頻寬物理本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在前面的 L 型史密斯圓圖調諧中，您會發現對於同一個負載，方案 A（並聯電容 + 串聯電感）與方案 B（串聯電容 + 並聯電感）在圓圖上繞行了截然不同的弧線軌跡。
+                        這兩個軌跡，在物理上對應了不同的**節點品質因數 $Q_{node}$**。
+                        
+                        **Q 值的定義與頻寬定律：**
+                        高頻電路的負載品質因數 $Q$ 代表了近場儲存無功功率與耗散有功功率的比值。
+                        對於單一節點，當其虛數部分電抗值越大時，其 Q 值越高。
+                        在史密斯圓圖上，越遠離圖表中心（靠近外圓周邊緣），等效阻抗點的 Q 值就越高。
+                        
+                        當阻抗點在圓圖上繞行時，如果方案 A 的中間點 $z_1$ 非常靠近圓圖的外邊緣（高 Q 區），而方案 B 的中間點 $z_1$ 則較為平緩地靠攏中心（低 Q 區）：
+                        * **高 Q 繞行路徑**：其電路在頻率稍有偏移時，高頻相位的變化率 $d\theta/df$ 極其劇烈，這會導致反射係數迅速惡化。因此**頻寬極窄**。
+                        * **低 Q 繞行路徑**：其相角對頻率的導數較小，能在較寬的頻譜內維持低反射。因此**頻寬較寬**。
+                        
+                        **工程師的選型精髓：**
+                        當您在實務中利用我們的仿真儀進行「合成」設計時，不要只盲目追求「匹配成功」。請同時觀察中間點 $z_1$ 的位置。**請永遠優先選擇軌跡收縮範圍最小、最貼近圓圖中心、中間點 Q 值最低的方案。** 這能為您的天線系統多爭取到 2% ~ 5% 的商用工作頻寬！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 54 ~ 64 CONTENT -->
+        <div id="page-54" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 54 ~ 64 頁 (Page 54~64)
+                </div>
+                <h1 class="main-title">Analytic Solutions of <span>L-Section Networks</span></h1>
+                <p class="main-description">
+                    本頁介紹了 L 型匹配網路的精密代數解析解公式，提供在無圓圖幾何工具輔助下，純代數求解的最佳工具。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 54 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-54" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Analytic Formulations
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">governing algebraic equations for $R_L > Z_0$ (low-pass):</strong>
+                        <p style="margin: 0; color: white;">
+                            The parallel capacitance $B = \omega C$ and series inductance $X = \omega L$:
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-secondary); font-size:0.9rem; font-family:var(--font-mono); font-weight:bold;">
+                                $B = \frac{\sqrt{R_L(R_L - Z_0) - X_L^2} - X_L Z_0 / R_L}{Z_0(R_L^2 + X_L^2)}$
+                            </span>
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-primary); font-size:0.9rem; font-family:var(--font-mono); font-weight:bold;">
+                                $X = \frac{1}{B} + \frac{X_L Z_0}{R_L} - \frac{Z_0}{B R_L}$
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>實務高頻非理想寄生模型：真實元件的折磨</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        陳彥升教授在 Page 63 與 Page 64 特別引入了**「真實世界電容與電感的高頻非理想寄生模型 (Real-World Inductors/Capacitors)」**。這對任何剛從學校步入工業界的工程師來說，都是一堂極其珍貴的實務課：
+                        <br><br>
+                        在課堂代數推導中，我們假設電容阻抗是純粹的 $-j/\omega C$，電感是 $j\omega L$。
+                        然而在射頻物理世界中，任何貼片元件（如 0402、0201 封裝電感電容）都帶有不可忽視的寄生效應：
+                        <br><br>
+                        1. **真實電容高頻等效模型**：
+                           由於引腳金屬存在，電容實體內部串聯了一個**等效串聯電感 (ESR)** 與 **等效串聯電阻 (ESR)**。
+                           其總阻抗為：
+                           $$Z_{C,real} = R_{ESR} + j \left( \omega L_{ESL} - \frac{1}{\omega C} \right)$$
+                           * **自共振物理災難 (Self-Resonance Frequency, SRF)**：
+                             當工作頻率達到 $f_{SRF} = 1/(2\pi \sqrt{L_{ESL} C})$ 時，虛部完全歸零，電容阻抗表現為純電阻 $R_{ESR}$！一旦頻率超過 $f_{SRF}$，電阻項中的寄生電感開始佔主導，**原本應該是容性的電容，居然在高頻下反轉呈電感性！**
+                        <br><br>
+                        2. **真實電感高頻等效模型**：
+                           電感線圈是由繞製銅線組成，線圈與線圈之間存在極強的**寄生並聯電容 $C_p$**，且金屬線存在高頻歐姆損耗 $R_s$。
+                           其總導納為：
+                           $$Y_{L,real} = j\omega C_p + \frac{1}{R_s + j\omega L}$$
+                           * **自共振災難**：在超高頻下，寄生電容與主電感發生並聯諧振。一旦越過諧振頻率，**電感線圈會反轉表現為電容性！**
+                        
+                        **工業級調諧啟示：**
+                        當我們在為 2.4 GHz 或更高頻的電路進行匹配時，我們絕對不能直接代入純淨的解析公式！我們必須在模擬軟體中，導入元件廠商（如 Murata, TDK）提供的 **S 參數模型 (S-Parameter Models)** 或高精度的 SPICE 模型。這也是高頻調諧中，必須反覆在圓圖上進行微調補償的最根本物理原因。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 4;
+        const DEFAULT_PAGE = 39;
+    </script>
+    <script src="resource/common_l3.js"></script>
+</body>
+</html>

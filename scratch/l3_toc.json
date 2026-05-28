@@ -1,0 +1,647 @@
+[
+    {
+        "level": 1,
+        "title": "投影片編號 1",
+        "page": 1
+    },
+    {
+        "level": 1,
+        "title": "投影片編號 2",
+        "page": 2
+    },
+    {
+        "level": 1,
+        "title": "投影片編號 3",
+        "page": 3
+    },
+    {
+        "level": 1,
+        "title": "Effect of Reflected Voltage Waves V–ejβz",
+        "page": 4
+    },
+    {
+        "level": 1,
+        "title": "How to Eliminate the Reflected Voltage Waves?",
+        "page": 5
+    },
+    {
+        "level": 1,
+        "title": "How Does a Matching Circuit Looks Like?",
+        "page": 6
+    },
+    {
+        "level": 1,
+        "title": "Classification of Matching Circuit",
+        "page": 7
+    },
+    {
+        "level": 1,
+        "title": "An Example of Matching Circuit",
+        "page": 8
+    },
+    {
+        "level": 1,
+        "title": "More Examples of Matching Circuits",
+        "page": 9
+    },
+    {
+        "level": 1,
+        "title": "Is All the Power Delivered Into The Load?",
+        "page": 10
+    },
+    {
+        "level": 1,
+        "title": "The Best Situation of Power Transfer",
+        "page": 11
+    },
+    {
+        "level": 1,
+        "title": "投影片編號 12",
+        "page": 12
+    },
+    {
+        "level": 1,
+        "title": "Objective of λg/4 Transformers",
+        "page": 13
+    },
+    {
+        "level": 1,
+        "title": "Why Does It Work?",
+        "page": 14
+    },
+    {
+        "level": 1,
+        "title": "How to Implement It by Microstrip Lines?",
+        "page": 15
+    },
+    {
+        "level": 1,
+        "title": "Characteristics of λg/4 Transformers",
+        "page": 16
+    },
+    {
+        "level": 1,
+        "title": "Frequency Response of a λg/4 Transformer (1/4)",
+        "page": 17
+    },
+    {
+        "level": 1,
+        "title": "Frequency Response of a λg/4 Transformer (2/4)",
+        "page": 18
+    },
+    {
+        "level": 1,
+        "title": "Frequency Response of a λg/4 Transformer (3/4)",
+        "page": 19
+    },
+    {
+        "level": 1,
+        "title": "Frequency Response of a λg/4 Transformer (4/4)",
+        "page": 20
+    },
+    {
+        "level": 1,
+        "title": "Operational Bandwidth of λg/4 Transformers",
+        "page": 21
+    },
+    {
+        "level": 1,
+        "title": "A Practical Design Situation on λg/4 Transformers (1/4)",
+        "page": 22
+    },
+    {
+        "level": 1,
+        "title": "A Practical Design Situation on λg/4 Transformers (2/4)",
+        "page": 23
+    },
+    {
+        "level": 1,
+        "title": "A Practical Design Situation on λg/4 Transformers (3/4)",
+        "page": 24
+    },
+    {
+        "level": 1,
+        "title": "A Practical Design Situation on λg/4 Transformers (4/4)",
+        "page": 25
+    },
+    {
+        "level": 1,
+        "title": "If the Loading Impedance Is Not Purely Real",
+        "page": 26
+    },
+    {
+        "level": 1,
+        "title": "Method 1: Inserting a Series Section",
+        "page": 27
+    },
+    {
+        "level": 1,
+        "title": "Method 2: Inserting a Shunt Stub (1/4)",
+        "page": 28
+    },
+    {
+        "level": 1,
+        "title": "Method 2: Inserting a Shunt Stub (2/4)",
+        "page": 29
+    },
+    {
+        "level": 1,
+        "title": "Method 2: Inserting a Shunt Stub (3/4)",
+        "page": 30
+    },
+    {
+        "level": 1,
+        "title": "Method 2: Inserting a Shunt Stub (4/4)",
+        "page": 31
+    },
+    {
+        "level": 1,
+        "title": "投影片編號 32",
+        "page": 32
+    },
+    {
+        "level": 1,
+        "title": "A Review of Smith Chart Operation (1/6)",
+        "page": 33
+    },
+    {
+        "level": 1,
+        "title": "A Review of Smith Chart Operation (2/6)",
+        "page": 34
+    },
+    {
+        "level": 1,
+        "title": "A Review of Smith Chart Operation (3/6)",
+        "page": 35
+    },
+    {
+        "level": 1,
+        "title": "A Review of Smith Chart Operation (4/6)",
+        "page": 36
+    },
+    {
+        "level": 1,
+        "title": "A Review of Smith Chart Operation (5/6)",
+        "page": 37
+    },
+    {
+        "level": 1,
+        "title": "A Review of Smith Chart Operation (6/6)",
+        "page": 38
+    },
+    {
+        "level": 1,
+        "title": "Analysis vs. Synthesis",
+        "page": 39
+    },
+    {
+        "level": 1,
+        "title": "Matching with Lumped Elements",
+        "page": 40
+    },
+    {
+        "level": 1,
+        "title": "Lumped Elements for Microwave IC",
+        "page": 41
+    },
+    {
+        "level": 1,
+        "title": "Two Simplest Frames of Matching Problems",
+        "page": 42
+    },
+    {
+        "level": 1,
+        "title": "Characterization of L-Section Networks",
+        "page": 43
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (1/9)",
+        "page": 44
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (2/9)",
+        "page": 45
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (3/9)",
+        "page": 46
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (4/9)",
+        "page": 47
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (5/9)",
+        "page": 48
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (6/9)",
+        "page": 49
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (7/9)",
+        "page": 50
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (8/9)",
+        "page": 51
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions (9/9)",
+        "page": 52
+    },
+    {
+        "level": 1,
+        "title": "Which One Has Better Bandwidth?",
+        "page": 53
+    },
+    {
+        "level": 1,
+        "title": "Dynamic Ranges of L-Shape Network",
+        "page": 54
+    },
+    {
+        "level": 1,
+        "title": "Derivation of Analytic Solutions (1/5)",
+        "page": 55
+    },
+    {
+        "level": 1,
+        "title": "Derivation of Analytic Solutions (2/5)",
+        "page": 56
+    },
+    {
+        "level": 1,
+        "title": "Derivation of Analytic Solutions (3/5)",
+        "page": 57
+    },
+    {
+        "level": 1,
+        "title": "Derivation of Analytic Solutions (4/5)",
+        "page": 58
+    },
+    {
+        "level": 1,
+        "title": "Derivation of Analytic Solutions (5/5)",
+        "page": 59
+    },
+    {
+        "level": 1,
+        "title": "Analytic Solutions (1/2)",
+        "page": 60
+    },
+    {
+        "level": 1,
+        "title": "Analytic Solutions (2/2)",
+        "page": 61
+    },
+    {
+        "level": 1,
+        "title": "Characteristics of L-Shape Circuits",
+        "page": 62
+    },
+    {
+        "level": 1,
+        "title": "Real-World Capacitors",
+        "page": 63
+    },
+    {
+        "level": 1,
+        "title": "Real-World Inductors",
+        "page": 64
+    },
+    {
+        "level": 1,
+        "title": "投影片編號 65",
+        "page": 65
+    },
+    {
+        "level": 1,
+        "title": "Matching with Single Stub",
+        "page": 66
+    },
+    {
+        "level": 1,
+        "title": "Shunt Stubs",
+        "page": 67
+    },
+    {
+        "level": 1,
+        "title": "From LC to Single-Stub Matching Circuit",
+        "page": 68
+    },
+    {
+        "level": 1,
+        "title": "Design Idea of Shunt Stubs",
+        "page": 69
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (1/8)",
+        "page": 70
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (2/8)",
+        "page": 71
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (3/8)",
+        "page": 72
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (4/8)",
+        "page": 73
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (5/8)",
+        "page": 74
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (6/8)",
+        "page": 75
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (7/8)",
+        "page": 76
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Shunt-Stub Matching (8/8)",
+        "page": 77
+    },
+    {
+        "level": 1,
+        "title": "Design Idea of Series Stubs",
+        "page": 78
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Series-Stub Matching (1/7)",
+        "page": 79
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Series-Stub Matching (2/7)",
+        "page": 80
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Series-Stub Matching (3/7)",
+        "page": 81
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Series-Stub Matching (4/7)",
+        "page": 82
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Series-Stub Matching (5/7)",
+        "page": 83
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Series-Stub Matching (6/7)",
+        "page": 84
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Series-Stub Matching (7/7)",
+        "page": 85
+    },
+    {
+        "level": 1,
+        "title": "Analytic Solutions of Shunt Stub (Opened-Circuit)",
+        "page": 86
+    },
+    {
+        "level": 1,
+        "title": "Derivation of Analytic Solutions (1/2)",
+        "page": 87
+    },
+    {
+        "level": 1,
+        "title": "Derivation of Analytic Solutions (2/2)",
+        "page": 88
+    },
+    {
+        "level": 1,
+        "title": "Characteristics of Matching with Single Stubs",
+        "page": 89
+    },
+    {
+        "level": 1,
+        "title": "Matching with Double Stub",
+        "page": 90
+    },
+    {
+        "level": 1,
+        "title": "Design Idea of Double-Stub Matching (1/2)",
+        "page": 91
+    },
+    {
+        "level": 1,
+        "title": "Design Idea of Double-Stub Matching (2/2)",
+        "page": 92
+    },
+    {
+        "level": 1,
+        "title": "Why Fix the Spacing d between the Two Stubs?",
+        "page": 93
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (1/11)",
+        "page": 94
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (2/11)",
+        "page": 95
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (3/11)",
+        "page": 96
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (4/11)",
+        "page": 97
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (5/11)",
+        "page": 98
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (6/11)",
+        "page": 99
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (7/11)",
+        "page": 100
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (8/11)",
+        "page": 101
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (9/11)",
+        "page": 102
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (10/11)",
+        "page": 103
+    },
+    {
+        "level": 1,
+        "title": "Smith Chart Solutions of Double-Stub Matching (11/11)",
+        "page": 104
+    },
+    {
+        "level": 1,
+        "title": "投影片編號 105",
+        "page": 105
+    },
+    {
+        "level": 1,
+        "title": "Q Factor",
+        "page": 106
+    },
+    {
+        "level": 1,
+        "title": "Constant Q Path on Smith Chart",
+        "page": 107
+    },
+    {
+        "level": 1,
+        "title": "The Relation between Q and Bandwidth",
+        "page": 108
+    },
+    {
+        "level": 1,
+        "title": "How to Expand the Impedance Bandwidth?",
+        "page": 109
+    },
+    {
+        "level": 1,
+        "title": "Multi-L-Section Matching Circuit",
+        "page": 110
+    },
+    {
+        "level": 1,
+        "title": "Multi-Section Matching Transformers",
+        "page": 111
+    },
+    {
+        "level": 1,
+        "title": "Matching Circuits Have Their Limits",
+        "page": 112
+    },
+    {
+        "level": 1,
+        "title": "The Bode-Fano Criterion (1/2)",
+        "page": 113
+    },
+    {
+        "level": 1,
+        "title": "The Bode-Fano Criterion (2/2)",
+        "page": 114
+    },
+    {
+        "level": 1,
+        "title": "Tradeoff Between BW and Γm",
+        "page": 115
+    },
+    {
+        "level": 1,
+        "title": "The Bode-Fano Criterion (1/2)",
+        "page": 116
+    },
+    {
+        "level": 1,
+        "title": "The Bode-Fano Criterion (2/2)",
+        "page": 117
+    },
+    {
+        "level": 1,
+        "title": "投影片編號 118",
+        "page": 118
+    },
+    {
+        "level": 1,
+        "title": "Insertion Loss Characterization",
+        "page": 119
+    },
+    {
+        "level": 1,
+        "title": "Input Impedance of the Rectifier",
+        "page": 120
+    },
+    {
+        "level": 1,
+        "title": "Topology of Matching Circuits",
+        "page": 121
+    },
+    {
+        "level": 1,
+        "title": "Results of 900-MHz Networks",
+        "page": 122
+    },
+    {
+        "level": 1,
+        "title": "Results of 1.8-GHz Networks",
+        "page": 123
+    },
+    {
+        "level": 1,
+        "title": "Results of 2.4-GHz Networks",
+        "page": 124
+    },
+    {
+        "level": 1,
+        "title": "Results of 5.8-GHz Networks",
+        "page": 125
+    },
+    {
+        "level": 1,
+        "title": "Associated Return Loss",
+        "page": 126
+    },
+    {
+        "level": 1,
+        "title": "Transducer Power Gain",
+        "page": 127
+    },
+    {
+        "level": 1,
+        "title": "Example: Reconfigurable Matching Network",
+        "page": 128
+    },
+    {
+        "level": 1,
+        "title": "Performance Characterization",
+        "page": 129
+    }
+]

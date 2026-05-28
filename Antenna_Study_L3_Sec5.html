@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>單枝節分佈參數匹配網路 (Lecture 3: Single Stub Matching)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>阻抗匹配網路深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 3: Matching Networks</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">129 / 129 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 65 CONTENT -->
+        <div id="page-65" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 65 頁 (Page 65)
+                </div>
+                <h1 class="main-title">3.6 Matching with <span>Single Stub</span></h1>
+                <p class="main-description">
+                    本節我們正式跨入微波分佈式電路的實物匹配核心 —— **單枝節匹配網路 (Single Stub Matching)**。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 65 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-65" style="background: linear-gradient(135deg, #090e24 0%, #050714 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 350px;">
+                    <h2 style="font-family: var(--font-outfit); font-size: 2.2rem; font-weight: 800; color: white; margin: 0 0 10px 0;">3.6 Matching with<br>Single Stub</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-primary); letter-spacing: 2px;">LECTURE 3: IMPEDANCE MATCHING NETWORKS</p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-wave-square"></i> 為什麼高頻下 Stub 比電容電感更優越？</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在頻率突破數 GHz 後，集中元件（L, C）因為物理尺寸和自共振頻率限制而退化。此時，我們利用一段**特定長度的開路 (Open-circuited) 或短路 (Short-circuited) 傳輸線路段**來作為調諧元件。這些段走線在微波工程中被稱為 **Stub (枝節)**。
+                        <br><br>
+                        單枝節匹配網絡是由**一段長度為 d 的串聯傳輸線**與**一段長度為 l 的並聯（或串聯）枝節**所組成。
+                        我們只需在 PCB 走線上精確刻出這兩段線路的物理尺寸，即可將任何失配的複數天線阻抗，完美匹配至主線的 $50\,\Omega$。本節將帶領您幾何剖析史密斯圓圖上的雙重旋轉尋解軌跡。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 66 ~ 69 CONTENT -->
+        <div id="page-66" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 66 ~ 69 頁 (Page 66~69)
+                </div>
+                <h1 class="main-title">Design Idea of <span>Shunt Stubs</span></h1>
+                <p class="main-description">
+                    本頁介紹了並聯單枝節匹配電路的拓撲結構，並揭示了「主線旋轉 d」與「枝節消阻 l」的雙重幾何設計核心思維。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 66 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-66" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Design Idea of Shunt Stubs
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Tuning Mechanics:</strong>
+                        <ul style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 8px;">
+                            <li>Step 1: Rotate the normalized load admittance $y_L$ along a constant-SWR circle by distance $d$ until it meets the <strong>$g = 1$ circle</strong>.
+                                <br>
+                                $\implies y_1 = 1 + jb$.
+                            </li>
+                            <li>Step 2: Connect a shunt stub of length $l$ at that position to provide susceptance $y_{stub} = -jb$.
+                                <br>
+                                $\implies y_{in} = y_1 + y_{stub} = (1 + jb) - jb = 1$ (Perfect Match!).
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-play"></i>
+                        <span>物理剖析：開路與短路分佈式 Stub 的等效電阻抗本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        為什麼一段無損傳輸線可以等效為純電容或電感？我們來推導特徵阻抗為 $Z_0$、長度為 $l$ 的無損枝節的輸入電抗公式：
+                        <br><br>
+                        * **短路枝節 (Short-circuited Stub, $Z_L = 0$)**：
+                          $$Z_{in}^{short} = j Z_0 \tan(\beta l)$$
+                          * **當 $l < \lambda_g/4$ 時**，電氣尺寸 $\beta l < \pi/2$，正切函數 $\tan(\beta l) > 0$。此時輸入阻抗為正純虛數，**在物理上完美等效為一個純電感！**
+                          * **當 $\lambda_g/4 < l < \lambda_g/2$ 時**，$\tan(\beta l) < 0$。輸入阻抗反轉為負純虛數，**完美等效為純電容！**
+                        
+                        * **開路枝節 (Open-circuited Stub, $Z_L = \infty$)**：
+                          $$Z_{in}^{open} = -j Z_0 \cot(\beta l)$$
+                          * **當 $l < \lambda_g/4$ 時**，餘切函數 $\cot(\beta l) > 0$，輸入阻抗為負純虛數，**在物理上等效為純電容！**
+                          * **當 $\lambda_g/4 < l < \lambda_g/2$ 時**，完美等效為純電感！
+                        
+                        **高頻下的選型智慧：**
+                        在實務 PCB 設計中，我們該選開路 Stub 還是短路 Stub？
+                        * **開路 Stub (Open Stub) 的優勢**：不需要在 PCB 板上打過孔 (Via Hole) 接地，加工極其簡單便利。因此在微帶線設計中，開路枝節被廣泛採用。
+                        * **短路 Stub (Short Stub) 的優勢**：在低頻或者同軸電路中接地容易。同時，開路端點在高頻下會引發嚴重的「邊緣漏場輻射損耗（Radiation Loss）」，把能量洩漏到空氣中，而短路端點的電磁場被牢牢鎖定在線路內。因此，在極高頻（如 >30 GHz 毫米波）下，工程師寧可增加打孔難度，也會首選短路枝節以消除高頻場洩漏！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 70 ~ 76 CONTENT & SIMULATION CONSOLE -->
+        <div id="page-70" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-primary);"></i> 當前研讀章節：第 70 ~ 76 頁 (Page 70~76) - 單枝節幾何動態求解儀
+                </div>
+                <h1 class="main-title">Single-Stub <span>Smith Chart Solutions</span></h1>
+                <p class="main-description">
+                    本頁配備了最核心的**單枝節幾何動態求解仿真儀**。拖動滑桿，看點如何在導納與阻抗的最外圈滑動，解鎖微帶線精確物理尺寸！
+                </p>
+            </div>
+
+            <!-- Premium Simulation Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>單枝節並聯/串聯短路與開路幾何動態求解儀 (Single-Stub Tuner Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            調整負載阻抗與選擇枝節模式，然後滑動<b>傳輸線距離 d</b> 與 <b>枝節長度 l</b> 滑桿。左側高階 Canvas 會實時渲染出等 VSWR 旋轉圓、匹配導納/阻抗圓以及枝節在外圓周的電納/電抗調諧路徑！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 310px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    負載阻抗與匹配模式
+                                </div>
+                                
+                                <!-- Load r_L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>歸一化電阻 rL:</span>
+                                        <span id="val-rl-s" style="color: var(--color-primary); font-weight:700;">2.00</span>
+                                    </div>
+                                    <input type="range" id="slide-rl-s" min="0.1" max="4.0" step="0.1" value="2.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Load x_L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>歸一化電抗 xL:</span>
+                                        <span id="val-xl-s" style="color: var(--color-warning); font-weight:700;">+1.60</span>
+                                    </div>
+                                    <input type="range" id="slide-xl-s" min="-2.0" max="2.0" step="0.1" value="1.6" style="width: 100%; margin-top: 4px; accent-color: var(--color-warning);">
+                                </div>
+
+                                <!-- Stub Mode selection -->
+                                <div style="margin-top: 5px;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display:block; margin-bottom:4px;">單枝節匹配模式:</span>
+                                    <select id="select-mode-s" style="width:100%; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.15); border-radius:5px; padding:5px 8px; font-size:0.65rem; font-weight:600; outline:none; cursor:pointer;">
+                                        <option value="shunt-short" style="background:#0f172a;">並聯短路枝節 (Shunt Short)</option>
+                                        <option value="shunt-open" style="background:#0f172a;">並聯開路枝節 (Shunt Open)</option>
+                                    </select>
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    微調微帶線物理尺寸
+                                </div>
+
+                                <!-- Component 1: Distance d -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>主線傳輸距離 d (λ):</span>
+                                        <span id="val-d-s" style="color: var(--color-secondary); font-weight:800;">0.000 λ</span>
+                                    </div>
+                                    <input type="range" id="slide-d-s" min="0.000" max="0.500" step="0.002" value="0.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Component 2: Length l -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>枝節長度 l (λ):</span>
+                                        <span id="val-l-s" style="color: var(--color-secondary); font-weight:800;">0.000 λ</span>
+                                    </div>
+                                    <input type="range" id="slide-l-s" min="0.000" max="0.500" step="0.002" value="0.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Shortcut button -->
+                                <button onclick="autoSolveSingleStub()" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--color-success); font-size: 0.65rem; padding: 6px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-weight:bold; margin-top: 5px;">
+                                    <i class="fa-solid fa-bolt"></i> 自動幾何求解與定位 (解 1)
+                                </button>
+                            </div>
+
+                            <!-- Screen Readouts & Twin Canvases -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 15px; flex: 1;">
+                                    <!-- Left: Smith Chart Canvas -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; min-height: 290px;">
+                                        <div id="match-neon-glow-s" style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-success); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-success); background:rgba(16,185,129,0.1); display:none; animation: pulseL 1s infinite;">MATCHED!</div>
+                                        <canvas id="canvas-smith-s" width="280" height="280" style="max-height: 270px; max-width: 270px;"></canvas>
+                                    </div>
+
+                                    <!-- Right: Real-time steps -->
+                                    <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; min-height: 290px;">
+                                        <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                            <span><i class="fa-solid fa-square-root-variable"></i> 單枝節匹配分步物理算式</span>
+                                        </div>
+                                        
+                                        <!-- Dynamic Math Text Box -->
+                                        <div id="math-steps-s" style="font-family: var(--font-inter); font-size: 0.76rem; color: var(--text-secondary); line-height: 1.6; display:flex; flex-direction:column; gap:8px;">
+                                            <!-- Dynamic steps -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Single Stub JS logic -->
+            <script>
+            function updateSingleStubVisualizer() {
+                const rl = parseFloat(document.getElementById('slide-rl-s').value);
+                const xl = parseFloat(document.getElementById('slide-xl-s').value);
+                const mode = document.getElementById('select-mode-s').value;
+                const d = parseFloat(document.getElementById('slide-d-s').value);
+                const l = parseFloat(document.getElementById('slide-l-s').value);
+                
+                document.getElementById('val-rl-s').innerText = rl.toFixed(2);
+                document.getElementById('val-xl-s').innerText = (xl >= 0 ? '+' : '') + xl.toFixed(2);
+                document.getElementById('val-d-s').innerText = d.toFixed(3) + ' λ';
+                document.getElementById('val-l-s').innerText = l.toFixed(3) + ' λ';
+                
+                // y_L = gl + j * bl = 1 / (rl + j * xl)
+                const den_l = rl*rl + xl*xl;
+                const gl = rl / den_l;
+                const bl = -xl / den_l;
+                
+                // 1. Rotate load y_L by distance d along constant-SWR circle
+                // phase_shift = 2 * beta * d = 4 * PI * d (rad) = 720 * d (deg)
+                const gamma_L_mag = Math.sqrt(((rl-1)*(rl-1) + xl*xl) / ((rl+1)*(rl+1) + xl*xl));
+                const gamma_L_ang_rad = Math.atan2(2*xl, rl*rl + xl*xl - 1); // angle of Gamma_z_L
+                
+                // Admittance reflection phase is opposite to impedance: Gamma_y_L = -Gamma_z_L
+                const gamma_y_L_ang = gamma_L_ang_rad + Math.PI; 
+                
+                // Rotated admittance phase: decrease phase (CW) as we move toward source
+                const rotated_ang = gamma_y_L_ang - 4 * Math.PI * d;
+                const y_u = gamma_L_mag * Math.cos(rotated_ang);
+                const y_v = gamma_L_mag * Math.sin(rotated_ang);
+                
+                // Convert back to Admittance value
+                // y_1 = (1 - Gamma_y) / (1 + Gamma_y)
+                const den_y = (1 + y_u)*(1 + y_u) + y_v*y_v;
+                const y1_g = (1 - y_u*y_u - y_v*y_v) / den_y;
+                const y1_b = (-2 * y_v) / den_y;
+                
+                // 2. Add shunt stub susceptance b_stub
+                // Stub susceptance under Short or Open
+                let b_stub = 0;
+                if (mode === 'shunt-short') {
+                    // b_stub = -cot(beta * l) = -cot(2*PI * l)
+                    b_stub = -1.0 / Math.tan(2 * Math.PI * l);
+                } else {
+                    // b_stub = tan(beta * l) = tan(2*PI * l)
+                    b_stub = Math.tan(2 * Math.PI * l);
+                }
+                
+                // Total admittance
+                const y_tot_g = y1_g;
+                const y_tot_b = y1_b + b_stub;
+                
+                // Map to screen
+                // We draw in Admittance plane. The center of VNA is (0,0).
+                // Gamma_y_tot = (1 - y) / (1 + y)
+                const den_tot = (y_tot_g + 1)*(y_tot_g + 1) + y_tot_b*y_tot_b;
+                const gam_tot_u = (1 - y_tot_g*y_tot_g - y_tot_b*y_tot_b) / den_tot;
+                const gam_tot_v = (-2 * y_tot_b) / den_tot;
+                
+                // Let's convert to standard impedance plane Gamma for standard Smith Chart rendering!
+                // Gamma_z = -Gamma_y => gam_z = -gam_y
+                const gL_pt = { u: -Math.cos(gamma_y_L_ang)*gamma_L_mag, v: -Math.sin(gamma_y_L_ang)*gamma_L_mag };
+                const g1_pt = { u: -Math.cos(rotated_ang)*gamma_L_mag, v: -Math.sin(rotated_ang)*gamma_L_mag };
+                const gTot_pt = { u: -gam_tot_u, v: -gam_tot_v };
+                
+                // Draw Canvas
+                drawSmithS(gL_pt, g1_pt, gTot_pt, gamma_L_mag, gamma_y_L_ang, rotated_ang, mode, l);
+                
+                // Match detection
+                const distToCenter = Math.sqrt(gTot_pt.u*gTot_pt.u + gTot_pt.v*gTot_pt.v);
+                const neon = document.getElementById('match-neon-glow-s');
+                const isMatched = distToCenter < 0.035;
+                if (isMatched) {
+                    neon.style.display = 'block';
+                } else {
+                    neon.style.display = 'none';
+                }
+                
+                const status_color = isMatched ? 'var(--color-success)' : 'var(--color-secondary)';
+                const status_title = isMatched ? '🎉 單枝節匹配成功！' : '🔧 正在微調主線長度與枝節...';
+                
+                const math_html = `
+                    <div style="background: rgba(0, 242, 254, 0.02); border-left:3px solid ${status_color}; padding:8px; border-radius:4px; font-size:0.74rem; display:flex; flex-direction:column; gap:5px;">
+                        <span style="font-weight:bold; color:white; font-size:0.78rem;">${status_title}</span>
+                        <div>
+                            <strong>1. 負載導納狀態：</strong>
+                            歸一阻抗 $z_L = ${rl.toFixed(2)} + j${xl.toFixed(2)}$。
+                            投影導納 $y_L = ${gl.toFixed(3)} ${bl >= 0 ? '+' : '-'} j${Math.abs(bl).toFixed(3)}$。
+                        </div>
+                        <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                            <strong>2. 主線旋轉 $d = ${d.toFixed(3)}\\lambda$ 後：</strong>
+                            中間導納 $y_1 = ${y1_g.toFixed(3)} ${y1_b >= 0 ? '+' : '-'} j${Math.abs(y1_b).toFixed(3)}$。
+                            ${Math.abs(y1_g - 1.0) < 0.05 ? '<span style="color:var(--color-success); font-weight:bold;">已成功落在 g=1 匹配圓上！</span>' : '<span style="color:var(--text-muted);">請調整 d 使實部逼近 1.0</span>'}
+                        </div>
+                        <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                            <strong>3. 並聯 Stub 長度 $l = ${l.toFixed(3)}\\lambda$：</strong>
+                            枝節電納 $b_{stub} = ${b_stub.toFixed(3)}$。
+                            目標電納為 $-b_{line} = ${(-y1_b).toFixed(3)}$。
+                        </div>
+                        <div style="border-top:1.5px solid rgba(255,255,255,0.1); padding-top:6px; margin-top:2px;">
+                            總並聯導納：$y_{tot} = ${y_tot_g.toFixed(3)} ${y_tot_b >= 0 ? '+' : '-'} j${Math.abs(y_tot_b).toFixed(3)}$。
+                            <br>
+                            中心偏離距：$\\Delta\\Gamma = ${distToCenter.toFixed(4)}$。
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('math-steps-s').innerHTML = math_html;
+                
+                if (window.MathJax) {
+                    const stepsEl = document.getElementById('math-steps-s');
+                    if (stepsEl) {
+                        if (window.MathJax.typesetPromise) {
+                            window.MathJax.typesetPromise([stepsEl]).catch(err => console.log(err));
+                        } else if (window.MathJax.typeset) {
+                            window.MathJax.typeset([stepsEl]);
+                        }
+                    }
+                }
+            }
+            
+            function autoSolveSingleStub() {
+                const rl = parseFloat(document.getElementById('slide-rl-s').value);
+                const xl = parseFloat(document.getElementById('slide-xl-s').value);
+                const mode = document.getElementById('select-mode-s').value;
+                
+                const z0 = 50.0;
+                // Analytical single shunt stub solver
+                // y_L = gl + j*bl = 1 / (rl + j*xl)
+                const den_l = rl*rl + xl*xl;
+                const gl = rl / den_l;
+                const bl = -xl / den_l;
+                
+                if (gl === 1.0) {
+                    // special case
+                    document.getElementById('slide-d-s').value = 0.000;
+                    // b_stub = -bl
+                    let l_sol = 0;
+                    if (mode === 'shunt-short') {
+                        l_sol = (Math.atan2(1.0, bl) / (2 * Math.PI));
+                    } else {
+                        l_sol = (Math.atan(bl) / (2 * Math.PI));
+                    }
+                    l_sol = (l_sol + 0.5) % 0.5;
+                    document.getElementById('slide-l-s').value = l_sol.toFixed(3);
+                    updateSingleStubVisualizer();
+                    return;
+                }
+                
+                // Analytical solution for d:
+                // tan(beta * d) = (bl +- sqrt(gl * ((1-gl)^2 + bl^2) / gl)) / (gl - 1)
+                // Let's use simple geometric search for extreme precision
+                let best_d = 0;
+                let best_l = 0;
+                let min_err = 9999;
+                
+                // We check the two intersection points on g=1 circle
+                // y1_g = 1 => gl * (1 + t^2) / (gl^2 + (bl + t)^2) = 1  where t = tan(beta*d)
+                // This is a quadratic equation for t: t^2 * (gl - 1) - 2*bl*t + (gl - gl^2 - bl^2) = 0
+                const A_q = gl - 1;
+                const B_q = -2 * bl;
+                const C_q = gl - gl*gl - bl*bl;
+                
+                const disc = B_q*B_q - 4*A_q*C_q;
+                if (disc >= 0) {
+                    const t1 = (-B_q + Math.sqrt(disc)) / (2 * A_q);
+                    const t2 = (-B_q - Math.sqrt(disc)) / (2 * A_q);
+                    
+                    // Choose root 1
+                    let d1_rad = Math.atan(t1);
+                    if (d1_rad < 0) d1_rad += Math.PI;
+                    const d1 = d1_rad / (2 * Math.PI); // in wavelengths
+                    
+                    // Calculate required b_stub
+                    // y1_b = (bl + t) * (gl - (bl+t)*t) ... let's just calculate directly at d1
+                    const theta1 = 2 * Math.PI * d1;
+                    const tan_t1 = Math.tan(theta1);
+                    const y1_b_sol = ((bl + tan_t1) * (gl) - gl * bl * tan_t1) / (gl*gl + (bl + tan_t1)*(bl+tan_t1)); // simplified
+                    
+                    // Actually let's use the exact formula for y1_b:
+                    // y1 = y_L rotated by d
+                    // Gamma_y1 = Gamma_y_L * e^(-j 2 beta d)
+                    const gamma_L_mag = Math.sqrt(((rl-1)*(rl-1) + xl*xl) / ((rl+1)*(rl+1) + xl*xl));
+                    const gamma_L_ang_rad = Math.atan2(2*xl, rl*rl + xl*xl - 1);
+                    const gamma_y_L_ang = gamma_L_ang_rad + Math.PI;
+                    
+                    const rot_ang1 = gamma_y_L_ang - 4 * Math.PI * d1;
+                    const y_u1 = gamma_L_mag * Math.cos(rot_ang1);
+                    const y_v1 = gamma_L_mag * Math.sin(rot_ang1);
+                    const den_y1 = (1 + y_u1)*(1 + y_u1) + y_v1*y_v1;
+                    const exact_y1_b = (-2 * y_v1) / den_y1;
+                    
+                    const target_b = -exact_y1_b;
+                    
+                    // Solve for l
+                    let l1 = 0;
+                    if (mode === 'shunt-short') {
+                        // -cot(2*PI * l) = target_b => tan(2*PI * l) = -1 / target_b
+                        let l_rad = Math.atan2(-1.0, target_b);
+                        if (l_rad < 0) l_rad += 2 * Math.PI;
+                        l1 = l_rad / (2 * Math.PI);
+                    } else {
+                        // tan(2*PI * l) = target_b
+                        let l_rad = Math.atan(target_b);
+                        if (l_rad < 0) l_rad += Math.PI;
+                        l1 = l_rad / (2 * Math.PI);
+                    }
+                    
+                    document.getElementById('slide-d-s').value = (d1 % 0.5).toFixed(3);
+                    document.getElementById('slide-l-s').value = (l1 % 0.5).toFixed(3);
+                }
+                
+                updateSingleStubVisualizer();
+            }
+            
+            function drawSmithS(gL, g1, gTotal, mag, y_L_ang, rot_ang, mode, l) {
+                const canvas = document.getElementById('canvas-smith-s');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const r_max = w * 0.44;
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                // 1. Draw outer unit circle
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(cx, cy, r_max, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // Axis
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(cx - r_max, cy); ctx.lineTo(cx + r_max, cy);
+                ctx.stroke();
+                
+                // 2. Draw g = 1 constant conductance matching circle (導納匹配圓)
+                // Center at (-0.5 * r_max, 0), radius = 0.5 * r_max
+                ctx.strokeStyle = 'rgba(177, 99, 255, 0.45)';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.arc(cx - 0.5 * r_max, cy, 0.5 * r_max, 0, 2*Math.PI);
+                ctx.stroke();
+                
+                // 3. Draw constant |Gamma| SWR orbit of the load (等 SWR 同心圓)
+                ctx.strokeStyle = 'rgba(239, 68, 68, 0.15)';
+                ctx.lineWidth = 1.2;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.arc(cx, cy, r_max * mag, 0, 2*Math.PI);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                function toPixel(pt) {
+                    return {
+                        x: cx + pt.u * r_max,
+                        y: cy - pt.v * r_max
+                    };
+                }
+                
+                const pL = toPixel(gL);
+                const p1 = toPixel(g1);
+                const pTotal = toPixel(gTotal);
+                
+                // Draw rotation arc from load to matching point
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)'; // Green path
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                // Admittance rotates CW from load phase to matching phase
+                // on impedance plane it is also clockwise!
+                // y_L_ang represents admittance phase, so impedance phase is y_L_ang - PI
+                ctx.arc(cx, cy, r_max * mag, -(y_L_ang - Math.PI), -(rot_ang - Math.PI), true);
+                ctx.stroke();
+                
+                // Draw tuning stub branch path
+                // This path starts from p1 and goes along the g=1 circle to pTotal
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)'; // Yellow path
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(pTotal.x, pTotal.y);
+                ctx.stroke();
+                
+                // Draw outer circle stub trace for visualization (最外圈 stub 旋轉軌跡)
+                ctx.strokeStyle = 'rgba(14, 165, 233, 0.35)'; // Light blue
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                const start_ang = (mode === 'shunt-short') ? 0 : Math.PI; // Short is right edge (Gamma_y=1, Gamma_z=-1), Open is left edge
+                const end_ang = start_ang - 4 * Math.PI * l;
+                ctx.arc(cx, cy, r_max * 0.99, -start_ang, -end_ang, true);
+                ctx.stroke();
+                
+                // Points
+                // Load Dot (Red)
+                ctx.fillStyle = 'var(--color-danger)';
+                ctx.beginPath();
+                ctx.arc(pL.x, pL.y, 4.5, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 8px monospace';
+                ctx.fillText('yL', pL.x + 6, pL.y - 4);
+                
+                // Mid Dot (Green)
+                ctx.fillStyle = 'var(--color-success)';
+                ctx.beginPath();
+                ctx.arc(p1.x, p1.y, 4, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillText('y1', p1.x + 6, p1.y - 4);
+                
+                // Final Dot (Glowing Yellow)
+                const isMatched = Math.sqrt(gTotal.u*gTotal.u + gTotal.v*gTotal.v) < 0.035;
+                const dotColor = isMatched ? 'var(--color-success)' : 'var(--color-warning)';
+                
+                if (isMatched) {
+                    ctx.shadowColor = 'var(--color-success)';
+                    ctx.shadowBlur = 10;
+                }
+                ctx.fillStyle = dotColor;
+                ctx.beginPath();
+                ctx.arc(pTotal.x, pTotal.y, 5.5, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.shadowBlur = 0; // reset
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(pTotal.x, pTotal.y, 2, 0, 2*Math.PI);
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 8px monospace';
+                ctx.fillText('ytot', pTotal.x + 7, pTotal.y - 5);
+            }
+            
+            // Register page visualizer initialization
+            window["initPageL3_70"] = function() {
+                const elements = [
+                    'slide-rl-s', 'slide-xl-s', 'slide-d-s', 'slide-l-s', 'select-mode-s'
+                ];
+                elements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', updateSingleStubVisualizer);
+                        if (el.tagName === 'SELECT') {
+                            el.addEventListener('change', updateSingleStubVisualizer);
+                        }
+                    }
+                });
+                updateSingleStubVisualizer();
+            };
+            </script>
+        </div>
+
+        <!-- PAGE 77 ~ 89 CONTENT -->
+        <div id="page-77" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 77 ~ 89 頁 (Page 77~89)
+                </div>
+                <h1 class="main-title">Series Stubs and <span>Analytic Solutions</span></h1>
+                <p class="main-description">
+                    本頁介紹了串聯單枝節（Series Stub）匹配設計，並提供開路並聯單枝節的完整解析代數推導與物理頻率響應分析。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 77 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-77" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Series Stubs and Analytic Solutions
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Series Stub Matching:</strong>
+                        <p style="margin:0; color:var(--text-secondary);">
+                            For series stub, we work in the <strong>impedance plane (Z-Chart)</strong>.
+                            <br>
+                            1. Rotate normalized load $z_L$ along constant-SWR circle by $d$ to meet the **$r = 1$ circle** ($\implies z_1 = 1 + jx$).
+                            <br>
+                            2. Add a series stub of length $l$ to provide reactance $x_{stub} = -jx$ ($\implies z_{tot} = 1$).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>並聯開路枝節（Opened-stub）的嚴密解析代數求解</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        投影片在 Page 86 與 87 給出了並聯開路枝節匹配的**純代數精確解析解**。
+                        對於歸一化負載導納 $y_L = g_L + jb_L$，我們需要確定主線長度 $d$ 與開路枝節長度 $l$。其推導步驟如下：
+                        <br><br>
+                        設主線特徵阻抗為 $Z_0$。主線旋轉 $d$ 距離後，其輸入導納為 $y_1 = g_1 + jb_1$。
+                        利用傳輸線導納變換公式（引進 $t = \tan(\beta d)$）：
+                        $$g_1 = \frac{g_L(1 + t^2)}{g_L^2 + (b_L + t)^2}$$
+                        $$b_1 = \frac{(b_L + t)(1 - g_L t) - g_L^2 t}{g_L^2 + (b_L + t)^2}$$
+                        
+                        為了與並聯枝節匹配，我們要求 $g_1 = 1$：
+                        $$\frac{g_L(1 + t^2)}{g_L^2 + (b_L + t)^2} = 1 \quad \implies \quad g_L + g_L t^2 = g_L^2 + b_L^2 + 2b_L t + t^2$$
+                        $$(g_L - 1) t^2 - 2 b_L t + (g_L - g_L^2 - b_L^2) = 0$$
+                        
+                        這是一個關於 $t = \tan(\beta d)$ 的標準**一元二次方程式**！
+                        其解析根為：
+                        $$t = \tan(\beta d) = \frac{b_L \pm \sqrt{g_L[(1-g_L)^2 + b_L^2]}}{g_L - 1} \quad (\text{若 } g_L \neq 1)$$
+                        由 $t$ 我們可以精確反求主線長度 $d$：
+                        $$d = \begin{cases} 
+                        \frac{1}{2\pi} \tan^{-1}(t) & t \ge 0 \\
+                        \frac{1}{2\pi} [\tan^{-1}(t) + \pi] & t < 0
+                        \end{cases} \quad (\lambda_g)$$
+                        
+                        此時，將對應的 $t$ 帶入 $b_1$ 方程式中，求出該點的電納值 $b_1$。
+                        開路枝節提供的電納必須為 $b_{stub} = \tan(\beta l) = -b_1$。
+                        因此，開路枝節長度 $l$ 的解析表達式為：
+                        $$l = \frac{1}{2\pi} \tan^{-1}(-b_1) \quad (\text{若 } \tan^{-1}(-b_1) < 0\text{，則加上 } \pi) \quad (\lambda_g)$$
+                        
+                        **代數與幾何的交融：**
+                        這個一元二次方程的兩個實數根，完美對應了史密斯圓圖上 **$g=1$ 匹配圓與等 SWR 同心圓的兩個交點**！這再次向我們展示了，微波幾何設計的每一筆線條，背後都是無比堅實的複數代數鋼骨結構。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 5;
+        const DEFAULT_PAGE = 65;
+    </script>
+    <script src="resource/common_l3.js"></script>
+</body>
+</html>

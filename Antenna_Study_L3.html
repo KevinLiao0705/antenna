@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antenna Study L3 - Redirecting...</title>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #00f2fe;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="spinner"></div>
+    <div style="font-size: 0.9rem; letter-spacing: 1px; font-weight: 500;">正在無縫載入阻抗匹配網路深度研讀系統...</div>
+    
+    <script>
+        // 讀取傳入的 page 參數並自動重定向至 L3 的對應 Section HTML 檔案
+        const params = new URLSearchParams(window.location.search);
+        const pageParam = params.get('page');
+        const page = pageParam ? parseInt(pageParam) : 1;
+        
+        // L3 頁面與 Section 檔案映射地圖
+        const SECTION_MAP_L3 = [
+            { start: 1, end: 11, file: "Antenna_Study_L3_Sec1.html" },
+            { start: 12, end: 25, file: "Antenna_Study_L3_Sec2.html" },
+            { start: 26, end: 38, file: "Antenna_Study_L3_Sec3.html" },
+            { start: 39, end: 64, file: "Antenna_Study_L3_Sec4.html" },
+            { start: 65, end: 89, file: "Antenna_Study_L3_Sec5.html" },
+            { start: 90, end: 104, file: "Antenna_Study_L3_Sec6.html" },
+            { start: 105, end: 129, file: "Antenna_Study_L3_Sec7.html" }
+        ];
+        
+        const target = SECTION_MAP_L3.find(s => page >= s.start && page <= s.end) || SECTION_MAP_L3[0];
+        window.location.replace(target.file + window.location.search);
+    </script>
+</body>
+</html>

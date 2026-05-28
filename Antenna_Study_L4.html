@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antenna Study L4 - Redirecting...</title>
+    <style>
+        body {
+            background-color: #070913;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #00f2fe;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="spinner"></div>
+    <div style="font-size: 0.9rem; letter-spacing: 1px; font-weight: 500;">正在無縫載入天線輻射參數研讀系統...</div>
+    
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const pageParam = params.get('page');
+        const page = pageParam ? parseInt(pageParam) : 1;
+        
+        // L4 頁面與 Section 檔案映射地圖
+        const SECTION_MAP_L4 = [
+            { start: 1, end: 15, file: "Antenna_Study_L4_Sec1.html" },
+            { start: 16, end: 35, file: "Antenna_Study_L4_Sec2.html" },
+            { start: 36, end: 48, file: "Antenna_Study_L4_Sec3.html" },
+            { start: 49, end: 57, file: "Antenna_Study_L4_Sec4.html" },
+            { start: 58, end: 64, file: "Antenna_Study_L4_Sec5.html" }
+        ];
+        
+        const target = SECTION_MAP_L4.find(s => page >= s.start && page <= s.end) || SECTION_MAP_L4[0];
+        window.location.replace(target.file + window.location.search);
+    </script>
+</body>
+</html>

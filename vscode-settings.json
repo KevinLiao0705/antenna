@@ -1,0 +1,47 @@
+{
+    "tabnine.experimentalAutoImports": true,
+    "workbench.iconTheme": "vscode-icons",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "debug.onTaskErrors": "abort",
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "security.workspace.trust.untrustedFiles": "open",
+    "rsp-ui.enableStartServerOnActivation": [
+        {
+            "id": "redhat.vscode-community-server-connector",
+            "name": "Community Server Connector",
+            "startOnActivation": true
+        }
+    ],
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell",
+            "path": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        },
+        "Command Prompt": {
+            "path": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": []
+        },
+        "Git Bash": {
+            "source": "Git Bash",
+            "icon": "terminal-git-bash"
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+    "java.configuration.runtimes": [
+        {
+            "name":"JavaSE-21",
+            "path": "C:\\Program Files\\Java\\jdk-21.0.10"
+        }
+    ],
+    "maven.executable.path": "C:\\Program Files\\NetBeans-17\\netbeans\\java\\maven\\bin\\mvn",
+    "java.jdt.ls.java.home": "C:\\Program Files\\Java\\jdk-21.0.10",
+    "task.allowAutomaticTasks": "on",
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": false
+    },
+    "python.formatting.provider": "black",
+    "python.formatting.blackPath": "d:\\myVsCode\\pyTest1\\venv311\\Scripts\\black.exe",
+    "geminicodeassist.project": "disco-griffin-d8gvj"
+}

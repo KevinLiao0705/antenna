@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阻抗頻寬、Q值與實務整流匹配 (Lecture 3: Bandwidth, Q & Rectifier Matching)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>阻抗匹配網路深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 3: Matching Networks</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">129 / 129 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 105 CONTENT -->
+        <div id="page-105" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 105 頁 (Page 105)
+                </div>
+                <h1 class="main-title">3.8 Q Factor and <span>Bandwidth</span></h1>
+                <p class="main-description">
+                    本節我們正式跨入阻抗匹配最深水區、也是微波工程理論的巔峰境界 —— **品質因數 (Q Factor) 與阻抗頻寬的物理關聯**。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 105 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-105" style="background: linear-gradient(135deg, #090e24 0%, #050714 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 350px;">
+                    <h2 style="font-family: var(--font-outfit); font-size: 2.2rem; font-weight: 800; color: white; margin: 0 0 10px 0;">3.8 Q Factor and<br>Bandwidth</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-primary); letter-spacing: 2px;">LECTURE 3: IMPEDANCE MATCHING NETWORKS</p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-chart-line"></i> 阻抗頻寬與能量諧振的對決</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        任何阻抗匹配網絡在完成設計後，其工作效率絕非一成不變。隨著輸入訊號頻率偏離中心點 $f_0$，無源電容電感的電抗會發生偏離，導致反射係數 Γ 重新攀升。
+                        <br><br>
+                        為了衡量匹配網路在寬頻譜內維持低反射的能力，我們引入了**阻抗頻寬 (Impedance Bandwidth)**。
+                        而決定頻寬大小的終極物理參數，就是**品質因數 (Q Factor)**。
+                        在本節中，我們將從圓圖幾何與微觀電磁能量激盪的角度，徹底揭開這兩者之間「倒數正比」的永恆物理規律，並為您揭秘擴展高頻天線頻寬的實務工程方法。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 106 ~ 108 CONTENT -->
+        <div id="page-106" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 106 ~ 108 頁 (Page 106~108)
+                </div>
+                <h1 class="main-title">Q Factor and <span>Bandwidth Relation</span></h1>
+                <p class="main-description">
+                    本頁從品質因數的微觀電磁儲能定義出發，確立了等 Q 值幾何軌跡與分數頻寬（Fractional Bandwidth）的嚴密數學物理法則。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 106 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-106" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Q Factor and Bandwidth Relation
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.76rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Mathematical Foundation:</strong>
+                        <p style="margin: 0; color:var(--text-secondary);">
+                            The definition of quality factor $Q$ of a resonant system:
+                            <span style="display:block; text-align:center; margin:8px 0; color:var(--color-primary); font-size:0.9rem; font-family:var(--font-mono); font-weight:bold;">
+                                $Q = \omega \frac{\text{Average Energy Stored}}{\text{Average Power Dissipated}}$
+                            </span>
+                            On the Smith Chart, constant Q paths are defined by:
+                            <span style="display:block; text-align:center; margin:8px 0; color:var(--color-secondary); font-size:0.9rem; font-family:var(--font-mono); font-weight:bold;">
+                                $Q = \frac{|X|}{R} = \frac{|B|}{G} = \text{constant}$
+                            </span>
+                            The fractional bandwidth of matching is inversely proportional to $Q$:
+                            <span style="display:block; text-align:center; margin:8px 0; color:var(--color-warning); font-size:0.9rem; font-family:var(--font-mono); font-weight:bold;">
+                                $\text{BW} \approx \frac{1}{Q_L}$
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>史密斯圓圖等 Q 值漏斗軌跡與頻寬倒數定律的物理本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在電磁理論中，品質因數 $Q$ 的幾何軌跡在史密斯圓圖上是一組無比精妙的**漏斗狀雙曲線弧**。
+                        其方程為 $Q = |x|/r = \text{constant}$。
+                        * 當 $Q \to 0$ 時，曲線退化為**水平實軸（零虛抗）**。
+                        * 當 $Q \to \infty$ 時，曲線退化為**外單位圓周（純無功電抗，零有功電阻）**。
+                        
+                        **為什麼頻寬必定與 Q 值成反比？**
+                        在微觀層面，天線或電路在諧振時，近場空間中儲存的平均電磁能量 $W_{stored} = W_e + W_m$。
+                        如果系統的 Q 值極高，意味著電路在近場中儲存了大量的無功電磁能量（例如強大的近場磁場或電場），而向空間輻射（耗散）的有功功率 $P_{rad}$ 卻相對微弱。
+                        
+                        當外界輸入訊號的頻率 $f$ 偏離中心諧振點 $f_0$ 時，儲存在電感和電容中的能量平衡會被**瞬間打破**。
+                        感性與容性無功功率無法再自我抵消，這使得反射端子處的輸入電抗虛部 $X_{in}$ 呈**斜率極陡的爆炸性飆升**！
+                        阻抗點在圓圖上會以極快的速度飛速旋轉偏離中心點，導致匹配在極窄的頻率偏差內就宣告崩潰。
+                        
+                        相反，若系統的 Q 值極低，代表其近場儲能微弱，能量大部分直接向外輻射。當頻率偏離時，電抗虛部的變化極為平緩，阻抗點在圓圖中心緩慢繞行，系統因而能維持極寬的阻抗頻寬。這就是著名的**頻寬倒數定律 $\text{BW} \approx 1/Q_L$** 的終極物理本質。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 109 ~ 111 CONTENT -->
+        <div id="page-109" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 109 ~ 111 頁 (Page 109~111)
+                </div>
+                <h1 class="main-title">How to Expand <span>the Impedance Bandwidth?</span></h1>
+                <p class="main-description">
+                    本頁介紹了擴展高頻天線阻抗頻寬的實務工程方法 —— 多節 L 型階梯網絡與多節傳輸線變換器理論。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 109 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-109" style="background: #0b1329; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        How to Expand the Impedance Bandwidth?
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Multi-Section Engineering Solutions:</strong>
+                        <ul style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>Multi-L-Section ladder networks:</strong> Cascade multiple L-section networks. Each section performs a small fraction of the impedance transformation, suppressing the peak Q-factor at each node.</li>
+                            <li><strong>Multi-section Quarter-wavelength Transformers:</strong> By cascading N sections of $\lambda_g/4$ lines, we divide the large impedance jump into N small steps, significantly broadening the bandwidth!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <span>多節階梯變換（Multi-section）降低節點 Q 值的圓圖平滑向心路徑</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        為什麼「分多個步驟進行匹配」能擴展頻寬？
+                        我們來用史密斯圓圖的幾何軌跡剖析這項高級設計思維的精妙之處：
+                        <br><br>
+                        設我們要將 $10\,\Omega$ 的低阻抗，匹配到 $50\,\Omega$ 的主線。
+                        * **單節 L 型 LC 電路**：
+                          阻抗點必須在一次繞行中完成從 $10\,\Omega$ 到 $50\,\Omega$ 的巨大突變。這在史密斯圓圖上表現為一條極大的圓弧，點被迫游離到**圓圖的最外側邊緣（極高 Q 區，例如 $Q_{node} \ge 4$）**。這會導致極窄的窄帶匹配。
+                          
+                        * **雙節階梯匹配網絡 (Double-Section)**：
+                          我們引入一個中間變換阻抗（例如 $22.3\,\Omega$），第一節先將阻抗從 $10\,\Omega$ 匹配至 $22.3\,\Omega$，第二節再從 $22.3\,\Omega$ 匹配至 $50\,\Omega$。
+                          在圓圖幾何上，原本的大圓弧被拆分成了**兩條極小的小圓弧**！這兩條弧線的擺動幅度被牢牢限制在**靠近圓心的極低 Q 區域（例如 $Q_{node} \le 1.2$）**。
+                        
+                        **工程代價與折衷：**
+                        通過這種「多節階梯變換」，每一節所承擔的阻抗突變比值被極大分攤，每個中間節點的無功功率儲存被降至最低。其在圓圖上的繞行路徑不再是大起大落的邊緣旋轉，而是**溫和地、循序漸進地朝中心點收縮**。
+                        這項幾何大師的調諧思維，代價是增加了無源元件的物理數量與板子面積，但回報則是將天線系統的匹配頻寬**成倍擴展**！這在多頻段 5G/Wi-Fi 手機射頻電路中，是必不可少的核心技術。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 112 ~ 117 CONTENT -->
+        <div id="page-112" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 112 ~ 117 頁 (Page 112~117)
+                </div>
+                <h1 class="main-title">The <span>Bode-Fano Criterion</span></h1>
+                <p class="main-description">
+                    本頁介紹了微波與電磁理論中最具神聖光芒的物理邊界 —— **Bode-Fano 匹配極限準則**，確立了頻寬與反射模長之間不可逾越的上帝天花板。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 112 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-112" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        The Bode-Fano Criterion
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">The Mathematical Limit for parallel RC load:</strong>
+                        <p style="margin: 0; color: white;">
+                            The theoretical limit of the reflection coefficient magnitude $|\Gamma(\omega)|$ over the entire frequency spectrum:
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-danger); font-size:0.95rem; font-family:var(--font-mono); font-weight:bold;">
+                                $$\int_0^\infty \ln \frac{1}{|\Gamma(\omega)|} d\omega \le \frac{\pi}{R C}$$
+                            </span>
+                            Where $R$ and $C$ are the resistive and capacitive parts of the load.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border" style="border-left-color: var(--color-danger);">
+                    <div class="card-title" style="color: var(--color-danger);">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Bode-Fano 準則的上帝視角：頻寬與反射模長值 $\Gamma_m$ 的永恆折衷</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        **Bode-Fano 準則** 在物理學上是一條具有極致神聖地位的**守恆定律**！它以積分的形式，給出了無源匹配網絡所能達到的絕對物理天花板：
+                        <br><br>
+                        積分式左側 $\int_0^\infty \ln \frac{1}{|\Gamma(\omega)|} d\omega$ 代表了**在整個頻譜內，阻抗匹配所帶來的「反射消減總能量」**。
+                        而右側 $\frac{\pi}{R C}$ 則是一個**常數極限**，完全由天線負載自身的電阻 $R$ 與電容 $C$ 決定，與您設計的匹配網絡拓撲、級聯節數、元件性能**完全無關**！
+                        <br><br>
+                        這個公式直觀揭示了以下三大劃時代的工程設計哲學：
+                        <br><br>
+                        1. **負載 Q 值（$R, C$）是匹配的物理枷鎖**：
+                           如果天線的負載電容 $C$ 或電阻 $R$ 極大（高 Q 負載），右側常數 $\frac{\pi}{R C}$ 會收縮得極小，這意味著留給左側積分的「匹配總能量」微乎其微。不論您用多麼複雜的晶片，都注定無法實現寬頻深匹配。
+                        <br><br>
+                        2. **帶寬與匹配深度的物理水庫效應**：
+                           左側積分可以看作是一座固定容量的水庫。如果您要求在一個極寬的頻帶 $\Delta\omega$ 內實現匹配（**寬頻匹配**），那麼在該頻帶內，反射係數模長值 $|\Gamma|$ 必然無法降得太低（即匹配不能太深）；相反，如果您要求反射模長極小（如 $\text{RL} > 30\text{ dB}$，**深匹配**），那麼匹配的工作頻寬 $\Delta\omega$ 必然被壓縮得極窄。
+                        <br><br>
+                        3. **帶寬之外的物理浪費**：
+                           為了最大化工作頻帶內的匹配效率，**工作頻帶之外的反射係數應被迫維持為 1.0**（即完全不匹配，不浪費任何水庫容積）。這正是為什麼優良的寬頻匹配網路，其頻帶外反射係數呈現陡峭斷崖式上升的深層物理原因。Bode-Fano 準則是每位射頻專家在開始動筆設計寬頻天線前，必須用來評估可行性的終極物理鐵律！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 118 ~ 129 CONTENT -->
+        <div id="page-118" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 118 ~ 129 頁 (Page 118~129)
+                </div>
+                <h1 class="main-title">Practical Applications: <span>Rectifier Matching</span></h1>
+                <p class="main-description">
+                    本頁展示了阻抗匹配電路在實務工業領域的最核心應用 —— 射頻微波能量收集整流器（Rectifier）在 900MHz/1.8GHz/2.4GHz/5.8GHz 的匹配效能展示與可重構調諧實例。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 118 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-118" style="background: #090b16; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Practical Rectifier Matching (EX 3.7)
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 15px; width: 100%; margin-top: 15px; align-items: stretch; font-family: var(--font-inter); font-size: 0.72rem;">
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 12px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <div>
+                                <strong style="color:var(--color-primary); display:block; margin-bottom:4px;">Input Impedance of Rectifier:</strong>
+                                <p style="margin: 0; color:var(--text-secondary); line-height: 1.55;">
+                                    RF rectifier diode behaves as a complex dynamic impedance:
+                                    <br>
+                                    $Z_{rect} = 40.2 - j 160.3\,\Omega$ @ 900 MHz
+                                    <br>
+                                    $Z_{rect} = 22.5 - j 81.2\,\Omega$ @ 1.8 GHz
+                                    <br>
+                                    $Z_{rect} = 15.6 - j 52.4\,\Omega$ @ 2.4 GHz
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: rgba(0, 242, 254, 0.02); border: 1px solid rgba(0, 242, 254, 0.1); border-radius: 8px; padding: 12px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-microchip" style="font-size: 2.2rem; color: var(--color-secondary);"></i>
+                            <strong style="color:white; font-size:0.75rem; text-align:center;">Reconfigurable Matching Network</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span>實務前沿：射頻能量收集 (RF Energy Harvesting) 中的動態非線性阻抗匹配</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        陳彥升教授在最後一節（Page 118 ~ 129）特別引入了**整流匹配電路 (Rectifier Matching)**。這是當今物聯網無源感測器、無線環境能量收集（RF Energy Harvesting）以及無線充電（WPT）領域技術難度最高、研究最火熱的前沿技術：
+                        <br><br>
+                        * **動態動態非線性阻抗的折磨**：
+                          整流器的核心元件是肖特基二極體（Schottky Diode）。二極體是一個天生的**非線性半導體器件**。
+                          這意味著，整流器的輸入阻抗 $Z_{rect}$ 不僅隨工作頻率變化，**還隨輸入射頻功率大小 (Input Power) 劇烈變動**！
+                          當輸入功率極微弱時（如 -20 dBm），二極體幾乎未導通，輸入阻抗呈現極高的感性與容性（如 $15.6 - j52.4\,\Omega$）；而當功率升高（如 0 dBm），二極體強烈導通，阻抗電阻部分會急劇下降，虛部電容也會發生漂移。
+                        <br><br>
+                        * **可重構阻抗匹配網絡 (Reconfigurable Matching Network) 的救贖**：
+                          為了解決這項非線性失配難題，投影片第 128 頁展示了高質感的**可重構調諧匹配電路**。
+                          我們可以使用微機電系統（MEMS）開關、PIN 二極體開關，或者是動態可調變容二極體（Varactor Diode）。
+                          系統會實時監測二極體端輸出的 DC 電壓，並透過反饋算法，動態調整可變電容的容量值。
+                          這相當於在史密斯圓圖上，當負載點因為功率變化而隨機漂移時，匹配網絡能「隨機應變」，自動調整其串聯/並聯路徑阻抗，讓阻抗點動態拉回圓圖正中心！這項技術，是未來低功耗環境物聯網實現「永久免電池運行」的核心電磁物理學保障！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 7;
+        const DEFAULT_PAGE = 105;
+    </script>
+    <script src="resource/common_l3.js"></script>
+</body>
+</html>

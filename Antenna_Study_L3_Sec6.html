@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雙枝節分佈參數匹配網路 (Lecture 3: Double Stub Matching)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>阻抗匹配網路深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 3: Matching Networks</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">129 / 129 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 90 CONTENT -->
+        <div id="page-90" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 90 頁 (Page 90)
+                </div>
+                <h1 class="main-title">3.7 Matching with <span>Double Stub</span></h1>
+                <p class="main-description">
+                    本節我們挑戰高頻微波與天線調諧電路中，幾何推導最具藝術美感、工程實用性最高的方案 —— **雙枝節匹配網路 (Double Stub Matching)**。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 90 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-90" style="background: linear-gradient(135deg, #090e24 0%, #050714 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 350px;">
+                    <h2 style="font-family: var(--font-outfit); font-size: 2.2rem; font-weight: 800; color: white; margin: 0 0 10px 0;">3.7 Matching with<br>Double Stub</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-primary); letter-spacing: 2px;">LECTURE 3: IMPEDANCE MATCHING NETWORKS</p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-screwdriver-wrench"></i> 為什麼要從單枝節進化到雙枝節？</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在上節單枝節匹配中，我們雖然在數學上完美實現了匹配，但從實體版圖（Layout）的角度，它隱含著一個嚴重的實務痛點：
+                        <br><br>
+                        單枝節匹配要求並聯 Stub 與負載天線之間的距離為 $d$。這意味著，如果天線阻抗發生漂移（這在實際生產中非常常見），為了重新匹配，我們必須**物理上改變這個距離 $d$（在 PCB 板上重新切割並移動 Stub 的接地位置）**。這在實體生產出廠的線路板上是完全不現實的！
+                        <br><br>
+                        為了解決這個工程痛點，**雙枝節匹配 (Double Stub)** 應運而生：它使用**兩個位置完全固定、並聯在特定間距 $d$** (通常為 $\lambda_g/8$ 或 $3\lambda_g/8$) 處的 Stub。當阻抗發生漂移時，我們**完全不需要移動它們的位置**，只需微調這兩個 Stub 的物理長度 $l_1, l_2$（可以透過鐳射切割或微調電容），就能實現大範圍的調諧匹配！這在工業射頻調試中具備壓倒性的實務可調性優勢。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 91 ~ 93 CONTENT -->
+        <div id="page-91" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 91 ~ 93 頁 (Page 91~93)
+                </div>
+                <h1 class="main-title">Design Idea of <span>Double-Stub Matching</span></h1>
+                <p class="main-description">
+                    本頁介紹了雙枝節匹配電路的物理設計思維，解釋了固定間距 $d$ 的雙並聯 Stub 拓撲及其在 PCB 微調中的工程優勢。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 91 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-91" style="background: #0b1329; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Design Idea of Double-Stub Matching
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; margin: 15px 0;">
+                        <!-- Schematic -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 85%;">
+                            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);">Main Line</div>
+                            <div style="height: 3px; background: white; width: 30px; position:relative;">
+                                <div style="position:absolute; top:3px; left:10px; width:3px; height:20px; background:var(--color-secondary);"></div>
+                                <span style="position:absolute; top:23px; left:2px; font-size:0.5rem; color:white; font-family:monospace;">Stub 2 (l₂)</span>
+                            </div>
+                            <div style="height: 3px; background: var(--color-primary); width: 50px; position:relative;">
+                                <div style="position:absolute; top:-12px; left:12px; font-size:0.55rem; color:var(--color-primary); font-family:var(--font-mono);">Fixed Spacing d</div>
+                            </div>
+                            <div style="height: 3px; background: white; width: 30px; position:relative;">
+                                <div style="position:absolute; top:3px; left:10px; width:3px; height:20px; background:var(--color-secondary);"></div>
+                                <span style="position:absolute; top:23px; left:2px; font-size:0.5rem; color:white; font-family:monospace;">Stub 1 (l₁)</span>
+                            </div>
+                            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: bold; margin-left:5px;">Load<br>$Y_L$</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>實務調諧的救星：固定間距雙枝節的工程可調性</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在真正的微波電路調試中，天線在工作時由於環境濕度、手部靠近等邊界條件變化，阻抗會發生微小漂移。
+                        如果使用的是單分佈式 Stub，由於其並聯接點的位置 $d$ 已經在 PCB 上銅箔成型，我們**完全不可能再在電路板上挪動這個接點的位置**。
+                        
+                        **雙枝節匹配的物理救贖：**
+                        雙枝節拓撲將兩個 Stub 的**接點位置完全固定**。在製造時，我們可以直接在兩個並聯端點預留出一段多餘的露天走線，或者是使用兩個**微調可變電容量的射頻電容器**來作為 Stub 的等效負載。
+                        當阻抗發生波動時，我們**完全不需要改變任何走線位置**，只需拿著微型起子微調這兩個可變電阻，或者使用雷射切割割掉走線的某小段長度，改變 $l_1, l_2$ 的電氣尺寸，即可重新調諧回 $50\,\Omega$！這項巨大的工程優勢，使其成為相控陣天線饋電網絡與高功率廣播發射機中阻抗微調的不二解法。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 94 ~ 103 CONTENT -->
+        <div id="page-94" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 94 ~ 103 頁 (Page 94~103)
+                </div>
+                <h1 class="main-title">Smith Chart Solutions of <span>Double-Stub Matching</span></h1>
+                <p class="main-description">
+                    本頁展示了雙枝節幾何求解步驟（EX 3.6）。我們將為您幾何揭秘「旋轉輔助導納圓」的精妙史密斯圓圖尋解軌跡。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 94 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-94" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Double-Stub Smith Chart Solutions
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Governing Geometric Tuning Steps:</strong>
+                        <ol style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 6px;">
+                            <li>Rotate the matching $g = 1$ circle counter-clockwise (toward load) by distance $d$ (usually $\lambda_g/8$). This creates the <strong>Auxiliary Circle</strong>.</li>
+                            <li>Plot load admittance $y_L$. Add Stub 1 susceptance $b_1$ to slide $y_L$ along its constant-conductance circle until it intersects the <strong>Auxiliary Circle</strong> (gives point $y_1$).</li>
+                            <li>Rotate $y_1$ clockwise (toward source) by distance $d$. The point $y_2$ will <strong>guaranteed land on the $g=1$ matching circle</strong>!</li>
+                            <li>Add Stub 2 susceptance $b_2$ to cancel the imaginary part of $y_2$,合攏於中心匹配點!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                
+                <!-- Premium Double-Stub Interactive Visualizer -->
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%); margin-top: 25px;">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>雙枝節並聯固定距離 d 幾何動態求解仿真儀 (Double-Stub Tuner Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            調整負載阻抗與並聯 Stub 之間的<b>固定傳輸距離 d</b>，看「輔助圓」如何繞著圓心逆時針旋轉；滑動<b>雙枝節長度 l₁ 與 l₂</b>，觀察阻抗點如何穿越輔助圓並最終收斂於 $50\,\Omega$ 中心點！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 310px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    負載阻抗與固定間距
+                                </div>
+                                
+                                <!-- Load r_L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>歸一化電阻 rL:</span>
+                                        <span id="val-rl-d" style="color: var(--color-primary); font-weight:700;">0.60</span>
+                                    </div>
+                                    <input type="range" id="slide-rl-d" min="0.1" max="4.0" step="0.05" value="0.6" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Load x_L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>歸一化電抗 xL:</span>
+                                        <span id="val-xl-d" style="color: var(--color-warning); font-weight:700;">+0.80</span>
+                                    </div>
+                                    <input type="range" id="slide-xl-d" min="-2.0" max="2.0" step="0.05" value="0.8" style="width: 100%; margin-top: 4px; accent-color: var(--color-warning);">
+                                </div>
+
+                                <!-- Fixed Spacing d -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>固定傳輸距離 d (λ):</span>
+                                        <span id="val-d-d" style="color: var(--color-secondary); font-weight:800;">0.125 λ</span>
+                                    </div>
+                                    <input type="range" id="slide-d-d" min="0.05" max="0.45" step="0.005" value="0.125" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Stub Mode selection -->
+                                <div style="margin-top: 5px;">
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display:block; margin-bottom:4px;">雙枝節匹配模式:</span>
+                                    <select id="select-mode-d" style="width:100%; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.15); border-radius:5px; padding:5px 8px; font-size:0.65rem; font-weight:600; outline:none; cursor:pointer;">
+                                        <option value="shunt-short" style="background:#0f172a;">並聯短路雙枝節 (Shunt Short)</option>
+                                        <option value="shunt-open" style="background:#0f172a;">並聯開路雙枝節 (Shunt Open)</option>
+                                    </select>
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    微調固定雙枝節長度
+                                </div>
+
+                                <!-- Component 1: Length l1 -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>枝節 1 長度 l₁ (λ):</span>
+                                        <span id="val-l1-d" style="color: var(--color-secondary); font-weight:800;">0.000 λ</span>
+                                    </div>
+                                    <input type="range" id="slide-l1-d" min="0.000" max="0.500" step="0.002" value="0.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Component 2: Length l2 -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>枝節 2 長度 l₂ (λ):</span>
+                                        <span id="val-l2-d" style="color: var(--color-secondary); font-weight:800;">0.000 λ</span>
+                                    </div>
+                                    <input type="range" id="slide-l2-d" min="0.000" max="0.500" step="0.002" value="0.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Shortcut buttons -->
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 5px;">
+                                    <button onclick="autoSolveDoubleStub(1)" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--color-success); font-size: 0.63rem; padding: 6px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-weight:bold;">
+                                        <i class="fa-solid fa-bolt"></i> 自動求解 (解 1)
+                                    </button>
+                                    <button onclick="autoSolveDoubleStub(2)" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--color-success); font-size: 0.63rem; padding: 6px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-weight:bold;">
+                                        <i class="fa-solid fa-bolt"></i> 自動求解 (解 2)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Screen Readouts & Twin Canvases -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 15px; flex: 1;">
+                                    <!-- Left: Smith Chart Canvas -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; min-height: 310px;">
+                                        <div id="match-neon-glow-d" style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-success); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-success); background:rgba(16,185,129,0.1); display:none; animation: pulseL 1s infinite;">MATCHED!</div>
+                                        <div id="forbidden-glow-d" style="position:absolute; top:8px; right:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-danger); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-danger); background:rgba(239,68,68,0.1); display:none;">FORBIDDEN!</div>
+                                        <canvas id="canvas-smith-d" width="290" height="290" style="max-height: 290px; max-width: 290px;"></canvas>
+                                    </div>
+
+                                    <!-- Right: Real-time steps -->
+                                    <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; min-height: 310px;">
+                                        <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                            <span><i class="fa-solid fa-square-root-variable"></i> 雙枝節匹配分步物理算式</span>
+                                        </div>
+                                        
+                                        <!-- Dynamic Math Text Box -->
+                                        <div id="math-steps-d" style="font-family: var(--font-inter); font-size: 0.73rem; color: var(--text-secondary); line-height: 1.55; display:flex; flex-direction:column; gap:6px;">
+                                            <!-- Dynamic steps -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Double Stub JS logic -->
+                <script>
+                function updateDoubleStubVisualizer() {
+                    const rl = parseFloat(document.getElementById('slide-rl-d').value);
+                    const xl = parseFloat(document.getElementById('slide-xl-d').value);
+                    const d = parseFloat(document.getElementById('slide-d-d').value);
+                    const mode = document.getElementById('select-mode-d').value;
+                    const l1 = parseFloat(document.getElementById('slide-l1-d').value);
+                    const l2 = parseFloat(document.getElementById('slide-l2-d').value);
+                    
+                    document.getElementById('val-rl-d').innerText = rl.toFixed(2);
+                    document.getElementById('val-xl-d').innerText = (xl >= 0 ? '+' : '') + xl.toFixed(2);
+                    document.getElementById('val-d-d').innerText = d.toFixed(3) + ' λ';
+                    document.getElementById('val-l1-d').innerText = l1.toFixed(3) + ' λ';
+                    document.getElementById('val-l2-d').innerText = l2.toFixed(3) + ' λ';
+                    
+                    // 1. Calculate Load Admittance y_L = gL + j * bL
+                    const den_l = rl*rl + xl*xl;
+                    const gl = rl / den_l;
+                    const bl = -xl / den_l;
+                    
+                    // Reflection coefficient Gamma_L (impedance plane)
+                    const gamma_L_mag = Math.sqrt(((rl-1)*(rl-1) + xl*xl) / ((rl+1)*(rl+1) + xl*xl));
+                    const gamma_L_ang = Math.atan2(2*xl, rl*rl + xl*xl - 1);
+                    
+                    // 2. Stub 1 susceptance
+                    let b_stub1 = 0;
+                    if (mode === 'shunt-short') {
+                        b_stub1 = -1.0 / Math.tan(2 * Math.PI * l1);
+                    } else {
+                        b_stub1 = Math.tan(2 * Math.PI * l1);
+                    }
+                    if (!isFinite(b_stub1)) b_stub1 = 9999;
+                    
+                    // Admittance y_1 after Stub 1
+                    const y1_g = gl;
+                    const y1_b = bl + b_stub1;
+                    
+                    // Reflection coefficient Gamma_1 (impedance plane)
+                    // Gamma_1 = (1 - y_1) / (1 + y_1)
+                    const den_y1 = (y1_g + 1)*(y1_g + 1) + y1_b*y1_b;
+                    const gam1_u = (1 - y1_g*y1_g - y1_b*y1_b) / den_y1;
+                    const gam1_v = (-2 * y1_b) / den_y1;
+                    
+                    // 3. Rotate y_1 by d (clockwise on Gamma plane)
+                    const theta = 4 * Math.PI * d; // 2 * beta * d
+                    // Rotated reflection coefficient Gamma_2
+                    const gam2_u = gam1_u * Math.cos(theta) + gam1_v * Math.sin(theta);
+                    const gam2_v = -gam1_u * Math.sin(theta) + gam1_v * Math.cos(theta);
+                    
+                    // Convert Gamma_2 back to Admittance y_2 = g2 + j * b2
+                    const den_y2 = (1 - gam2_u)*(1 - gam2_u) + gam2_v*gam2_v;
+                    const y2_g = (1 - gam2_u*gam2_u - gam2_v*gam2_v) / den_y2;
+                    const y2_b = (2 * gam2_v) / den_y2;
+                    
+                    // 4. Stub 2 susceptance
+                    let b_stub2 = 0;
+                    if (mode === 'shunt-short') {
+                        b_stub2 = -1.0 / Math.tan(2 * Math.PI * l2);
+                    } else {
+                        b_stub2 = Math.tan(2 * Math.PI * l2);
+                    }
+                    if (!isFinite(b_stub2)) b_stub2 = 9999;
+                    
+                    // Total Admittance
+                    const y_tot_g = y2_g;
+                    const y_tot_b = y2_b + b_stub2;
+                    
+                    // Map to standard impedance reflection plane Gamma for drawing
+                    const den_tot = (y_tot_g + 1)*(y_tot_g + 1) + y_tot_b*y_tot_b;
+                    const gam_tot_u = (1 - y_tot_g*y_tot_g - y_tot_b*y_tot_b) / den_tot;
+                    const gam_tot_v = (-2 * y_tot_b) / den_tot;
+                    
+                    const gL_pt = { u: Math.cos(gamma_L_ang)*gamma_L_mag, v: Math.sin(gamma_L_ang)*gamma_L_mag };
+                    const g1_pt = { u: gam1_u, v: gam1_v };
+                    const g2_pt = { u: gam2_u, v: gam2_v };
+                    const gTot_pt = { u: gam_tot_u, v: gam_tot_v };
+                    
+                    // Forbidden Region criteria: g_L > 1 / sin^2(beta * d)
+                    const sin_bd = Math.sin(2 * Math.PI * d);
+                    const g_crit = 1.0 / (sin_bd * sin_bd);
+                    const isForbidden = gl > g_crit;
+                    
+                    // Draw Canvas
+                    drawSmithD(gL_pt, g1_pt, g2_pt, gTot_pt, gl, d, y1_b, gam1_u, gam1_v, theta, mode, l1, l2, isForbidden, g_crit);
+                    
+                    // Match detection
+                    const distToCenter = Math.sqrt(gTot_pt.u*gTot_pt.u + gTot_pt.v*gTot_pt.v);
+                    const neon = document.getElementById('match-neon-glow-d');
+                    const forbidden_neon = document.getElementById('forbidden-glow-d');
+                    const isMatched = distToCenter < 0.035;
+                    
+                    if (isMatched) {
+                        neon.style.display = 'block';
+                    } else {
+                        neon.style.display = 'none';
+                    }
+                    
+                    if (isForbidden) {
+                        forbidden_neon.style.display = 'block';
+                    } else {
+                        forbidden_neon.style.display = 'none';
+                    }
+                    
+                    let status_color = 'var(--color-secondary)';
+                    let status_title = '🔧 正在旋轉滑桿微調雙枝節長度...';
+                    if (isMatched) {
+                        status_color = 'var(--color-success)';
+                        status_title = '🎉 雙枝節阻抗匹配成功！';
+                    } else if (isForbidden) {
+                        status_color = 'var(--color-danger)';
+                        status_title = '❌ 落入匹配禁區！無法求解！';
+                    }
+                    
+                    const math_html = `
+                        <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid ${status_color}; padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                            <span style="font-weight:bold; color:white; font-size:0.74rem;">${status_title}</span>
+                            <div>
+                                <strong>1. 負載與間距狀態：</strong>
+                                歸一負載 $z_L = ${rl.toFixed(2)} + j${xl.toFixed(2)}$。
+                                對應導納 $y_L = ${gl.toFixed(3)} ${bl >= 0 ? '+' : '-'} j${Math.abs(bl).toFixed(3)}$。
+                                臨界電導 $g_{crit} = \\frac{1}{\\sin^2(${ (360*d).toFixed(1) }^\\circ)} = ${g_crit.toFixed(3)}$。
+                            </div>
+                            <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px; ${isForbidden ? 'color:var(--color-danger);' : ''}">
+                                <strong>2. 第一並聯 Stub 1 長度 $l_1 = ${l1.toFixed(3)}\\lambda$：</strong>
+                                Stub 1 電納 $b_{s1} = ${b_stub1.toFixed(3)}$。
+                                並聯後導納 $y_1 = ${y1_g.toFixed(3)} ${y1_b >= 0 ? '+' : '-'} j${Math.abs(y1_b).toFixed(3)}$。
+                                ${isForbidden ? '<strong>[警報] $g_L > g_{crit}$，等電導圓永遠無法與輔助圓相交！</strong>' : '<span style="color:var(--text-muted);">請調整 l₁ 使點穿越亮粉色輔助圓。</span>'}
+                            </div>
+                            <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                                <strong>3. 沿傳輸線旋轉 $d = ${d.toFixed(3)}\\lambda$ 到 Stub 2：</strong>
+                                中間導納 $y_2 = ${y2_g.toFixed(3)} ${y2_b >= 0 ? '+' : '-'} j${Math.abs(y2_b).toFixed(3)}$。
+                                ${Math.abs(y2_g - 1.0) < 0.05 ? '<span style="color:var(--color-success); font-weight:bold;">已完美落在 g=1 匹配圓上！</span>' : '<span style="color:var(--text-muted);">請使中間導納的實部逼近 1.0</span>'}
+                            </div>
+                            <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                                <strong>4. 第二並聯 Stub 2 長度 $l_2 = ${l2.toFixed(3)}\\lambda$：</strong>
+                                Stub 2 電納 $b_{s2} = ${b_stub2.toFixed(3)}$ (目標電納：${(-y2_b).toFixed(3)})。
+                            </div>
+                            <div style="border-top:1.5px solid rgba(255,255,255,0.1); padding-top:5px; margin-top:2px;">
+                                總輸入導納 $y_{tot} = ${y_tot_g.toFixed(3)} ${y_tot_b >= 0 ? '+' : '-'} j${Math.abs(y_tot_b).toFixed(3)}$。
+                                <br>
+                                中心偏離距：$\\Delta\\Gamma = ${distToCenter.toFixed(4)}$。
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('math-steps-d').innerHTML = math_html;
+                    
+                    if (window.MathJax) {
+                        const stepsEl = document.getElementById('math-steps-d');
+                        if (stepsEl) {
+                            if (window.MathJax.typesetPromise) {
+                                window.MathJax.typesetPromise([stepsEl]).catch(err => console.log(err));
+                            } else if (window.MathJax.typeset) {
+                                window.MathJax.typeset([stepsEl]);
+                            }
+                        }
+                    }
+                }
+                
+                function autoSolveDoubleStub(solutionIndex) {
+                    const rl = parseFloat(document.getElementById('slide-rl-d').value);
+                    const xl = parseFloat(document.getElementById('slide-xl-d').value);
+                    const d = parseFloat(document.getElementById('slide-d-d').value);
+                    const mode = document.getElementById('select-mode-d').value;
+                    
+                    // Calculate Load Admittance y_L = gL + j * bL
+                    const den_l = rl*rl + xl*xl;
+                    const gl = rl / den_l;
+                    const bl = -xl / den_l;
+                    
+                    // Forbidden Region check
+                    const sin_bd = Math.sin(2 * Math.PI * d);
+                    const t = Math.tan(2 * Math.PI * d);
+                    const g_crit = 1.0 / (sin_bd * sin_bd);
+                    
+                    if (gl > g_crit) {
+                        //落入禁區：進行救贖！將傳輸間距 d 微調到可以求解的安全位置！
+                        let sol_found = false;
+                        for (let test_d = 0.05; test_d <= 0.45; test_d += 0.005) {
+                            const test_sin = Math.sin(2 * Math.PI * test_d);
+                            if (gl <= 1.0 / (test_sin * test_sin)) {
+                                document.getElementById('slide-d-d').value = test_d.toFixed(3);
+                                sol_found = true;
+                                break;
+                            }
+                        }
+                        if (!sol_found) {
+                            alert("負載實部過高，請先手動減小歸一化電阻 rL 再進行求解！");
+                            return;
+                        }
+                    }
+                    
+                    // Recalculate parameters with possibly updated d
+                    const updated_d = parseFloat(document.getElementById('slide-d-d').value);
+                    const updated_t = Math.tan(2 * Math.PI * updated_d);
+                    
+                    // Quadratic equation for (1 - b1 * t)^2 = gl * [1 + (1 - gl)*t^2]
+                    const rhs = gl * (1.0 + (1.0 - gl) * updated_t * updated_t);
+                    if (rhs < 0) return; // safety
+                    
+                    const sqrt_rhs = Math.sqrt(rhs);
+                    
+                    // Two solutions for 1 - b1 * t
+                    let val_1_minus_b1_t = 0;
+                    if (solutionIndex === 1) {
+                        val_1_minus_b1_t = sqrt_rhs;
+                    } else {
+                        val_1_minus_b1_t = -sqrt_rhs;
+                    }
+                    
+                    // Solve for b1: b1 = (1 - val) / t
+                    const b1_sol = (1.0 - val_1_minus_b1_t) / updated_t;
+                    
+                    // Required Stub 1 susceptance: b_stub1 = b1_sol - bL
+                    const b_stub1 = b1_sol - bl;
+                    
+                    // Calculate resulting y2_b
+                    // y1 = gl + j * b1_sol
+                    // y2 = (y1 + j * t) / (1 + j * y1 * t)
+                    // b2_sol = Im(y2)
+                    const num_real = gl;
+                    const num_imag = b1_sol + updated_t;
+                    const den_real = 1.0 - b1_sol * updated_t;
+                    const den_imag = gl * updated_t;
+                    const den_sq = den_real * den_real + den_imag * den_imag;
+                    
+                    // Im(y2) = (num_imag * den_real - num_real * den_imag) / den_sq
+                    const y2_b_sol = (num_imag * den_real - num_real * den_imag) / den_sq;
+                    
+                    // Required Stub 2 susceptance: b_stub2 = -y2_b_sol
+                    const b_stub2 = -y2_b_sol;
+                    
+                    // Solve for l1 and l2 from b_stub1 and b_stub2
+                    let l1 = 0;
+                    let l2 = 0;
+                    
+                    if (mode === 'shunt-short') {
+                        // Shunt Short: b_stub = -cot(2*PI*l) => tan(2*PI*l) = -1 / b_stub
+                        let l1_rad = Math.atan2(-1.0, b_stub1);
+                        if (l1_rad < 0) l1_rad += 2 * Math.PI;
+                        l1 = l1_rad / (2 * Math.PI);
+                        
+                        let l2_rad = Math.atan2(-1.0, b_stub2);
+                        if (l2_rad < 0) l2_rad += 2 * Math.PI;
+                        l2 = l2_rad / (2 * Math.PI);
+                    } else {
+                        // Shunt Open: b_stub = tan(2*PI*l) => tan(2*PI*l) = b_stub
+                        let l1_rad = Math.atan(b_stub1);
+                        if (l1_rad < 0) l1_rad += Math.PI;
+                        l1 = l1_rad / (2 * Math.PI);
+                        
+                        let l2_rad = Math.atan(b_stub2);
+                        if (l2_rad < 0) l2_rad += Math.PI;
+                        l2 = l2_rad / (2 * Math.PI);
+                    }
+                    
+                    document.getElementById('slide-l1-d').value = (l1 % 0.5).toFixed(3);
+                    document.getElementById('slide-l2-d').value = (l2 % 0.5).toFixed(3);
+                    
+                    updateDoubleStubVisualizer();
+                }
+                
+                function drawSmithD(gL, g1, g2, gTotal, gl, d, y1_b, gam1_u, gam1_v, theta, mode, l1, l2, isForbidden, g_crit) {
+                    const canvas = document.getElementById('canvas-smith-d');
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+                    const w = canvas.width;
+                    const h = canvas.height;
+                    const cx = w / 2;
+                    const cy = h / 2;
+                    const r_max = w * 0.44;
+                    
+                    ctx.clearRect(0, 0, w, h);
+                    
+                    // 1. Draw outer unit circle
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r_max, 0, 2*Math.PI);
+                    ctx.stroke();
+                    
+                    // Horizontal Axis
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(cx - r_max, cy); ctx.lineTo(cx + r_max, cy);
+                    ctx.stroke();
+                    
+                    // 2. Draw g = 1 constant conductance matching circle (導納匹配圓)
+                    // Center at (-0.5 * r_max, 0), radius = 0.5 * r_max
+                    ctx.strokeStyle = 'rgba(177, 99, 255, 0.35)'; // Purple matching circle
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(cx - 0.5 * r_max, cy, 0.5 * r_max, 0, 2*Math.PI);
+                    ctx.stroke();
+                    
+                    // 3. Draw Auxiliary Circle (輔助圓)：g=1 圓逆時針旋轉 d 距離
+                    // Center at (-0.5 * cos(theta), -0.5 * sin(theta)) on Gamma plane
+                    // Recall theta = 4 * PI * d
+                    const aux_u = -0.5 * Math.cos(theta);
+                    const aux_v = -0.5 * Math.sin(theta);
+                    const aux_cx = cx + aux_u * r_max;
+                    const aux_cy = cy - aux_v * r_max;
+                    
+                    ctx.strokeStyle = 'rgba(236, 72, 153, 0.65)'; // Bright pink auxiliary circle
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.arc(aux_cx, aux_cy, 0.5 * r_max, 0, 2*Math.PI);
+                    ctx.stroke();
+                    
+                    // Draw Auxiliary Circle Label
+                    ctx.fillStyle = 'rgba(236, 72, 153, 0.85)';
+                    ctx.font = '8px monospace';
+                    ctx.fillText('Aux Circle', aux_cx - 25, aux_cy - 0.52 * r_max);
+                    
+                    // 4. Draw Constant Conductance Circle of the load g = gL
+                    // Center at (-gL/(gL+1), 0), radius = 1/(gL+1)
+                    const gL_circle_rad = (1.0 / (gl + 1.0)) * r_max;
+                    const gL_circle_cx = cx - (gl / (gl + 1.0)) * r_max;
+                    ctx.strokeStyle = 'rgba(14, 165, 233, 0.15)'; // Blue conductance circle
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.arc(gL_circle_cx, cy, gL_circle_rad, 0, 2*Math.PI);
+                    ctx.stroke();
+                    
+                    // 5. Draw Forbidden Region if applicable
+                    if (isForbidden) {
+                        // Draw forbidden boundary circle
+                        const gCrit_circle_rad = (1.0 / (g_crit + 1.0)) * r_max;
+                        const gCrit_circle_cx = cx - (g_crit / (g_crit + 1.0)) * r_max;
+                        
+                        ctx.fillStyle = 'rgba(239, 68, 68, 0.08)';
+                        ctx.beginPath();
+                        ctx.arc(gCrit_circle_cx, cy, gCrit_circle_rad, 0, 2*Math.PI);
+                        ctx.fill();
+                        
+                        ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)';
+                        ctx.lineWidth = 1.2;
+                        ctx.setLineDash([2, 3]);
+                        ctx.beginPath();
+                        ctx.arc(gCrit_circle_cx, cy, gCrit_circle_rad, 0, 2*Math.PI);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+                    
+                    function toPixel(pt) {
+                        return {
+                            x: cx + pt.u * r_max,
+                            y: cy - pt.v * r_max
+                        };
+                    }
+                    
+                    const pL = toPixel(gL);
+                    const p1 = toPixel(g1);
+                    const p2 = toPixel(g2);
+                    const pTotal = toPixel(gTotal);
+                    
+                    // 6. Draw Tuning Path Traces
+                    // Path A: Load to y1 (along constant conductance circle gl)
+                    // Draw as an arc from pL to p1 on the gl circle
+                    ctx.strokeStyle = 'rgba(14, 165, 233, 0.85)'; // Blue path for Stub 1 tuning
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(pL.x, pL.y);
+                    ctx.lineTo(p1.x, p1.y); // For simplicity, draw as line; since it's conductance sliding, it's very close
+                    ctx.stroke();
+                    
+                    // Path B: Transmission line rotation (y1 to y2)
+                    // Clockwise rotation along constant SWR circle (center cx, cy)
+                    const swr_mag = Math.sqrt(gam1_u*gam1_u + gam1_v*gam1_v);
+                    const phi1 = Math.atan2(gam1_v, gam1_u);
+                    const phi2 = phi1 - theta; // Clockwise
+                    
+                    ctx.strokeStyle = 'rgba(16, 185, 129, 0.8)'; // Green path for line rotation
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r_max * swr_mag, -phi1, -phi2, true);
+                    ctx.stroke();
+                    
+                    // Path C: Stub 2 tuning (y2 to ytot)
+                    // Sliding along g=1 circle
+                    ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)'; // Yellow path for Stub 2 tuning
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(p2.x, p2.y);
+                    ctx.lineTo(pTotal.x, pTotal.y);
+                    ctx.stroke();
+                    
+                    //最外圈枝節走線長度展示
+                    ctx.strokeStyle = 'rgba(14, 165, 233, 0.3)';
+                    ctx.lineWidth = 3.5;
+                    ctx.beginPath();
+                    const s_ang1 = (mode === 'shunt-short') ? 0 : Math.PI;
+                    ctx.arc(cx, cy, r_max * 0.98, -s_ang1, -(s_ang1 - 4 * Math.PI * l1), true);
+                    ctx.stroke();
+                    
+                    ctx.strokeStyle = 'rgba(245, 158, 11, 0.3)';
+                    ctx.lineWidth = 2.0;
+                    ctx.beginPath();
+                    const s_ang2 = (mode === 'shunt-short') ? 0 : Math.PI;
+                    ctx.arc(cx, cy, r_max * 0.95, -s_ang2, -(s_ang2 - 4 * Math.PI * l2), true);
+                    ctx.stroke();
+                    
+                    // 7. Draw Nodes
+                    // Load Dot (Red)
+                    ctx.fillStyle = 'var(--color-danger)';
+                    ctx.beginPath();
+                    ctx.arc(pL.x, pL.y, 4.5, 0, 2*Math.PI);
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 8.5px monospace';
+                    ctx.fillText('yL', pL.x + 6, pL.y - 4);
+                    
+                    // y1 Dot (Blue)
+                    ctx.fillStyle = 'var(--color-primary)';
+                    ctx.beginPath();
+                    ctx.arc(p1.x, p1.y, 4, 0, 2*Math.PI);
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.fillText('y1', p1.x + 6, p1.y - 4);
+                    
+                    // y2 Dot (Green)
+                    ctx.fillStyle = 'var(--color-success)';
+                    ctx.beginPath();
+                    ctx.arc(p2.x, p2.y, 4, 0, 2*Math.PI);
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.fillText('y2', p2.x + 6, p2.y - 4);
+                    
+                    // Final Dot (Glowing Yellow)
+                    const isMatched = Math.sqrt(gTotal.u*gTotal.u + gTotal.v*gTotal.v) < 0.035;
+                    const dotColor = isMatched ? 'var(--color-success)' : 'var(--color-warning)';
+                    
+                    if (isMatched) {
+                        ctx.shadowColor = 'var(--color-success)';
+                        ctx.shadowBlur = 10;
+                    }
+                    ctx.fillStyle = dotColor;
+                    ctx.beginPath();
+                    ctx.arc(pTotal.x, pTotal.y, 5.5, 0, 2*Math.PI);
+                    ctx.fill();
+                    ctx.shadowBlur = 0; // reset
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(pTotal.x, pTotal.y, 2, 0, 2*Math.PI);
+                    ctx.fill();
+                    ctx.fillStyle = 'white';
+                    ctx.fillText('ytot', pTotal.x + 7, pTotal.y - 5);
+                }
+                
+                // Register page visualizer initialization
+                window["initPageL3_94"] = function() {
+                    const elements = [
+                        'slide-rl-d', 'slide-xl-d', 'slide-d-d', 'slide-l1-d', 'slide-l2-d', 'select-mode-d'
+                    ];
+                    elements.forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) {
+                            el.addEventListener('input', updateDoubleStubVisualizer);
+                            if (el.tagName === 'SELECT') {
+                                el.addEventListener('change', updateDoubleStubVisualizer);
+                            }
+                        }
+                    });
+                    updateDoubleStubVisualizer();
+                };
+                </script>
+                
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>雙枝節匹配幾何「穿越輔助圓」的物理智慧解讀</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        雙枝節幾何尋解的靈魂，就在於創造性的**「逆時針旋轉輔助導納圓」**。這是一個極為反常規卻又無比絕妙的逆向思考工程案例：
+                        <br><br>
+                        在電路的最後一步，我們是在第二 Stub 接點處，將導納點 $y_2$ 並聯 Stub 2 後拉回圓圖正中心。
+                        這要求並聯 Stub 2 之前，阻抗點 $y_2$ **必須已經落在 $g=1$ 的匹配圓上**。
+                        <br><br>
+                        而在前一步，點是從 Stub 1 接點處，沿著長度為 $d$ 的固定主傳輸線段，順時針（Toward Source）旋轉到 Stub 2 接點處的。
+                        既然我們要求「旋轉後」的終點 $y_2$ 必須落在 $g=1$ 圓上，那麼**「旋轉前」的起點 $y_1$，就必須落在「將 $g=1$ 圓逆時針（Toward Load）旋轉距離 $d$ 後的輔助圓」上**！
+                        <br><br>
+                        * **幾何推演：**
+                          我們把 $g=1$ 圓（圓心在 $\Gamma_y = -0.5$，半徑為 $0.5$）朝著逆時針方向（ Toward Load）旋轉固定電氣長度 $\theta = 2\beta d$。
+                          例如，當 Stub 間距固定為經典的 **$d = \lambda_g/8$**（相位差 $45^\circ$，圓圖上旋轉角度為 $2 \times 45 = 90^\circ$）時，匹配導納圓逆時針旋轉 $90^\circ$。
+                          旋轉後的新圓被稱為**「輔助圓 (Auxiliary Circle)」**，其圓心被轉到了 $\Gamma_y = -j0.5$ 的虛軸位置！
+                        <br><br>
+                        * **電路的動作：**
+                          1. 負載導納 $y_L = g_L + jb_L$ 並聯第一枝節 $b_1$。因為並聯不改變實部，點只能沿著等電導圓 $g_L$ 滑動。
+                          2. 我們滑動阻抗，直到它**與這個逆時針轉好的輔助圓相交**！交點即為 $y_1$。
+                          3. 接著，點沿傳輸線段順時針旋轉固定距離 $d = \lambda_g/8$（順時針旋轉 $90^\circ$）。因為輔助圓本身就是由 $g=1$ 圓逆時針轉 $90^\circ$ 得來的，現在點順時針旋轉 $90^\circ$，**其終點 $y_2$ 必然、完完全全精確落在 $g=1$ 的匹配導納圓上**！
+                          4. 最後並聯第二枝節 $b_2 = -b_2$，點順理成章直奔正中心！
+                        
+                        這個幾何設計，把原本在時空上前後相連的傳輸、並聯兩大步驟，通過將目標圓「時間倒流」反向旋轉的方式在第一步提前尋求交點，充分展示了微波幾何大師的超凡物理智慧！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 104 CONTENT -->
+        <div id="page-104" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 104 頁 (Page 104)
+                </div>
+                <h1 class="main-title">The <span>Forbidden Region</span> of Double-Stub</h1>
+                <p class="main-description">
+                    本頁介紹了雙枝節匹配網絡中不可忽視的物理邊界 —— 圓圖「匹配禁區 (Forbidden Region)」的數學本質。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 104 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-104" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-danger); padding-bottom: 5px; width: 100%;">
+                        The Forbidden Region of Double-Stub Matching
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">The Physical Boundary:</strong>
+                        <p style="margin: 0; color:var(--text-secondary);">
+                            Since Shunt Stub 1 can only move the admittance along a constant-conductance circle ($g_L = \text{constant}$), we can <strong>never intersect the Auxiliary Circle</strong> if the conductance $g_L$ is too large!
+                            <br><br>
+                            This unmatchable load region is called the <strong>Forbidden Region (匹配禁區)</strong>.
+                            <br>
+                            For $d = \lambda_g / 8$, the forbidden region is defined by:
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-danger); font-size:0.95rem; font-family:var(--font-mono); font-weight:bold;">
+                                $g_L > \frac{1}{\sin^2(\beta d)} = \frac{1}{\sin^2(45^\circ)} = 2.0$
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border" style="border-left-color: var(--color-danger);">
+                    <div class="card-title" style="color: var(--color-danger);">
+                        <i class="fa-solid fa-ban"></i>
+                        <span>匹配禁區 (Forbidden Region) 的幾何封鎖與工程解套策略</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        雖然雙枝節具備極佳的實務可調性，但它在物理上**無法匹配圓圖上的所有負載**。
+                        當 Stub 的固定間距為 $d = \lambda_g/8$ 時，其逆時針旋轉 $90^\circ$ 產生的輔助圓，完全位於複平面實部左側。
+                        輔助圓的最右端邊界切於等電導圓 $g = 2.0$。
+                        <br><br>
+                        如果天線的負載導納實部電導 **$g_L > 2.0$**，其等電導圓位於 $g = 2.0$ 圓的內部，**與輔助圓在幾何上完全沒有任何相交的可能**！
+                        不論您如何微調第一 Stub 的長度 $l_1$，阻抗軌跡永遠游離在輔助圓之外，設計宣告崩潰。這片區域在史密斯圓圖上被稱為**「雙枝節匹配禁區」**。
+                        <br><br>
+                        **射頻工程師的實務解套策略：**
+                        如果您的天線負載不幸落在了這片匹配禁區，我們該如何實務救贖？
+                        <br><br>
+                        1. **增加一段前置傳輸線段（Series line）**：
+                           在負載天線與第一 Stub 之間，串聯接入一段極短的固定長度傳輸線。這相當於在進入第一 Stub 之前，將負載導納在同心圓上順時針旋轉一個角度，使其跳出 $g_L > 2.0$ 的禁區，完美化解尷尬！
+                        <br>
+                        2. **調整固定間距 $d$**：
+                           改變兩個 Stub 之間的實體間距。例如，如果我們將間距 $d$ 從 $\lambda_g/8$ 調整為 **$3\lambda_g/8$**（圓圖上順時針旋轉 $270^\circ$），輔助圓的邊界將會發生偏移，從而能覆蓋原本無法匹配的阻抗區段。
+                        <br>
+                        3. **升級為三枝節匹配 (Triple Stub)**：
+                           直接並聯接入三個 Stub。三枝節匹配在物理上提供了額外的一個幾何自由度，能徹底消滅史密斯圓圖上的任何匹配禁區，實現對全圓圖阻抗的 100% 完美覆蓋匹配！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 6;
+        const DEFAULT_PAGE = 90;
+    </script>
+    <script src="resource/common_l3.js"></script>
+</body>
+</html>

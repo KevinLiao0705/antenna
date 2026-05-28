@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>複數阻抗匹配與圓圖複習 (Lecture 3: Complex Load & Smith Chart)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>阻抗匹配網路深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 3: Matching Networks</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">129 / 129 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 26 CONTENT -->
+        <div id="page-26" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 26 頁 (Page 26)
+                </div>
+                <h1 class="main-title">If the Loading Impedance <span>Is Not Purely Real</span></h1>
+                <p class="main-description">
+                    本頁揭示了當天線工作在非共振頻段時所面臨的物理窘境 —— 負載阻抗帶有電抗虛部（$Z_L = R_L + jX_L$），這直接宣告了標準四分之一波長變換器的失效。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 26 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-26" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        If the Loading Impedance Is Not Purely Real
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 8px;">Previous Scenario vs. New Complex Situation:</strong>
+                        <ul style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 8px;">
+                            <li>Previous: Purely resistive load $R_L$ (matched easily by $\lambda_g/4$ line).</li>
+                            <li>New Situation: Complex antenna load $Z_L = R_L + jX_L$ (under mismatch, $\lambda_g/4$ alone cannot match!).</li>
+                            <li><strong>Engineering Solutions:</strong>
+                                <br>
+                                <strong>Method 1:</strong> Insert a <strong>series transmission line section</strong> to rotate the impedance to a pure real value first.
+                                <br>
+                                <strong>Method 2:</strong> Insert a <strong>shunt/series tuning stub</strong> to cancel the reactive component.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>複數負載對四分之一波長變換器的物理封殺</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        為什麼天線阻抗帶有虛部 $jX_L$ 時，簡單的 $\lambda_g/4$ 變換器就徹底癱瘓了？
+                        <br><br>
+                        我們回顧長度為 $\lambda_g/4$（空間相位 $\theta = \pi/2$）的傳輸線輸入阻抗公式。當負載為複數 $Z_L = R_L + jX_L$ 時：
+                        $$Z_{in} = \lim_{\theta \to \pi/2} Z_1 \frac{Z_L + j Z_1 \tan\theta}{Z_1 + j Z_L \tan\theta} = \frac{Z_1^2}{Z_L} = \frac{Z_1^2}{R_L + jX_L}$$
+                        我們進行複數有理化展開：
+                        $$Z_{in} = \frac{Z_1^2 (R_L - jX_L)}{R_L^2 + X_L^2} = \frac{Z_1^2 R_L}{R_L^2 + X_L^2} - j \frac{Z_1^2 X_L}{R_L^2 + X_L^2}$$
+                        
+                        **致命的物理含意：**
+                        不論我們如何調整變換線段的特徵阻抗 $Z_1$，變換後的輸入阻抗 $Z_{in}$ 永遠帶有一個**非零的虛數抗部 $-j \frac{Z_1^2 X_L}{R_L^2 + X_L^2}$**！
+                        而主饋電線的特徵阻抗 $Z_0$ 是一個**純實數**（通常為 $50\,\Omega$ 或 $75\,\Omega$）。一個帶有虛部的阻抗，是絕對不可能與純實數特徵阻抗相等的！
+                        反射係數 $\Gamma = (Z_{in} - Z_0)/(Z_{in} + Z_0)$ 的分子永遠不可能是零。因此反射波絕對無法被相干干涉徹底消除。這逼迫我們必須引進額外的調諧手段，先將複數阻抗在虛數維度上「降維」為純實數，或者是引入能提供相反電抗的枝節將虛部徹底抵消！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 27 CONTENT -->
+        <div id="page-27" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 27 頁 (Page 27)
+                </div>
+                <h1 class="main-title">Method 1: Inserting a <span>Series Section</span></h1>
+                <p class="main-description">
+                    本頁介紹了複數匹配的第一種經典工程手法 —— 串聯傳輸線段旋轉法（Series Section Tuning）。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 27 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-27" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Method 1: Inserting a Series Section
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Tuning Process:</strong>
+                        <ol style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 6px;">
+                            <li>Insert a section of transmission line with characteristic impedance $Z_0$ and length $l$ adjacent to the load.</li>
+                            <li>The impedance rotates clockwise on the Smith Chart along a constant-SWR circle.</li>
+                            <li>We select length $l$ such that the rotated impedance $Z_L'$ lands exactly on the <strong>horizontal real axis (purely resistive)</strong>!</li>
+                            <li>Then, use a standard $\lambda_g/4$ transformer to match $Z_L'$ to $Z_0$.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-arrows-spin"></i>
+                        <span>圓圖軌跡分析：旋轉至實軸交點的雙重幾何路徑</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        串聯傳輸線段旋轉法在史密斯圓圖上的幾何運行非常直觀：
+                        <br><br>
+                        當我們在複數負載 $Z_L = R_L + jX_L$ 旁邊串聯一段特徵阻抗為 $Z_0$（與主饋線相同）的傳輸線時，阻抗點在圓圖上會以圓圖正中心為圓心，朝波源方向（Toward Source）**順時針旋轉**一個角度 $\Delta\theta = 2\beta l$。
+                        由於圓心是圓圖中心（對應特徵阻抗 $Z_0$），這條圓形旋轉軌跡代表反射係數的模長 $|\Gamma|$ 保持不變，即**等駐波比同心圓 (Constant-SWR Circle)**。
+                        <br><br>
+                        只要這段傳輸線長度 $l$ 調整得當，這條順時針圓形軌跡**必然會穿過圓圖的水平實軸**（即虛部電抗 $x = 0$ 的純電阻軸）。
+                        事實上，在繞行一整圈（半波長）的過程中，軌跡會與實軸相交**兩次**：
+                        <br><br>
+                        * **交點 1（偏左半軸，高導體衰減區）**：
+                          阻抗點落在正實軸圓心的左側，對應一個**小於 1 的純電阻 $r_{min} = 1/\text{VSWR} < 1$**。此點代表電壓振幅波谷（Voltage Minimum）。
+                        * **交點 2（偏右半軸，高電壓擊穿區）**：
+                          阻抗點落在正實軸圓心的右側，對應一個**大於 1 的純電阻 $r_{max} = \text{VSWR} > 1$**。此點代表電壓振幅波峰（Voltage Maximum）。
+                        
+                        **工程師的設計路徑：**
+                        這兩個交點都是純實數阻抗！我們只需記錄此時對應的串聯線路長度 $l_1$ 或 $l_2$。
+                        Land 在實數點後，其輸入阻抗變成了純電阻 $R_{in} = Z_0 r_{min}$ 或 $R_{in} = Z_0 r_{max}$。這時，我們就可以在該線段前方，接入一段特徵阻抗為 $Z_1 = \sqrt{Z_0 R_{in}}$ 的 $\lambda_g/4$ 變換器，完成最終的匹配！這種設計方法是完全幾何直觀的，充分利用了傳輸線的相位旋轉本質。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 28 ~ 31 CONTENT -->
+        <div id="page-28" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 28 ~ 31 頁 (Page 28~31)
+                </div>
+                <h1 class="main-title">Method 2: Inserting a <span>Shunt Stub</span></h1>
+                <p class="main-description">
+                    本頁闡述了並聯枝節（Shunt Stub）調諧法。我們將解鎖如何轉換至導納平面（Y-Chart）進行並聯電納設計。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 28 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-28" style="background: #0b1329; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Method 2: Inserting a Shunt Stub
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; margin: 15px 0;">
+                        <!-- Shunt Stub Schematic -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; width: 85%;">
+                            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);">Main Line</div>
+                            <div style="height: 3px; background: white; width: 40px; position:relative;">
+                                <!-- Stub branched off -->
+                                <div style="position:absolute; top:3px; left:20px; width:3px; height:30px; background:var(--color-secondary);"></div>
+                                <div style="position:absolute; top:33px; left:12px; border:1.5px solid var(--color-secondary); background:rgba(177,99,255,0.1); border-radius:4px; padding:4px; font-family:var(--font-mono); font-size:0.6rem; color:white; font-weight:bold;">Stub (l)</div>
+                            </div>
+                            <div style="height: 3px; background: white; width: 40px;"></div>
+                            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: bold;">Complex Load<br>$Z_L$</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>並聯引入的導納轉換（Y-Chart）與電納相消物理本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在 Method 2 中，我們在主線上「並聯」一段傳輸線枝節（Stub）。
+                        在射頻工程中，**並聯計算必須在導納平面 (Admittance Domain) 下進行**，因為並聯導納可以直接進行代數相加：
+                        $$y_{total} = y_{line} + y_{stub}$$
+                        
+                        **並聯枝節調諧的三步物理邏輯：**
+                        1. **對角轉換求導納**：
+                           首先將複數阻抗 $z_L = r_L + jx_L$ 投影 $180^\circ$ 轉換為歸一化導納 $y_L = g_L + jb_L$。
+                        2. **等電導圓旋轉（尋找匹配交點）**：
+                           如果我們在負載端先連接一段主線走線，導納點會沿等電導圓順時針旋轉。我們調整這段走線長度 $d$，直到導納點**剛好與 $g = 1$ 的匹配圓相交**！
+                           此時交點的導納變成了 $y_{line} = 1 + jb_{line}$。
+                        3. **枝節電納抵消**：
+                           在該相交點並聯一段純虛數枝節（Stub），其提供的歸一化電納為 $y_{stub} = jb_{stub}$。
+                           為了實現完美匹配，總導納必須為 1（即匹配點中心）：
+                           $$y_{total} = y_{line} + y_{stub} = (1 + jb_{line}) + jb_{stub} = 1 \quad \implies \quad b_{stub} = -b_{line}$$
+                           我們只需設計 Stub 的物理長度 $l$，使其提供的電納恰好等於 $-b_{line}$，就能將虛部完美消滅，合攏於圓圖的正中心！這種並聯枝節設計是不破壞主線結構最實用的微波匹配方案。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 32 ~ 38 CONTENT -->
+        <div id="page-32" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 32 ~ 38 頁 (Page 32~38)
+                </div>
+                <h1 class="main-title">3.4 A Review of <span>Smith Chart Operation</span></h1>
+                <p class="main-description">
+                    本節為您提供史密斯圓圖（Smith Chart）幾何共形映射的深度複習，掌握從阻抗到反射係數空間旋轉的物理精髓。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 32 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-32" style="background: linear-gradient(135deg, #090e24 0%, #050714 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 350px;">
+                    <h2 style="font-family: var(--font-outfit); font-size: 2rem; font-weight: 800; color: white; margin: 0 0 10px 0;">3.4 A Review of<br>Smith Chart Operation</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-primary); letter-spacing: 2px;">LECTURE 3: IMPEDANCE MATCHING NETWORKS</p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                        <span>數學本質的升華：Z 平面到 Γ 平面的雙線性共形映射</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        史密斯圓圖絕非一張隨意畫出的網格圖，它是複變函數論中極致美麗的**雙線性共形映射（Bilinear Conformal Mapping）**：
+                        <br><br>
+                        設複數歸一化阻抗為 $z = r + jx$，複數反射係數為 $\Gamma = u + jv$。映射關係為：
+                        $$\Gamma = \frac{z - 1}{z + 1} \quad \implies \quad u + jv = \frac{(r-1) + jx}{(r+1) + jx}$$
+                        我們進行實部分離有理化：
+                        $$u + jv = \frac{[(r-1) + jx][(r+1) - jx]}{(r+1)^2 + x^2} = \frac{r^2 + x^2 - 1 + j2x}{(r+1)^2 + x^2}$$
+                        
+                        **等電阻 r 圓的幾何方程：**
+                        對比實部可得 $u = \frac{r^2 + x^2 - 1}{(r+1)^2 + x^2}$。經代數配方整理後，我們驚奇地發現這是一個圓的標準方程：
+                        $$\left( u - \frac{r}{1+r} \right)^2 + v^2 = \left( \frac{1}{1+r} \right)^2$$
+                        * **幾何特徵：** 圓心坐標在 $\left( \frac{r}{1+r}, 0 \right)$，半徑為 $\frac{1}{1+r}$。所有等電阻圓都切於複平面的右側邊界點 $(1,0)$！
+                        
+                        **等電抗 x 圓的幾何方程：**
+                        對比虛部可得 $v = \frac{2x}{(r+1)^2 + x^2}$。配方整理後得到：
+                        $$(u - 1)^2 + \left( v - \frac{1}{x} \right)^2 = \left( \frac{1}{x} \right)^2$$
+                        * **幾何特徵：** 圓心坐標在 $\left( 1, \frac{1}{x} \right)$，半徑為 $\frac{1}{|x|}$。所有等電抗圓也切於右側端點 $(1,0)$！
+                        
+                        這個映射是**共形（Conformal）**的，代表它在映射前後完全保持了曲線相交的角度（阻抗圓與電抗圓在圖上處處保持 $90^\circ$ 正交！）。這種完美的數學映射，讓複雜的複數代數運算，變成了極致簡雅的圓規與直尺幾何繪圖。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 3;
+        const DEFAULT_PAGE = 26;
+    </script>
+    <script src="resource/common_l3.js"></script>
+</body>
+</html>

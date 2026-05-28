@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電小天線與雙頻實務 (Lecture 4: Performance Limits & Small Antennas)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <span>天線輻射參數研讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 4: Radiation Parameters</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">64 / 64 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 49 ~ 51 CONTENT -->
+        <div id="page-49" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 49 ~ 51 頁 (Page 49~51)
+                </div>
+                <h1 class="main-title">Performance Limits of <span>Small Antennas</span></h1>
+                <p class="main-description">
+                    本節我們挑戰天線物理學中不可逾越的邊界 —— **電小天線 (Electrically Small Antennas) 的效能極限** 與著名的 **Chu-Harrington 物理極限天花板**。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Chu-Harrington 電小天線品質因數 Q 與頻寬極限交互儀 (Electrically Small Antenna Q & Bandwidth Ceiling Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            動態調整包裹球體半徑或滑動頻率，左側的 3D 球體將實時直觀展示天線的電氣尺寸邊界（$ka = 1.0$），右側的高精度座標系會實時繪製著名的 $ka\text{-}Q$ 曲線，直觀感受電小天線體積縮小導致 $Q$ 值呈三次方暴增、頻寬天花板崩塌的殘酷物理！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 290px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    幾何與頻段設定
+                                </div>
+                                
+                                <!-- Antenna radius a -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>包圍球半徑 a (cm):</span>
+                                        <span id="val-radius-49" style="color: var(--color-primary); font-weight:700;">2.0 cm</span>
+                                    </div>
+                                    <input type="range" id="slide-radius-49" min="0.5" max="5.0" step="0.1" value="2.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Excitation Frequency f -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>工作頻率 f (GHz):</span>
+                                        <span id="val-freq-49" style="color: var(--color-success); font-weight:700;">2.4 GHz</span>
+                                    </div>
+                                    <input type="range" id="slide-freq-49" min="1.0" max="6.0" step="0.1" value="2.4" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    3D 透視視角
+                                </div>
+
+                                <!-- Pitch -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>俯仰角 Pitch:</span>
+                                        <span id="val-pitch-49" style="color: var(--color-secondary); font-weight:800;">20°</span>
+                                    </div>
+                                    <input type="range" id="slide-pitch-49" min="-20" max="60" step="2" value="20" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; width: 100%;">
+                                <!-- Left Frame: 3D Enclosing Sphere -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 290px; position:relative; overflow:hidden;">
+                                    <div id="badge-small-49" style="position:absolute; top:8px; right:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-warning); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-warning); background:rgba(245,158,11,0.1); display:none; animation: pulseL 1.2s infinite;">ELECTRICALLY SMALL (ka < 1.0)</div>
+                                    <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">3D ENCLOSING SPHERE</div>
+                                    <canvas id="canvas-enclosing-49" width="310" height="270" style="max-height: 270px; max-width: 310px;"></canvas>
+                                </div>
+
+                                <!-- Right Frame: ka vs Q graph -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; font-size:0.72rem;">
+                                    <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><i class="fa-solid fa-chart-line"></i> 物理邊界與極限頻寬計算</span>
+                                    </div>
+                                    
+                                    <div id="math-chu-steps" style="font-family: var(--font-inter); line-height: 1.65; color: var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                                        <!-- Dynamic Math -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-ban"></i>
+                        <span>Chu-Harrington 物理極限：為什麼小天線不可能同時擁有「寬頻寬」與「高效率」？</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        隨著智慧型手機與可穿戴裝置的極致輕薄化，天線的實體空間被壓縮到近乎極限。工程師常被要求「將天線尺寸縮小 10 倍，但必須維持原有的高增益與寬頻段」。
+                        這在物理學上是**完全行不通的**，因為這觸碰了著名的 **Chu-Harrington 性能極限**：
+                        <br><br>
+                        * ** ka 參數的幾何含義**：
+                          我們用一個半徑為 $a$ 的最小虛擬球體將整支天線包裹起來。
+                          定義電氣尺寸參數 $ka = \frac{2\pi}{\lambda} a$。當 **$ka < 1.0$** 時，天線在物理上被嚴格定義為**「電小天線」**。
+                        <br><br>
+                        * ** Q 值的三次方暴增本質**：
+                          Chu 與 Harrington 推導出，任何無損電小天線在物理上所能實現的最小品質因數 $Q_{min}$ 為：
+                          $$Q_{min} = \frac{1}{(ka)^3} + \frac{1}{ka}$$
+                          因為天線的分數帶寬與品質因數呈反比（$\\text{Bandwidth} \\approx 1 / Q$）。
+                          這意味著，**當我們將天線半徑 $a$ 縮小為原來的 1/2 時，$ka$ 減半，其 Q 值會因為三次方的倒數關係而瘋狂暴增至原來的 8 倍！這導致天線的分數帶寬瞬間萎縮至原來的 1/8！**
+                          如果我們通過引入高損耗電阻來強行拉寬帶寬，這又會引起輻射效率 $\eta_{rad}$ 的崩塌。
+                          這項著名的守恆定理為每位天線設計師拉起了物理警戒線：**天線的尺寸、效率與工作頻寬，三者之間存在著由麥克斯韋方程組決定的絕對守恆折衷。** 任何人都不可能設計出一支體積無窮小、帶寬無窮寬且效率 100% 的魔術天線。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 52 ~ 53 CONTENT -->
+        <div id="page-52" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 52 ~ 53 頁 (Page 52~53)
+                </div>
+                <h1 class="main-title">WLAN Notebook <span>Antenna Examples</span></h1>
+                <p class="main-description">
+                    本頁剖析了筆記型電腦中 WLAN 雙頻平面單極天線 (Planar Monopole) 的工業實務設計，詳盡拆解其在金屬窄邊框中的印刷電路板走線佈局。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>WLAN 雙頻分支天線電流引流與自主解耦仿真儀 (Dual-Band Branched Monopole Current Excitation Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            調整分支長度與切換工作頻率，直觀觀察高頻高密度交變電流粒子如何純粹利用「幾何阻抗波形差」實現自主選頻引流！高亮滾動的霓虹流體將實時直觀解剖微帶分支天線自諧振的本質。
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 280px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    微帶信號激發
+                                </div>
+                                
+                                <!-- Excitation Freq Select -->
+                                <div>
+                                    <label style="font-size: 0.68rem; color: var(--text-secondary); display:block; margin-bottom: 4px;">工作激發頻率 (Excitation):</label>
+                                    <select id="select-freq-52" style="width: 100%; background: #0f172a; color: white; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 5px; font-size: 0.72rem; cursor:pointer;">
+                                        <option value="2.4" selected>2.4 GHz (低頻波段)</option>
+                                        <option value="5.8">5.8 GHz (高頻波段)</option>
+                                    </select>
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    天線物理尺寸微調
+                                </div>
+
+                                <!-- Long Branch Length L1 -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>長分支 L1 (2.4G, mm):</span>
+                                        <span id="val-l1-52" style="color: var(--color-primary); font-weight:700;">26.0</span>
+                                    </div>
+                                    <input type="range" id="slide-l1-52" min="20" max="32" step="0.5" value="26" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Short Branch Length L2 -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>短分支 L2 (5.8G, mm):</span>
+                                        <span id="val-l2-52" style="color: var(--color-success); font-weight:700;">11.0</span>
+                                    </div>
+                                    <input type="range" id="slide-l2-52" min="8" max="16" step="0.5" value="11" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; width: 100%;">
+                                <!-- Canvas Frame -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 290px; position:relative; overflow:hidden;">
+                                    <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">MICROSTRIP CURRENT DISTRIBUTION</div>
+                                    <canvas id="canvas-branched-monopole-52" width="310" height="270" style="max-height: 270px; max-width: 310px;"></canvas>
+                                </div>
+
+                                <!-- Math and physics contrast panel -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; font-size:0.72rem;">
+                                    <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><i class="fa-solid fa-circle-nodes"></i> 電阻抗選頻幾何分析</span>
+                                    </div>
+                                    
+                                    <div id="math-branch-steps" style="font-family: var(--font-inter); line-height: 1.65; color: var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                                        <!-- Dynamic Analysis -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-laptop"></i>
+                        <span>實務拆解：筆電 LCD 窄邊框內雙頻單極天線的分支自諧振原理</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在現代筆記型電腦中，天線通常被隱藏在 LCD 螢幕的頂部邊框中。由於筆電 A 殼與 B 殼通常為鋁鎂合金金屬，天線必須被嚴格限制在極其狹窄（通常寬度 $< 5\text{ mm}$）的「非金屬斷窗淨空區」內。
+                        為了實現同時工作在 **$2.4\text{ GHz}$ (WLAN 802.11b/g)** 與 **$5.8\text{ GHz}$ (WLAN 802.11a/n/ac)** 雙頻段，工業界最經典的解法就是 **雙頻分支單極子天線 (Dual-band branched monopole)**：
+                        <br><br>
+                        * **雙諧振分支物理**：
+                          天線由同一個微帶饋電點引出，隨後物理分叉為長度完全不同的兩條金屬分支路徑。
+                          1. **長分支 (Long branch)**：設計其實體物理長度為 $2.4\text{ GHz}$ 頻率下的四分之一導波波長（$L_1 \approx \lambda_{g,2.4} / 4 \approx 26\text{ mm}$）。
+                          2. **短分支 (Short branch)**：設計其實體物理長度為 $5.8\text{ GHz}$ 頻率下的四分之一導波波長（$L_2 \approx \lambda_{g,5.8} / 4 \approx 11\text{ mm}$）。
+                        <br><br>
+                        * **分支之間的協同與解耦**：
+                          * 當 $2.4\text{ GHz}$信號輸入時，短分支電氣尺寸遠小於 $\lambda/4$，呈現極高的容抗（接近高阻斷開路），電流主要流入長分支，激發起完美的 2.4 GHz 偶極子諧振。
+                          * 當 $5.8\text{ GHz}$ 信號輸入時，長分支電氣尺寸接近 $\lambda/2$，在其輸入端呈現並聯諧振的極高阻抗阻斷，電流被自動引流分流至短分支，激發起 5.8 GHz 諧振。
+                          這種巧妙的分支設計，在不需要任何外部集中開關元件（如 RF Switch）的情況下，純粹利用空間傳輸幾何電氣長度差，實現了完美的雙頻自主選頻與匹配！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 54 ~ 57 CONTENT -->
+        <div id="page-54" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 54 ~ 57 頁 (Page 54~57)
+                </div>
+                <h1 class="main-title">Laptop Antenna <span>Industrial Tuning</span></h1>
+                <p class="main-description">
+                    本頁介紹了倒 F 天線 (PIFA) 的工業走線匹配微調，展示了阻抗匹配史密斯圖對齊的實戰過程。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>倒 F 天線 (PIFA) 饋電接地微調與史密斯圖對齊儀 (PIFA Layout Smith Chart Impedance Alignment Console)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            倒 F 天線的短路接地點與饋電點相對位置決定了其輸入電阻，而天線貼片長度決定了其工作諧振頻率。拖動下方滑桿，左側史密斯圖上的阻抗軌跡點將實時運動，嘗試將其對齊中央 $50\,\Omega$ 的純阻抗圓心！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 290px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    倒 F 天線幾何尺寸微調
+                                </div>
+                                
+                                <!-- Feed-to-Ground distance d -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>饋電-接地相對距 d (mm):</span>
+                                        <span id="val-dist-54" style="color: var(--color-primary); font-weight:700;">3.5</span>
+                                    </div>
+                                    <input type="range" id="slide-dist-54" min="1.0" max="9.0" step="0.2" value="3.5" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Plate Length L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>貼片實體長度 L (mm):</span>
+                                        <span id="val-len-54" style="color: var(--color-success); font-weight:700;">24.5</span>
+                                    </div>
+                                    <input type="range" id="slide-len-54" min="18.0" max="30.0" step="0.2" value="24.5" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 15px; flex: 1;">
+                                    <!-- Left: Smith Chart Canvas -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; min-height: 290px; overflow:hidden;">
+                                        <div id="pifa-matched-neon" style="position:absolute; top:8px; right:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-success); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-success); background:rgba(16,185,129,0.1); display:none; animation: pulseL 1s infinite;">50Ω MATCHED</div>
+                                        <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">SMITH CHART IMPEDANCE VIEW</div>
+                                        <canvas id="canvas-smith-chart-54" width="280" height="280" style="max-height: 260px; max-width: 260px;"></canvas>
+                                    </div>
+
+                                    <!-- Right: PIFA layout Canvas -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; min-height: 290px; overflow:hidden;">
+                                        <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-secondary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-secondary); background:rgba(177,99,255,0.15);">PIFA GEOMETRY LAYOUT</div>
+                                        <canvas id="canvas-pifa-layout-54" width="280" height="280" style="max-height: 260px; max-width: 260px;"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic calculations step readout box -->
+                                <div id="math-smith-steps" style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 12px; font-family: var(--font-inter); font-size: 0.74rem; color: var(--text-secondary); line-height: 1.6;">
+                                    <!-- Dynamic Calculations -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>金屬屏蔽邊界下的阻抗物理救贖：工業級天線實務微調</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在筆電整機組裝（Housing）後，原本在自由空間中設計得無懈可擊的天線，會因為靠近金屬 LCD 背板、同軸走線金屬屏蔽罩以及外殼塑料介質，導致其阻抗發生嚴重的漂移，回波損耗急劇退化。
+                        這是每位射頻天線工程師在進行整機認證時必經的工程挑戰。
+                        <br><br>
+                        **倒 F 天線 (PIFA) 饋電與接地調整的物理調適原理**：
+                        倒 F 天線 (PIFA) 可以被視為微帶貼片天線與短路針腳的結合。它的輸入阻抗隨着饋電點與接地短路壁之間的幾何距離 $d$ 呈非常強烈的相關！
+                        * 當**饋電點極其靠近短路接地壁**時 ($d \to 0$)，高頻電流直接流向接地，輸入阻抗極低（接近於零 $Z_{in} \approx 0$）。
+                        * 當**饋電點逐漸遠離短路接地壁**時，電場逐漸增強，輸入阻抗中的實部（電阻 $R_{in}$）會隨之呈平方級數暴增。
+                        * 因此，透過微調短路與饋電間的間距，工程師可以在幾乎不修改天線工作頻率的前提下，完美地將阻抗由 $10\,\Omega$ 微調拉升至完美的 $50\,\Omega$！而天線貼片的物理長度 $L$ 則主要主導天線的電感電容諧振頻率點。兩者完美合璧，實現了極佳的調諧維度！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 4;
+        const DEFAULT_PAGE = 49;
+    </script>
+    <script src="resource/common_l4.js"></script>
+
+    <!-- Visualizers Script -->
+    <script>
+    // --- PAGE 49: CHU-HARRINGTON Q LIMIT VISUALIZER ---
+    function initPageL4_49() {
+        const canvas = document.getElementById('canvas-enclosing-49');
+        if (!canvas) return;
+
+        const slideRadius = document.getElementById('slide-radius-49');
+        const slideFreq = document.getElementById('slide-freq-49');
+        const slidePitch = document.getElementById('slide-pitch-49');
+
+        slideRadius.oninput = update49;
+        slideFreq.oninput = update49;
+        slidePitch.oninput = update49;
+
+        update49();
+
+        function update49() {
+            const a = parseFloat(slideRadius.value);
+            const f = parseFloat(slideFreq.value);
+            const pitch = parseFloat(slidePitch.value);
+
+            document.getElementById('val-radius-49').innerText = a.toFixed(1) + ' cm';
+            document.getElementById('val-freq-49').innerText = f.toFixed(1) + ' GHz';
+            document.getElementById('val-pitch-49').innerText = pitch + '°';
+
+            // Calculations
+            // c = 3 * 10^8 m/s = 30 cm/ns. lambda = 30 / f_GHz (cm)
+            const lambda = 30.0 / f;
+            const k = (2 * Math.PI) / lambda; // rad / cm
+            const ka = k * (a); // dimensionless
+
+            // Minimum Q
+            const q_min = 1.0 / Math.pow(ka, 3) + 1.0 / ka;
+            // Limit fractional bandwidth (approx: 1 / Q)
+            const fbw = (1.0 / q_min) * 100.0;
+
+            const isSmall = ka < 1.0;
+            const badge = document.getElementById('badge-small-49');
+            if (badge) badge.style.display = isSmall ? 'block' : 'none';
+
+            const statusColor = isSmall ? 'var(--color-warning)' : 'var(--color-success)';
+            const mathHtml = `
+                <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid ${statusColor}; padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                    <div>
+                        <strong>1. 工作工作波長與波數計算：</strong>
+                        工作波長 $\\lambda = \\frac{c}{f} = \\frac{30}{${f.toFixed(1)}\\text{ GHz}} = \\mathbf{${lambda.toFixed(2)}\\text{ cm}}$。<br>
+                        傳播常數 $k = \\frac{2\\pi}{\\lambda} = \\mathbf{${k.toFixed(3)}\\text{ rad/cm}}$。
+                    </div>
+                    <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                        <strong>2. 電氣包圍球半徑 $ka$：</strong>
+                        $$ka = k \\cdot a = ${k.toFixed(3)} \\times ${a.toFixed(1)} = \\mathbf{${ka.toFixed(3)}}$$
+                        狀態判斷：${isSmall ? '<span style="color:var(--color-warning); font-weight:bold;">電小天線 (ka < 1.0)</span>' : '<span style="color:var(--color-success); font-weight:bold;">非電小天線 (ka ≥ 1.0)</span>'}。
+                    </div>
+                    <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                        <strong>3. Chu-Harrington 物理極限 Q 值：</strong>
+                        $$Q_{min} = \\frac{1}{(ka)^3} + \\frac{1}{ka} = \\frac{1}{${Math.pow(ka,3).toFixed(4)}} + \\frac{1}{${ka.toFixed(3)}} = \\mathbf{${q_min.toFixed(2)}}$$
+                        極限分數頻寬：$\\text{FBW}_{limit} \\approx \\frac{1}{Q_{min}} = \\mathbf{${fbw.toFixed(3)}\\%}$。
+                    </div>
+                    <span style="font-size:0.65rem; color:var(--text-secondary);">※ 當尺寸 $a$ 減半時，$Q_{min}$ 會以 8 倍暴增，頻寬極限呈斷崖式萎縮！</span>
+                </div>
+            `;
+            document.getElementById('math-chu-steps').innerHTML = mathHtml;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([document.getElementById('math-chu-steps')]);
+            }
+
+            drawChuSphere(canvas, a, ka, pitch);
+        }
+    }
+
+    function drawChuSphere(canvas, a_cm, ka, pitch_deg) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        ctx.clearRect(0, 0, w, h);
+
+        const rad_p = pitch_deg * Math.PI / 180;
+        const scale = 25; // pixel per cm
+
+        function project3D(x, y, z) {
+            const y1 = y * Math.cos(rad_p) - z * Math.sin(rad_p);
+            const z1 = y * Math.sin(rad_p) + z * Math.cos(rad_p);
+            return { x: cx + x, y: cy - y1, depth: z1 };
+        }
+
+        // Draw physical antenna dipole model inside (simple neon cylindrical rod)
+        const antLen = a_cm * 2 * scale * 0.7; // antenna smaller than enclosing sphere
+        const ptTop = project3D(0, 0, antLen / 2);
+        const ptBot = project3D(0, 0, -antLen / 2);
+        
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.moveTo(ptTop.x, ptTop.y); ctx.lineTo(ptBot.x, ptBot.y); ctx.stroke();
+        
+        ctx.strokeStyle = 'var(--color-primary)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(ptTop.x, ptTop.y); ctx.lineTo(ptBot.x, ptBot.y); ctx.stroke();
+
+        // Feedpoint
+        ctx.fillStyle = 'white';
+        ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI*2); ctx.fill();
+
+        // Draw 3D enclosing sphere mesh
+        const sphere_r = a_cm * scale;
+        const steps_t = 8;
+        const steps_p = 16;
+
+        ctx.strokeStyle = ka < 1.0 ? 'rgba(245, 158, 11, 0.15)' : 'rgba(0, 245, 160, 0.15)';
+        ctx.lineWidth = 0.5;
+
+        for (let i = 1; i < steps_t; i++) {
+            const th = (i / steps_t) * Math.PI;
+            ctx.beginPath();
+            for (let j = 0; j <= steps_p; j++) {
+                const ph = (j / steps_p) * 2 * Math.PI;
+                const pt = project3D(sphere_r * Math.sin(th) * Math.cos(ph), sphere_r * Math.sin(th) * Math.sin(ph), sphere_r * Math.cos(th));
+                if (j === 0) ctx.moveTo(pt.x, pt.y);
+                else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+        }
+
+        // Draw circle boundaries
+        ctx.strokeStyle = ka < 1.0 ? 'var(--color-warning)' : 'var(--color-success)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let j = 0; j <= steps_p; j++) {
+            const ph = (j / steps_p) * 2 * Math.PI;
+            const pt = project3D(sphere_r * Math.cos(ph), sphere_r * Math.sin(ph), 0);
+            if (j === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        // Dimensions text
+        ctx.fillStyle = ka < 1.0 ? 'var(--color-warning)' : 'var(--color-success)';
+        ctx.font = 'bold 8px Inter';
+        ctx.fillText(`a = ${a_cm.toFixed(1)} cm`, cx + sphere_r * 0.7, cy - sphere_r * 0.5);
+    }
+
+    // --- PAGE 52: BRANCHED MONOPOLE CURRENT EXCITATION ---
+    let animId52 = null;
+
+    function initPageL4_52() {
+        const canvas = document.getElementById('canvas-branched-monopole-52');
+        if (!canvas) return;
+
+        const selectFreq = document.getElementById('select-freq-52');
+        const slideL1 = document.getElementById('slide-l1-52');
+        const slideL2 = document.getElementById('slide-l2-52');
+
+        selectFreq.onchange = update52;
+        slideL1.oninput = update52;
+        slideL2.oninput = update52;
+
+        const particles = [];
+        const maxP = 35;
+        for (let i = 0; i < maxP; i++) {
+            particles.push({
+                progress: Math.random(), // 0 to 1 along current path
+                speed: 0.01 + Math.random() * 0.005
+            });
+        }
+
+        update52();
+
+        if (animId52) cancelAnimationFrame(animId52);
+        function loop() {
+            const pageCard = document.getElementById('page-52');
+            if (pageCard && pageCard.classList.contains('active')) {
+                drawBranchedCurrent(canvas, particles);
+                animId52 = requestAnimationFrame(loop);
+            }
+        }
+        loop();
+
+        function update52() {
+            const freq = selectFreq.value;
+            const l1 = parseFloat(slideL1.value);
+            const l2 = parseFloat(slideL2.value);
+
+            document.getElementById('val-l1-52').innerText = l1.toFixed(1);
+            document.getElementById('val-l2-52').innerText = l2.toFixed(1);
+
+            // Calc resonance mismatching
+            // Target optimal lengths: L1_opt = 26 mm (for 2.4 GHz), L2_opt = 11 mm (for 5.8 GHz)
+            let matchText = "";
+            let matchColor = "";
+            if (freq === '2.4') {
+                const diff = Math.abs(l1 - 26.0);
+                const returnLoss = -25.0 + diff * 3.5;
+                const rlClamped = Math.min(-3.0, returnLoss);
+                matchColor = rlClamped < -10 ? 'var(--color-success)' : 'var(--color-warning)';
+                matchText = `
+                    <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid ${matchColor}; padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:4px;">
+                        <strong style="color:white;">2.4 GHz 低頻谐振激發狀態：</strong>
+                        • 長分支物理長度：$L_1 = ${l1.toFixed(1)}\\text{ mm}$ (標稱對齊: $26\\text{ mm}$)<br>
+                        • 短分支幾何尺寸：$L_2 = ${l2.toFixed(1)}\\text{ mm}$ (非諧振端，呈開路高阻抗)<br>
+                        • 實時反射係數 $S_{11} \\approx \\mathbf{${rlClamped.toFixed(1)}\\text{ dB}}$。
+                        <span style="color:${matchColor}; font-weight:600;">※ 2.4 GHz 電流主要流入長分支，短分支自主阻斷。</span>
+                    </div>
+                `;
+            } else {
+                const diff = Math.abs(l2 - 11.0);
+                const returnLoss = -22.0 + diff * 4.0;
+                const rlClamped = Math.min(-3.0, returnLoss);
+                matchColor = rlClamped < -10 ? 'var(--color-success)' : 'var(--color-warning)';
+                matchText = `
+                    <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid ${matchColor}; padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:4px;">
+                        <strong style="color:white;">5.8 GHz 高頻諧振激發狀態：</strong>
+                        • 長分支幾何尺寸：$L_1 = ${l1.toFixed(1)}\\text{ mm}$ (呈現 $\\lambda_g/2$ 開路阻斷)<br>
+                        • 短分支物理長度：$L_2 = ${l2.toFixed(1)}\\text{ mm}$ (標稱對齊: $11\\text{ mm}$)<br>
+                        • 實時反射係數 $S_{11} \\approx \\mathbf{${rlClamped.toFixed(1)}\\text{ dB}}$。
+                        <span style="color:${matchColor}; font-weight:600;">※ 5.8 GHz 電流在高阻長分支端反射折返，全部改為流向短分支，激發高頻自諧振！</span>
+                    </div>
+                `;
+            }
+
+            document.getElementById('math-branch-steps').innerHTML = matchText;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([document.getElementById('math-branch-steps')]);
+            }
+        }
+    }
+
+    function drawBranchedCurrent(canvas, particles) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const selectFreq = document.getElementById('select-freq-52');
+        const slideL1 = document.getElementById('slide-l1-52');
+        const slideL2 = document.getElementById('slide-l2-52');
+        if(!selectFreq || !slideL1 || !slideL2) return;
+
+        const freq = selectFreq.value;
+        const l1 = parseFloat(slideL1.value);
+        const l2 = parseFloat(slideL2.value);
+
+        // Ground plane bottom
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(20, h - 35, w - 40, 15);
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        ctx.font = '6px monospace';
+        ctx.fillText('COPPER GROUND PLANE', 30, h - 25);
+
+        // Coordinates of feedline
+        const feedX = w / 2;
+        const feedY = h - 35;
+        const splitY = feedY - 70;
+
+        // Long branch L1 (curves left-up)
+        const l1_pixels = l1 * 4;
+        const l1_pts = [];
+        for(let i=0; i<=20; i++) {
+            const ratio = i / 20;
+            const px = feedX - ratio * l1_pixels * 0.7;
+            const py = splitY - ratio * l1_pixels * 0.6;
+            l1_pts.push({x: px, y: py});
+        }
+
+        // Short branch L2 (curves right-up)
+        const l2_pixels = l2 * 4.5;
+        const l2_pts = [];
+        for(let i=0; i<=20; i++) {
+            const ratio = i / 20;
+            const px = feedX + ratio * l2_pixels * 0.7;
+            const py = splitY - ratio * l2_pixels * 0.6;
+            l2_pts.push({x: px, y: py});
+        }
+
+        // 1. Draw copper layout lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Draw Feed
+        ctx.beginPath(); ctx.moveTo(feedX, feedY); ctx.lineTo(feedX, splitY); ctx.stroke();
+        // Draw L1
+        ctx.beginPath(); ctx.moveTo(feedX, splitY); l1_pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.stroke();
+        // Draw L2
+        ctx.beginPath(); ctx.moveTo(feedX, splitY); l2_pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+        // 2. Draw actual signal colors (Neon green for 2.4 GHz, Neon blue for 5.8 GHz)
+        const feedColor = freq === '2.4' ? 'rgba(0, 242, 254, 0.4)' : 'rgba(177, 99, 255, 0.4)';
+        const l1Color = freq === '2.4' ? 'rgba(0, 245, 160, 0.75)' : 'rgba(255,255,255,0.05)';
+        const l2Color = freq === '5.8' ? 'rgba(0, 242, 254, 0.75)' : 'rgba(255,255,255,0.05)';
+
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = feedColor;
+        ctx.beginPath(); ctx.moveTo(feedX, feedY); ctx.lineTo(feedX, splitY); ctx.stroke();
+
+        ctx.strokeStyle = l1Color;
+        ctx.beginPath(); ctx.moveTo(feedX, splitY); l1_pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+        ctx.strokeStyle = l2Color;
+        ctx.beginPath(); ctx.moveTo(feedX, splitY); l2_pts.forEach(p => ctx.lineTo(p.x, p.y)); ctx.stroke();
+
+        // 3. Animate glowing current particles
+        particles.forEach(p => {
+            p.progress += p.speed;
+            if (p.progress >= 1.0) p.progress = 0.0;
+
+            let drawX = 0;
+            let drawY = 0;
+            let pColor = '';
+
+            // Feed segment (progress from 0 to 0.3)
+            if (p.progress < 0.3) {
+                const sub_r = p.progress / 0.3;
+                drawX = feedX;
+                drawY = feedY - sub_r * (feedY - splitY);
+                pColor = freq === '2.4' ? 'rgba(0, 245, 160, 0.85)' : 'rgba(0, 242, 254, 0.85)';
+            } else {
+                // Split decision
+                const sub_r = (p.progress - 0.3) / 0.7;
+                const idx = Math.floor(sub_r * 20);
+                
+                if (freq === '2.4') {
+                    // Flow to Long branch L1
+                    const pt = l1_pts[Math.min(20, idx)];
+                    drawX = pt ? pt.x : feedX;
+                    drawY = pt ? pt.y : splitY;
+                    pColor = 'rgba(0, 245, 160, 0.9)'; // Neon green
+                } else {
+                    // Flow to Short branch L2
+                    const pt = l2_pts[Math.min(20, idx)];
+                    drawX = pt ? pt.x : feedX;
+                    drawY = pt ? pt.y : splitY;
+                    pColor = 'rgba(0, 242, 254, 0.9)'; // Neon blue
+                }
+            }
+
+            ctx.fillStyle = pColor;
+            ctx.shadowColor = pColor;
+            ctx.shadowBlur = 5;
+            ctx.beginPath(); ctx.arc(drawX, drawY, 2.0, 0, Math.PI*2); ctx.fill();
+            ctx.shadowBlur = 0;
+        });
+
+        // Label branches
+        ctx.fillStyle = 'white';
+        ctx.font = '7px Fira Code';
+        ctx.fillText(`L1 = ${l1.toFixed(0)}mm`, l1_pts[10].x - 10, l1_pts[10].y - 5);
+        ctx.fillText(`L2 = ${l2.toFixed(0)}mm`, l2_pts[10].x - 5, l2_pts[10].y - 5);
+    }
+
+    // --- PAGE 54: PIFA SMITH CHART IMPEDANCE MATCHING ---
+    function initPageL4_54() {
+        const cSmith = document.getElementById('canvas-smith-chart-54');
+        const cLayout = document.getElementById('canvas-pifa-layout-54');
+        if(!cSmith || !cLayout) return;
+
+        const slideDist = document.getElementById('slide-dist-54');
+        const slideLen = document.getElementById('slide-len-54');
+
+        slideDist.oninput = update54;
+        slideLen.oninput = update54;
+
+        update54();
+
+        function update54() {
+            const d = parseFloat(slideDist.value);
+            const L = parseFloat(slideLen.value);
+
+            document.getElementById('val-dist-54').innerText = d.toFixed(1);
+            document.getElementById('val-len-54').innerText = L.toFixed(1);
+
+            //smith math calculations
+            // Optimal point d = 3.5mm, L = 24.5mm
+            // Normalized resistance r = 0.2 + d * 0.22 (r=1.0 at d=3.6)
+            // Reactance x = (L - 24.5) * 0.18 + (3.5 - d)*0.05
+            const r = 0.2 + d * 0.228;
+            const x = (L - 24.5) * 0.18 - (3.5 - d) * 0.06;
+
+            const impedance_R = Math.round(r * 50);
+            const impedance_X = Math.round(x * 50);
+
+            // Reflection Coefficient Gamma
+            // Gamma = (Z - 1)/(Z + 1)
+            // |Gamma|
+            const den = (r+1)*(r+1) + x*x;
+            const gamma_r = (r*r + x*x - 1) / den;
+            const gamma_i = (2 * x) / den;
+            const gamma_mag = Math.sqrt(gamma_r*gamma_r + gamma_i*gamma_i);
+            
+            // VSWR
+            const vswr = gamma_mag >= 0.99 ? 99.0 : (1 + gamma_mag) / (1 - gamma_mag);
+
+            const isMatched = Math.abs(impedance_R - 50) < 5 && Math.abs(impedance_X) < 4;
+            const matchNeon = document.getElementById('pifa-matched-neon');
+            if (matchNeon) matchNeon.style.display = isMatched ? 'block' : 'none';
+
+            const statusColor = isMatched ? 'var(--color-success)' : 'var(--color-warning)';
+            
+            const mathHtml = `
+                <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid ${statusColor}; padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:4px;">
+                    <div>
+                        <strong>1. 實時輸入阻抗 $Z_{in}$ 計算 (標稱歸一 $Z_0 = 50\,\Omega$)：</strong>
+                        歸一化阻抗：$z_{in} = ${r.toFixed(3)} ${x >= 0 ? '+' : '-'} i${Math.abs(x).toFixed(3)}$<br>
+                        天線實體阻抗：$Z_{in} = z_{in} \\times 50 = \\mathbf{${impedance_R} ${impedance_X >= 0 ? '+' : '-'} i${Math.abs(impedance_X)}\\,\\Omega}$。
+                    </div>
+                    <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                        <strong>2. 駐波比與反射損耗：</strong>
+                        電磁波反射係數：$|\\Gamma| \\approx \\mathbf{${gamma_mag.toFixed(3)}}$。<br>
+                        輸入電壓駐波比：$\\text{VSWR} \\approx \\mathbf{${vswr.toFixed(2)}}$ (目標對齊 $< 1.5$)。
+                    </div>
+                    <span style="font-size:0.65rem; color:var(--text-secondary);">※ 當 $d \\approx 3.5\\text{ mm}, L \\approx 24.5\\text{ mm}$ 時，阻抗點直擊史密斯圖中心，匹配效率最高！</span>
+                </div>
+            `;
+            document.getElementById('math-smith-steps').innerHTML = mathHtml;
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([document.getElementById('math-smith-steps')]);
+            }
+
+            drawSmithChart(cSmith, r, x);
+            drawPifaLayout(cLayout, d, L);
+        }
+    }
+
+    function drawSmithChart(canvas, r, x) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const rad = w * 0.43; // smith outer radius
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Map r,x complex plane to smith chart polar coordinate coordinates
+        // Gamma = (z - 1)/(z + 1)
+        const den = (r+1)*(r+1) + x*x;
+        const gR = (r*r + x*x - 1) / den;
+        const gI = (2 * x) / den; // smith chart imaginary axis is vertical
+
+        // Pixel Coordinate: cx + gR * rad, cy - gI * rad
+        const ptX = cx + gR * rad;
+        const ptY = cy - gI * rad;
+
+        // 1. Draw outer circle
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2); ctx.stroke();
+
+        // 2. Draw horizontal real axis
+        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+        ctx.beginPath(); ctx.moveTo(cx - rad, cy); ctx.lineTo(cx + rad, cy); ctx.stroke();
+
+        // 3. Constant resistance circles (r=0.5, r=1.0, r=2.0)
+        // Center: cx + (r/(r+1))*rad, cy. Radius: rad / (r+1)
+        const res_circles = [0.5, 1.0, 2.0];
+        res_circles.forEach(rc => {
+            ctx.strokeStyle = rc === 1.0 ? 'rgba(0, 242, 254, 0.18)' : 'rgba(255,255,255,0.06)';
+            ctx.lineWidth = rc === 1.0 ? 1.0 : 0.6;
+            const c_rad = rad / (rc + 1);
+            const c_x = cx + (rc / (rc + 1)) * rad;
+            ctx.beginPath(); ctx.arc(c_x, cy, c_rad, 0, Math.PI*2); ctx.stroke();
+        });
+
+        // 4. Constant reactance arcs (x = 0.5, 1.0, -0.5, -1.0)
+        // Center: cx + rad, cy - (1/x)*rad. Radius: rad / x
+        const react_arcs = [0.5, 1.0, -0.5, -1.0];
+        react_arcs.forEach(xa => {
+            ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+            ctx.lineWidth = 0.5;
+            const a_rad = rad / Math.abs(xa);
+            const a_cy = cy - (1.0 / xa) * rad;
+            
+            // Draw arc bounded by outer circle
+            ctx.beginPath();
+            ctx.arc(cx + rad, a_cy, a_rad, 0, Math.PI*2);
+            ctx.stroke();
+        });
+
+        // 5. Plot Current Impedance point
+        ctx.fillStyle = 'var(--color-primary)';
+        ctx.shadowColor = 'var(--color-primary)';
+        ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(ptX, ptY, 4.5, 0, Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0; // reset
+
+        // Center 50 ohm cross marker
+        ctx.strokeStyle = 'rgba(0, 245, 160, 0.7)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx - 5, cy); ctx.lineTo(cx + 5, cy);
+        ctx.moveTo(cx, cy - 5); ctx.lineTo(cx, cy + 5);
+        ctx.stroke();
+    }
+
+    function drawPifaLayout(canvas, d_mm, L_mm) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const scale = 8.5; // pixel per mm
+        const startX = 40;
+        const startY = 180;
+
+        // Ground base plane
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(startX - 15, startY, 200, 30);
+        ctx.fillStyle = 'white';
+        ctx.font = '6px monospace';
+        ctx.fillText('GND PLANE', startX + 60, startY + 18);
+
+        // Antenna main metal plate (length L_mm)
+        // PIFA plate is parallel to ground plane
+        const plateH = 35; // physical height above ground
+        const plateY = startY - plateH;
+        const plateL = L_mm * scale;
+
+        ctx.fillStyle = 'rgba(0, 242, 254, 0.22)';
+        ctx.strokeStyle = 'var(--color-primary)';
+        ctx.lineWidth = 2.0;
+        ctx.fillRect(startX, plateY, plateL, 12);
+        ctx.strokeRect(startX, plateY, plateL, 12);
+
+        // 1. Shorting Wall/Gnd pin at the very left edge (startX)
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.85)'; // Red for ground shorting wall
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(startX + 2, plateY + 12);
+        ctx.lineTo(startX + 2, startY);
+        ctx.stroke();
+
+        // 2. Feed Pin at distance d_mm to the right
+        const feedX = startX + d_mm * scale;
+        ctx.strokeStyle = 'rgba(0, 245, 160, 0.85)'; // Green for feed pin
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(feedX, plateY + 12);
+        ctx.lineTo(feedX, startY);
+        ctx.stroke();
+
+        // Label tags
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.9)';
+        ctx.font = 'bold 6.5px Inter';
+        ctx.fillText('Shorting (Gnd)', startX - 10, startY - 15);
+
+        ctx.fillStyle = 'rgba(0, 245, 160, 1.0)';
+        ctx.fillText('Feed', feedX - 8, startY - 15);
+
+        ctx.fillStyle = 'var(--color-primary)';
+        ctx.fillText(`L = ${L_mm.toFixed(1)} mm`, startX + plateL/2 - 20, plateY - 5);
+        ctx.fillText(`d = ${d_mm.toFixed(1)} mm`, startX + 15, startY + 45);
+
+        // Dimension arrow for d
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY + 35);
+        ctx.lineTo(feedX, startY + 35);
+        ctx.stroke();
+    }
+
+    // Register L4 Section 4 unified bootstrap
+    window["initPageL4_49"] = function() {
+        initPageL4_49();
+    };
+    window["initPageL4_52"] = function() {
+        initPageL4_52();
+    };
+    window["initPageL4_54"] = function() {
+        initPageL4_54();
+    };
+    </script>
+</body>
+</html>

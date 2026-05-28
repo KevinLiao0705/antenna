@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四分之一波長變換器導讀手冊 (Lecture 3: Quarter-Wavelength Transformers)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>阻抗匹配網路深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 3: Matching Networks</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">129 / 129 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 12 CONTENT -->
+        <div id="page-12" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 12 頁 (Page 12)
+                </div>
+                <h1 class="main-title">3.2 Quarter-Wavelength <span>Transformers</span></h1>
+                <p class="main-description">
+                    本節解鎖了微波與天線馈電中最為經典的分佈參數匹配方案 —— **四分之一波長阻抗變換器 ($\lambda_g/4$ Transformer)**。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 12 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-12" style="background: linear-gradient(135deg, #090e24 0%, #050714 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 350px;">
+                    <h2 style="font-family: var(--font-outfit); font-size: 2.2rem; font-weight: 800; color: white; margin: 0 0 10px 0;">3.2 Quarter-Wavelength<br>Transformers</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-primary); letter-spacing: 2px;">LECTURE 3: IMPEDANCE MATCHING NETWORKS</p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-star"></i> 為什麼它是分佈參數設計的第一選擇？</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        四分之一波長阻抗變換器是一段具有特定長度（$\lambda_g/4$）與特徵阻抗（$Z_1$）的傳輸線。在真實世界中，它被極其廣泛地整合在微波天線的微帶線饋電走線中。
+                        <br><br>
+                        它的結構極度簡潔，**不需要任何外部電容、電感**，完全依靠 PCB 上銅走線的寬度與長度幾何尺寸來完成匹配，是 GHz 級高頻工程的黃金利器。在本節中，我們將深入剖析其雙程波動抵消物理本質，並掌握在 PCB 上完成微帶變換器合成的精密工程步驟。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 13 CONTENT -->
+        <div id="page-13" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 13 頁 (Page 13)
+                </div>
+                <h1 class="main-title">Objective of <span>λg/4 Transformers</span></h1>
+                <p class="main-description">
+                    本頁展示了四分之一波長變換器的實務應用場景：如何將一個純實數天線（負載）阻抗 $R_L$ 完美匹配至特性阻抗為 $Z_0$ 的主傳輸線。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 13 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-13" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Objective of λg/4 Transformers
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; margin: 25px 0;">
+                        <!-- Schematic -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 15px; display: flex; align-items: center; gap: 8px; width: 85%;">
+                            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">Main Line<br>$Z_0$</div>
+                            <div style="height: 3px; background: white; width: 60px;"></div>
+                            <!-- Matching Transformer -->
+                            <div style="border: 2px solid var(--color-secondary); background: rgba(177, 99, 255, 0.1); border-radius: 6px; padding: 8px; font-family: var(--font-mono); font-size: 0.72rem; text-align: center; color: white; font-weight: bold; width: 120px;">
+                                λg/4 Transformer<br>Char. Imp = Z₁
+                            </div>
+                            <div style="height: 3px; background: white; width: 40px;"></div>
+                            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: bold;">Load<br>$R_L \neq Z_0$</div>
+                        </div>
+                    </div>
+                    
+                    <div style="font-family: var(--font-inter); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                        <ul style="margin: 0; padding-left: 18px; color: white;">
+                            <li>We seek to match a purely resistive load $R_L$ to a main line with characteristic impedance $Z_0$.</li>
+                            <li>The matching section has a length of $l = \lambda_g / 4$ (at central frequency $f_0$).</li>
+                            <li>Our engineering goal: Find the required characteristic impedance <span style="color: var(--color-secondary); font-weight:bold;">$Z_1$</span>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-gears"></i> 傳輸線理論阻抗公式的物理極限簡化</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        我們知道，一段特徵阻抗為 $Z_1$、電氣長度為 $\theta = \beta l$、接有實數負載 $R_L$ 的傳輸線，其輸入阻抗公式為：
+                        $$Z_{in} = Z_1 \frac{R_L + j Z_1 \tan(\beta l)}{Z_1 + j R_L \tan(\beta l)}$$
+                        
+                        當我們讓傳輸線長度恰好為**四分之一波長**（$l = \lambda_g/4$）時，其空間相位為：
+                        $$\theta = \beta l = \left( \frac{2\pi}{\lambda_g} \right) \cdot \frac{\lambda_g}{4} = \frac{\pi}{2} \quad (90^\circ)$$
+                        
+                        此時，由於 $\tan(\pi/2) \to \infty$，我們對上述公式的分子與分母同時除以 $\tan(\beta l)$，並令其趨向無窮大：
+                        $$Z_{in} = \lim_{\beta l \to \pi/2} Z_1 \frac{\frac{R_L}{\tan(\beta l)} + j Z_1}{\frac{Z_1}{\tan(\beta l)} + j R_L} = Z_1 \frac{0 + j Z_1}{0 + j R_L} = \frac{Z_1^2}{R_L}$$
+                        
+                        這個公式極其簡潔！它說明了四分之一波長線段具有將阻抗進行**倒置與縮放 (Inversion)** 的物理魔力：負載阻抗被縮小了 $Z_1^2$ 倍。
+                        <br>
+                        為了讓主傳輸線完全沒有反射，輸入端阻抗必須與主線完美相同：$Z_{in} = Z_0$。
+                        因此：
+                        $$Z_0 = \frac{Z_1^2}{R_L} \quad \implies \quad Z_1 = \sqrt{Z_0 R_L}$$
+                        
+                        **結論：**
+                        變換器特徵阻抗 $Z_1$ 必須是**主線阻抗與負載阻抗的幾何平均數 (Geometric Mean)**！這為工程設計指明了唯一的特徵阻抗值。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 14 CONTENT -->
+        <div id="page-14" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 14 頁 (Page 14)
+                </div>
+                <h1 class="main-title">Why Does It Work? <span>Wave Interference</span></h1>
+                <p class="main-description">
+                    本頁從電磁波動學的物理最底層，徹底揭示了四分之一波長變換器能消除反射的「波動干涉抵消」深層物理機制。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 14 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-14" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Why Does It Work?
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 8px;">Multi-Reflection Wave Cancellation:</strong>
+                        <p style="margin: 0;">
+                            At the $Z_0 \to Z_1$ interface, we get <strong>first reflection</strong> $\Gamma_1$.
+                            <br>
+                            The wave transmitted into the matching section travels $\lambda_g/4$ to the load, reflects ($\Gamma_2$), and travels another $\lambda_g/4$ back to the main line.
+                            <br><br>
+                            Total round trip distance = <span style="color: var(--color-secondary); font-weight:bold;">$2 \times (\lambda_g/4) = \lambda_g/2$</span> (Phase lag = $180^\circ$).
+                            <br>
+                            Since the two reflected waves have <strong>opposite phase</strong>, they completely cancel each other!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-route"></i>
+                        <span>雙程傳播路徑相位差 180° 的嚴密相量證明</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        我們來用反射係數相量來證明這個破壞性干涉。
+                        在主線與匹配段交界處（$z = -l$），入射波見到的第一反射係數為：
+                        $$\Gamma_1 = \frac{Z_1 - Z_0}{Z_1 + Z_0}$$
+                        而在負載處（$z = 0$）的反射係數為：
+                        $$\Gamma_2 = \frac{R_L - Z_1}{R_L + Z_1}$$
+                        穿透到匹配線中的波回到主線與第一反射波疊加。由於往返雙程路徑，第二反射波相較第一反射波，傳播了 $2l = \lambda_g/2$ 物理長度。
+                        其空間傳播相位因子為：
+                        $$e^{-j 2\beta l} = e^{-j 2 \cdot (\frac{2\pi}{\lambda_g}) \cdot \frac{\lambda_g}{4}} = e^{-j\pi} = -1$$
+                        
+                        **這物理意義非凡：**
+                        雙程延遲正好使第二反射波與第一反射波**反相**！
+                        如果我們要求兩者完全抵消以實現無反射，那麼兩者的振幅模長也必須相同，即 $\Gamma_1 \approx \Gamma_2$。
+                        我們代入這兩個反射係數：
+                        $$\frac{Z_1 - Z_0}{Z_1 + Z_0} \approx \frac{R_L - Z_1}{R_L + Z_1}$$
+                        交叉相乘展開：
+                        $$(Z_1 - Z_0)(R_L + Z_1) = (Z_1 + Z_0)(R_L - Z_1)$$
+                        $$Z_1 R_L + Z_1^2 - Z_0 R_L - Z_0 Z_1 = Z_1 R_L - Z_1^2 + Z_0 R_L - Z_0 Z_1$$
+                        $$2 Z_1^2 = 2 Z_0 R_L \quad \implies \quad Z_1 = \sqrt{Z_0 R_L}$$
+                        
+                        這是一個無比美麗的簡諧波動物理圖景！代數上的「阻抗公式極限倒置」與波動學上的「雙程波反相干涉抵消」在這一點上實現了完美的物理大統一。這正是微波電學的震撼人心之處！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 15 CONTENT -->
+        <div id="page-15" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 15 頁 (Page 15)
+                </div>
+                <h1 class="main-title">How to Implement It by <span>Microstrip Lines?</span></h1>
+                <p class="main-description">
+                    本頁展示了四分之一波長變換器在 PCB 設計中的經典微帶版圖實現 —— 如何匹配一個微帶貼片天線 (Patch Antenna)。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 15 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-15" style="background: #0b1329; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Microstrip Implementation
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; margin: 20px 0;">
+                        <!-- Microstrip Patch Diagram -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; align-items: center; width: 85%;">
+                            <span style="font-size:0.65rem; color: var(--color-primary); font-family:var(--font-mono); font-weight:bold; margin-bottom: 10px;">Microstrip Feed Planar Layout</span>
+                            <svg width="220" height="80" viewBox="0 0 220 80">
+                                <!-- Main line -->
+                                <rect x="10" y="36" width="60" height="8" fill="var(--color-primary)" />
+                                <text x="15" y="30" fill="var(--color-primary)" font-size="7" font-family="monospace">50Ω Feedline</text>
+                                <!-- λ/4 Section -->
+                                <rect x="70" y="38" width="60" height="4" fill="var(--color-secondary)" />
+                                <text x="75" y="32" fill="var(--color-secondary)" font-size="7" font-family="monospace">λg/4 (Z₁)</text>
+                                <!-- Patch -->
+                                <rect x="130" y="15" width="70" height="50" fill="white" opacity="0.8" />
+                                <text x="145" y="42" fill="#0f172a" font-size="8" font-family="monospace" font-weight="bold">Patch Antenna</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>實務走線寬度突變（Discontinuity）與階梯電解剖析</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在微帶線版圖中，**走線寬度決定了特徵阻抗**。
+                        * 主線是 $50\,\Omega$，走線寬度較寬。
+                        * 貼片天線（Patch Antenna）的輸入邊界阻抗通常較高（例如 $100\,\Omega$ ~ $200\,\Omega$）。
+                        * 四分之一波長匹配走線（特徵阻抗 $Z_1 = \sqrt{50 \times 200} = 100\,\Omega$）因為阻抗較高，其走線寬度被迫變窄。
+                        
+                        因此，在主線與匹配線交界處，以及匹配線與貼片交界處，走線寬度會發生**急劇突變（Discontinuity）**。
+                        這在高階毫米波設計中會引發一個細微卻不容忽視的物理隱患 —— **台階寄生電容量 (Step Parasitic Capacitance)**。
+                        <br><br>
+                        突變斷面會引發局部高頻電磁場的「邊緣外洩 (Fringing Fields)」，這相當於在突變處並聯了一個小電容。
+                        在高頻（例如 >10 GHz）下，這個寄生電容會引入額外的相位偏移，導致匹配段的電氣長度不再是精確的 $\pi/2$，進而使中心匹配頻率向下漂移。
+                        因此，在精密雷達天線設計中，工程師必須使用電磁仿真軟體（如 HFSS）進行邊緣場補償（通常將走線進行斜切或倒角補償，稱為 Mitre），以確保天線在商用高頻段完美對齊！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 16 CONTENT -->
+        <div id="page-16" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 16 頁 (Page 16)
+                </div>
+                <h1 class="main-title">Characteristics of <span>λg/4 Transformers</span></h1>
+                <p class="main-description">
+                    本頁列出了四分之一波長變換器的核心參數公式，包括特徵阻抗、電氣尺寸，為後續的頻率響應仿真打下代數基礎。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 16 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-16" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Characteristics of λg/4 Transformers
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 8px;">Key Governing Equations:</strong>
+                        <ul style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 8px;">
+                            <li>Matching Segment Impedance: <span style="color: var(--color-secondary); font-family: var(--font-mono); font-weight:bold;">$Z_1 = \sqrt{Z_0 R_L}$</span></li>
+                            <li>Electrical Length at center frequency $f_0$: <span style="font-family: var(--font-mono); color: var(--color-warning);">$\theta_0 = \beta l = \pi/2 \quad (90^\circ)$</span></li>
+                            <li>Input Impedance dynamic response: <span style="font-family: var(--font-mono); color: var(--color-primary); font-weight:bold;">$Z_{in} = Z_1 \frac{R_L + j Z_1 \tan\theta}{Z_1 + j R_L \tan\theta}$</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-wave-square"></i> 為何長度必須剛好是奇數倍？</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        思考題：四分之一波長變換器是否只能是 $\lambda_g/4$？
+                        <br><br>
+                        從數學正切函數的週期性來看，當傳輸線長度為：
+                        $$l = (2n + 1) \frac{\lambda_g}{4} \quad (n = 0, 1, 2, ...)$$
+                        其空間相位 $\theta = (2n + 1)\pi/2$ 仍滿足 $\tan\theta \to \infty$ 的條件。因此，奇數倍半波長走線也能完成阻抗倒置，其特徵阻抗仍滿足 $Z_1 = \sqrt{Z_0 R_L}$。
+                        <br><br>
+                        但在實際工程中，我們**強烈首選最小的 $n=0$ 階（即 $\lambda_g/4$）**。
+                        因為隨著傳輸線長度增加，傳輸走線在頻率偏離中心點時，其電氣相位的變化速率 $d\theta/df \propto l$ 會正比增大，這會導致**頻率選擇性極其敏感，匹配分數頻寬急劇縮減**。
+                        同時，更長的走線在 PCB 上會引入更大的歐姆熱損耗與漏場輻射。因此，「能短則短」是微波電路幾何設計的基本規律。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 17 ~ 20 CONTENT & SIMULATION CONSOLE -->
+        <div id="page-17" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-secondary);"></i> 當前研讀章節：第 17 ~ 20 頁 (Page 17~20) - 變換器頻率響應實時仿真儀
+                </div>
+                <h1 class="main-title">Frequency Response <span>of λg/4 Transformers</span></h1>
+                <p class="main-description">
+                    本頁包含 EX 3.1 阻抗變換器設計，並配備了**高階實時頻率響應仿真儀**。您可以調整負載阻抗與頻率，親眼見證不匹配度對匹配帶寬的物理壓迫！
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 17 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-17" style="background: #090b11; padding: 20px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: auto; min-height: 150px; width:100%;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.2rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-secondary); padding-bottom: 5px; width: 100%;">
+                        EX 3.1: Frequency Response Analysis
+                    </div>
+                    <p style="font-family: var(--font-inter); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; margin-top: 8px;">
+                        Given $R_L = 100\,\Omega$ and $Z_0 = 50\,\Omega$. Design a quarter-wavelength transformer matching section.
+                        <br>
+                        $\implies Z_1 = \sqrt{50 \times 100} = 70.71\,\Omega$.
+                        Analyze its input impedance $Z_{in}(f)$ and reflection coefficient magnitude $|\Gamma(f)|$ when frequency $f$ sweeps from $0$ to $2f_0$.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Premium Simulation Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-secondary); background: linear-gradient(135deg, rgba(177, 99, 255, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-secondary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>高階實時雙變數變換器頻寬仿真儀 (λg/4 Bandwidth Simulator)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            在下方控制台中調整<b>負載端實數阻抗 $R_L$</b> 與<b>中心工作頻率 $f_0$</b>，右側高階 Canvas 圖表會實時重算並繪製出反射係數模長 $|\Gamma(f)|$ 隨頻率的平滑掃描曲線；左側算式面板則通過 MathJax 實時更新精準解析步驟與分數頻寬計算：
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 290px 1fr; gap: 20px; background: rgba(0,0,0,0.4); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px;">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    仿真控制面板
+                                </div>
+                                
+                                <!-- Slider 1: R_L -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: white; font-family: var(--font-mono); font-weight: bold;">
+                                        <span>負載實阻抗 RL (Ω):</span>
+                                        <span id="val-rl-sim" style="color: var(--color-secondary); font-weight:800;">100.0 Ω</span>
+                                    </div>
+                                    <input type="range" id="slide-rl-sim" min="10" max="300" step="5" value="100" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Slider 2: f_0 -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: white; font-family: var(--font-mono); font-weight: bold;">
+                                        <span>中心頻率 f0 (GHz):</span>
+                                        <span id="val-f0-sim" style="color: var(--color-warning); font-weight:800;">2.40 GHz</span>
+                                    </div>
+                                    <input type="range" id="slide-f0-sim" min="1.0" max="6.0" step="0.1" value="2.4" style="width: 100%; margin-top: 4px; accent-color: var(--color-warning);">
+                                </div>
+
+                                <!-- Preset buttons -->
+                                <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; display:flex; flex-direction:column; gap:6px;">
+                                    <button onclick="shortcutL3_Sec2(100, 2.4)" style="background: rgba(177, 99, 255, 0.15); border: 1px solid rgba(177, 99, 255, 0.3); color: var(--color-secondary); font-size: 0.65rem; padding: 6px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-weight:bold;">
+                                        EX 3.1 基準方案 (100Ω @ 2.4GHz)
+                                    </button>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                                        <button onclick="shortcutL3_Sec2(300, 5.8)" style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); color: var(--color-warning); font-size: 0.65rem; padding: 6px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono);">
+                                            高失配 (300Ω)
+                                        </button>
+                                        <button onclick="shortcutL3_Sec2(60, 1.8)" style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); color: var(--color-success); font-size: 0.65rem; padding: 6px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono);">
+                                            低失配 (60Ω)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Numeric Readouts & Twin Canvases -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <!-- Numeric Readouts -->
+                                <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 10px; font-family: var(--font-mono); font-size: 0.72rem;">
+                                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 6px; border-left: 3px solid var(--color-secondary);">
+                                        <span style="color: var(--text-muted); display: block; font-size: 0.58rem; margin-bottom: 2px;">變換器特徵阻抗 Z₁:</span>
+                                        <span id="res-z1-sim" style="color: var(--color-secondary); font-weight:700;">Loading...</span>
+                                    </div>
+                                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 6px; border-left: 3px solid var(--color-warning);">
+                                        <span style="color: var(--text-muted); display: block; font-size: 0.58rem; margin-bottom: 2px;">商用匹配分數頻寬 (RL > 10dB):</span>
+                                        <span id="res-bw-sim" style="color: var(--color-warning); font-weight:700;">Loading...</span>
+                                    </div>
+                                </div>
+
+                                <!-- Twin Canvas Container -->
+                                <div style="display: grid; grid-template-columns: 1fr; gap: 15px; flex: 1;">
+                                    <!-- Canvas: Response Curve -->
+                                    <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; position:relative; min-height: 230px;">
+                                        <div style="font-family: var(--font-mono); font-size: 0.68rem; color: white; font-weight: bold; margin-bottom: 8px; display:flex; justify-content:space-between;">
+                                            <span>反射係數模長頻率響應曲線 |Γ(f)|</span>
+                                            <span style="color: var(--color-secondary);">Z₀ = 50 Ω</span>
+                                        </div>
+                                        <canvas id="canvas-response" width="480" height="180" style="width:100%; height:180px;"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <!-- Math steps panel -->
+                                <div id="math-steps-sec2" style="background: rgba(0,0,0,0.25); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); padding: 12px; font-family: var(--font-inter); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                                    <!-- Math steps will be dynamically generated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Simulation controller script -->
+            <script>
+            function shortcutL3_Sec2(rl, f0) {
+                document.getElementById('slide-rl-sim').value = rl;
+                document.getElementById('slide-f0-sim').value = f0;
+                updateSimulationSec2();
+            }
+            
+            function updateSimulationSec2() {
+                const rl = parseFloat(document.getElementById('slide-rl-sim').value);
+                const f0 = parseFloat(document.getElementById('slide-f0-sim').value);
+                
+                document.getElementById('val-rl-sim').innerText = rl.toFixed(1) + ' Ω';
+                document.getElementById('val-f0-sim').innerText = f0.toFixed(2) + ' GHz';
+                
+                // Calculate Z1
+                const z0 = 50.0;
+                const z1 = Math.sqrt(z0 * rl);
+                document.getElementById('res-z1-sim').innerHTML = `\\(\\sqrt{50 \\times ${rl.toFixed(1)}} = ${z1.toFixed(2)}\\,\\Omega\\)`;
+                
+                // Sweep frequency from 0.1 * f0 to 1.9 * f0
+                const numPoints = 180;
+                const fData = [];
+                const gammaData = [];
+                let unlocked_10db_f_start = -1;
+                let unlocked_10db_f_end = -1;
+                
+                for (let i = 0; i <= numPoints; i++) {
+                    const f = f0 * (0.1 + (1.8 * i / numPoints));
+                    const theta = (Math.PI / 2.0) * (f / f0);
+                    const tan_theta = Math.tan(theta);
+                    
+                    // Complex Division for Zin:
+                    // Zin = z1 * (rl + j * z1 * tan) / (z1 + j * rl * tan)
+                    // Let A = z1 * rl, B = z1 * z1 * tan, C = z1, D = rl * tan
+                    const A = z1 * rl;
+                    const B = z1 * z1 * tan_theta;
+                    const C = z1;
+                    const D = rl * tan_theta;
+                    
+                    const zin_r = (A * C + B * D) / (C * C + D * D);
+                    const zin_i = (B * C - A * D) / (C * C + D * D);
+                    
+                    // Gamma = (Zin - z0) / (Zin + z0) = (zin_r - z0 + j * zin_i) / (zin_r + z0 + j * zin_i)
+                    const num_r = zin_r - z0;
+                    const num_i = zin_i;
+                    const den_r = zin_r + z0;
+                    const den_i = zin_i;
+                    
+                    const gamma_mag = Math.sqrt((num_r*num_r + num_i*num_i) / (den_r*den_r + den_i*den_i));
+                    fData.push(f);
+                    gammaData.push(gamma_mag);
+                    
+                    // Track fractional bandwidth (RL > 10dB <=> |Gamma| < 0.3162)
+                    if (gamma_mag < 0.3162) {
+                        if (unlocked_10db_f_start < 0) {
+                            unlocked_10db_f_start = f;
+                        }
+                        unlocked_10db_f_end = f;
+                    }
+                }
+                
+                let bw_text = "N/A";
+                let frac_bw = 0.0;
+                if (unlocked_10db_f_start > 0 && unlocked_10db_f_end > 0) {
+                    const delta_f = unlocked_10db_f_end - unlocked_10db_f_start;
+                    frac_bw = (delta_f / f0) * 100.0;
+                    bw_text = `${frac_bw.toFixed(1)}% (${unlocked_10db_f_start.toFixed(2)} ~ ${unlocked_10db_f_end.toFixed(2)} GHz)`;
+                } else {
+                    bw_text = "極小 (高度失配)";
+                }
+                document.getElementById('res-bw-sim').innerText = bw_text;
+                
+                // Draw to Canvas
+                drawChartSec2(fData, gammaData, f0, unlocked_10db_f_start, unlocked_10db_f_end);
+                
+                // Math steps latex
+                const math_html = `
+                    <div style="background: rgba(177,99,255,0.02); border-left: 3px solid var(--color-secondary); padding: 8px; border-radius: 4px; font-size:0.75rem; display:flex; flex-direction:column; gap:6px;">
+                        <div>
+                            <strong style="color:white; display:block; margin-bottom:4px;">變換器幾何特徵分析：</strong>
+                            根據輸入實阻抗 $R_L = ${rl.toFixed(1)}\\,\\Omega$，匹配段特徵阻抗為：
+                            <div style="font-family:monospace; margin:4px 0; color:var(--color-secondary); text-align:center; font-weight:bold;">
+                                $$Z_1 = \\sqrt{Z_0 R_L} = \\sqrt{50 \\times ${rl.toFixed(1)}} = ${z1.toFixed(2)}\\,\\Omega$$
+                            </div>
+                            當偏離中心頻率 $f_0 = ${f0.toFixed(2)}\\text{ GHz}$ 時，分數頻寬限值（對應 $\\text{RL} > 10\\text{ dB}$ 即 $\\Gamma_m = 0.316$）理論公式為：
+                            <div style="font-family:monospace; margin:4px 0; color:var(--color-warning); text-align:center;">
+                                $$\\frac{\\Delta f}{f_0} = 2 - \\frac{4}{\\pi} \\cos^{-1} \\left( \\frac{\\Gamma_m}{\\sqrt{1 - \\Gamma_m^2}} \\frac{2 \\sqrt{Z_0 R_L}}{|R_L - Z_0|} \\right) \\approx ${frac_bw.toFixed(1)}\\%$$
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('math-steps-sec2').innerHTML = math_html;
+                
+                if (window.MathJax) {
+                    const stepsEl = document.getElementById('math-steps-sec2');
+                    const z1El = document.getElementById('res-z1-sim');
+                    if (stepsEl && z1El) {
+                        if (window.MathJax.typesetPromise) {
+                            window.MathJax.typesetPromise([stepsEl, z1El]).catch(err => console.log(err));
+                        } else if (window.MathJax.typeset) {
+                            window.MathJax.typeset([stepsEl, z1El]);
+                        }
+                    }
+                }
+            }
+            
+            function drawChartSec2(fData, gammaData, f0, f_start, f_end) {
+                const canvas = document.getElementById('canvas-response');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                const padding = { left: 40, right: 20, top: 15, bottom: 25 };
+                const gw = w - padding.left - padding.right;
+                const gh = h - padding.top - padding.bottom;
+                
+                // Draw grid lines
+                ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+                ctx.lineWidth = 1;
+                // y-axis ticks (|Gamma|: 0, 0.2, 0.4, 0.6, 0.8, 1.0)
+                for (let y = 0; y <= 5; y++) {
+                    const tickVal = y * 0.2;
+                    const py = padding.top + gh * (1 - tickVal);
+                    ctx.beginPath();
+                    ctx.moveTo(padding.left, py);
+                    ctx.lineTo(w - padding.right, py);
+                    ctx.stroke();
+                    
+                    // text label
+                    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                    ctx.font = '8px monospace';
+                    ctx.fillText(tickVal.toFixed(1), padding.left - 20, py + 3);
+                }
+                
+                const f_min = fData[0];
+                const f_max = fData[fData.length - 1];
+                
+                // x-axis ticks
+                const tickStep = (f_max - f_min) / 4;
+                for (let i = 0; i <= 4; i++) {
+                    const tickF = f_min + i * tickStep;
+                    const px = padding.left + gw * ((tickF - f_min) / (f_max - f_min));
+                    ctx.beginPath();
+                    ctx.moveTo(px, padding.top);
+                    ctx.lineTo(px, h - padding.bottom);
+                    ctx.stroke();
+                    
+                    // label
+                    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                    ctx.font = '8px monospace';
+                    ctx.fillText(tickF.toFixed(2), px - 12, h - padding.bottom + 12);
+                }
+                
+                // Highlight 10dB (0.316) match boundary threshold line
+                ctx.strokeStyle = 'rgba(239, 68, 68, 0.25)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([2, 3]);
+                const py_10db = padding.top + gh * (1 - 0.3162);
+                ctx.beginPath();
+                ctx.moveTo(padding.left, py_10db);
+                ctx.lineTo(w - padding.right, py_10db);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.fillStyle = 'rgba(239, 68, 68, 0.5)';
+                ctx.font = '7.5px monospace';
+                ctx.fillText('RL = 10dB 門檻 (|Γ|=0.316)', padding.left + 5, py_10db - 4);
+                
+                // Draw 10dB bandwidth shadow
+                if (f_start > 0 && f_end > 0) {
+                    const px_start = padding.left + gw * ((f_start - f_min) / (f_max - f_min));
+                    const px_end = padding.left + gw * ((f_end - f_min) / (f_max - f_min));
+                    ctx.fillStyle = 'rgba(0, 242, 254, 0.04)';
+                    ctx.fillRect(px_start, padding.top, px_end - px_start, gh);
+                    
+                    // line markers for bandwidth
+                    ctx.strokeStyle = 'rgba(0, 242, 254, 0.2)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(px_start, padding.top); ctx.lineTo(px_start, h - padding.bottom);
+                    ctx.moveTo(px_end, padding.top); ctx.lineTo(px_end, h - padding.bottom);
+                    ctx.stroke();
+                }
+                
+                // Draw center frequency f0 marker
+                const px_f0 = padding.left + gw * ((f0 - f_min) / (f_max - f_min));
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.4)';
+                ctx.lineWidth = 1.2;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(px_f0, padding.top);
+                ctx.lineTo(px_f0, h - padding.bottom);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.7)';
+                ctx.font = 'bold 8px monospace';
+                ctx.fillText('中心f0', px_f0 + 4, padding.top + 10);
+                
+                // Plot Swept Curve
+                ctx.strokeStyle = 'var(--color-secondary)';
+                ctx.lineWidth = 2.5;
+                ctx.shadowColor = 'rgba(177, 99, 255, 0.3)';
+                ctx.shadowBlur = 6;
+                ctx.beginPath();
+                for (let i = 0; i < fData.length; i++) {
+                    const px = padding.left + gw * ((fData[i] - f_min) / (f_max - f_min));
+                    const py = padding.top + gh * (1 - gammaData[i]);
+                    if (i === 0) {
+                        ctx.moveTo(px, py);
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                }
+                ctx.stroke();
+                ctx.shadowBlur = 0; // reset
+            }
+            
+            // Register page simulation initialization
+            window["initPageL3_17"] = function() {
+                const sd_rl = document.getElementById('slide-rl-sim');
+                const sd_f0 = document.getElementById('slide-f0-sim');
+                if (sd_rl && sd_f0) {
+                    sd_rl.addEventListener('input', updateSimulationSec2);
+                    sd_f0.addEventListener('input', updateSimulationSec2);
+                }
+                updateSimulationSec2();
+            };
+            </script>
+        </div>
+
+        <!-- PAGE 21 CONTENT -->
+        <div id="page-21" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 21 頁 (Page 21)
+                </div>
+                <h1 class="main-title">Operational Bandwidth <span>of λg/4 Transformers</span></h1>
+                <p class="main-description">
+                    本頁深入剖析變換器分數頻寬（Fractional Bandwidth）的數學理論推導，揭示了負載阻抗比值（失配程度）對阻抗頻寬的物理壓迫規律。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 21 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-21" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Operational Bandwidth
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Fractional Bandwidth Formula:</strong>
+                        <p style="margin: 0;">
+                            The fractional bandwidth of a quarter-wavelength transformer can be derived under the small reflection approximation:
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-warning); font-size:0.95rem; font-family:var(--font-mono); font-weight:bold;">
+                                $$\frac{\Delta f}{f_0} = 2 - \frac{4}{\pi} \cos^{-1} \left( \frac{\Gamma_m}{\sqrt{1 - \Gamma_m^2}} \frac{2 \sqrt{Z_0 R_L}}{|R_L - Z_0|} \right)$$
+                            </span>
+                            Where $\Gamma_m$ is the maximum acceptable reflection coefficient (e.g., $0.316$ for $\text{RL} = 10\text{ dB}$).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>分數頻寬公式的極限邊界與工程意義</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        分數頻寬公式中的關鍵比值是 $\frac{2 \sqrt{Z_0 R_L}}{|R_L - Z_0|}$。這在物理上代表了**初始失配度**的倒數。
+                        我們來探討以下兩種極限情況的工程含義：
+                        <br><br>
+                        1. **當負載與主線極度接近時（$R_L \to Z_0$，低失配）**：
+                           此時分母 $|R_L - Z_0| \to 0$，導致括號內的反餘弦項參數 $\frac{2\sqrt{Z_0 R_L}}{|R_L - Z_0|} \to \infty$。
+                           這使得反餘弦函數 $\cos^{-1}(\text{X})$ 的參數遠遠大於 $1$。在複數域中，這代表反餘弦函數值趨近於 $0$（或為虛數，此時公式不再適用，代表**帶寬無限大**，即不需變換段就已經匹配）。
+                           * **工程洞察：** 當負載與主線阻抗相差很小時，四分之一波長變換器可以在極為寬廣的頻帶內（甚至是接近超寬頻 UWB）維持極低反射！
+                        <br><br>
+                        2. **當負載阻抗與主線極端偏離時（如 $R_L \to 300\,\Omega$，嚴重失配）**：
+                           此時分母 $|R_L - Z_0|$ 極大，使得比值 $\frac{2\sqrt{Z_0 R_L}}{|R_L - Z_0|}$ 變小。這使括號內的反餘弦參數變大，反餘弦值 $\cos^{-1}(\text{X})$ 變大，進而使公式中的項 $\frac{4}{\pi} \cos^{-1}(\text{X})$ 逼近 $2$。
+                           * **工程洞察：** 隨著失配度拉大，分數頻寬 $\frac{\Delta f}{f_0}$ 會被極度壓縮，最後萎縮成一條極窄的「針尖狀」頻譜。
+                           這告訴我們：**四分之一波長變換器只適合用於阻抗比值較小（失配度小）的實數匹配。** 如果阻抗相差極其懸殊，單節變換段的帶寬會變得極窄。此時工程師必須改用**多節階梯變換器（Multi-section Transformer）**，通過多階台階分攤阻抗突變，才能挽救系統頻寬！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 22 ~ 25 CONTENT -->
+        <div id="page-22" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 22 ~ 25 頁 (Page 22~25)
+                </div>
+                <h1 class="main-title">A Practical Design <span>Situation (EX 3.2)</span></h1>
+                <p class="main-description">
+                    本頁介紹了一個極具工程實務溫度的微帶線 $\lambda_g/4$ 阻抗匹配完整設計步驟（EX 3.2）。我們將帶領您一步步解鎖微帶線的物理寬度 $W$ 與物理長度 $L$。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 22 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-22" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        EX 3.2: Practical Design Steps
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Problem Definition:</strong>
+                        Match a load $R_L = 100\,\Omega$ to a $50\,\Omega$ microstrip feedline at $f_0 = 2.0\text{ GHz}$. 
+                        <br>
+                        Substrate parameters: $h = 1.6\text{ mm}$, relative permittivity $\epsilon_r = 4.0$.
+                        <br>
+                        $\implies Z_1 = \sqrt{50 \times 100} = 70.71\,\Omega$.
+                        Find the physical width $W$ and physical length $L$ of the matching microstrip section!
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                        <span>實務設計三大黃金步驟：從阻抗到實體 PCB 走線尺寸</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        為了將代數公式變為實體 PCB 線路板，工程師必須嚴格遵守以下三步法：
+                        <br><br>
+                        ### 步驟 1：計算微帶走線物理寬度 $W$
+                        我們需要設計特徵阻抗為 $Z_1 = 70.71\,\Omega$ 的微帶走線。
+                        已知相對介電常數 $\epsilon_r = 4.0$，板厚 $h = 1.6\text{ mm}$。
+                        因為 $Z_1 > 44 - 2\epsilon_r = 36\,\Omega$，適用**窄線合成經驗公式**。
+                        
+                        首先計算輔助參數 $A$：
+                        $$A = \frac{Z_1}{60} \sqrt{\frac{\epsilon_r + 1}{2}} + \frac{\epsilon_r - 1}{\epsilon_r + 1} \left( 0.23 + \frac{0.11}{\epsilon_r} \right)$$
+                        $$A = \frac{70.71}{60} \sqrt{2.5} + \frac{3}{5} \left( 0.23 + \frac{0.11}{4} \right) = 1.1785 \times 1.5811 + 0.6 \times (0.23 + 0.0275) \approx 1.8633 + 0.1545 = 2.0178$$
+                        
+                        接著計算寬高比 $W/h$：
+                        $$\frac{W}{h} = \frac{8 e^A}{e^{2A} - 2} = \frac{8 \times e^{2.0178}}{e^{4.0356} - 2} = \frac{8 \times 7.5218}{56.577 - 2} = \frac{60.1744}{54.577} \approx 1.1026$$
+                        
+                        得到微帶走線寬度為：
+                        $$W = 1.1026 \times h = 1.1026 \times 1.6\text{ mm} \approx 1.764\text{ mm}$$
+                        
+                        ---
+                        
+                        ### 步驟 2：求取有效介電常數 $\epsilon_{eff}$
+                        高頻電磁場並非完全限於介質板內部，部分邊緣場會外洩到板子上方的空氣中（$\epsilon_{air} = 1$）。
+                        因此，電磁波感受到的**有效介電常數 $\epsilon_{eff}$** 介於空氣與基板之間。
+                        代入微帶線分析公式：
+                        $$\epsilon_{eff} = \frac{\epsilon_r + 1}{2} + \frac{\epsilon_r - 1}{2} \left( 1 + 12 \frac{h}{W} \right)^{-0.5}$$
+                        $$\epsilon_{eff} = 2.5 + 1.5 \times \left( 1 + 12 \cdot \frac{1.6}{1.764} \right)^{-0.5} = 2.5 + 1.5 \times (1 + 10.884)^{-0.5} = 2.5 + 1.5 \times (11.884)^{-0.5} \approx 2.5 + \frac{1.5}{3.447} \approx 2.5 + 0.435 = 2.935$$
+                        
+                        ---
+                        
+                        ### 步驟 3：確定四分之一導波波長與物理長度 $L$
+                        在自由空間中，工作頻率 $f_0 = 2.0\text{ GHz}$ 的波長為：
+                        $$\lambda_0 = \frac{c}{f_0} = \frac{3 \times 10^8\text{ m/s}}{2 \times 10^9\text{ Hz}} = 0.15\text{ m} = 150\text{ mm}$$
+                        
+                        但在微帶線中，波速受到介質極化壓縮，導波波長縮短為：
+                        $$\lambda_g = \frac{\lambda_0}{\sqrt{\epsilon_{eff}}} = \frac{150\text{ mm}}{\sqrt{2.935}} \approx \frac{150\text{ mm}}{1.713} \approx 87.565\text{ mm}$$
+                        
+                        因此，四分之一波長變換段的實體物理長度為：
+                        $$L = \frac{\lambda_g}{4} = \frac{87.565\text{ mm}}{4} \approx 21.89\text{ mm}$$
+                        
+                        **工程總結：**
+                        在 $h=1.6\text{ mm}$, $\epsilon_r=4.0$ 的基板上，您只需在主線（$50\,\Omega$）與天線負載（$100\,\Omega$）之間，刻出一條**寬度 $W = 1.764\text{ mm}$、長度 $L = 21.89\text{ mm}$** 的銅泊走線，即可在 $2.0\text{ GHz}$ 處實現完美的零反射傳輸！這套代數推導與幾何合成，是每位高頻工程師必備的看家本領。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 2;
+        const DEFAULT_PAGE = 12;
+    </script>
+    <script src="resource/common_l3.js"></script>
+</body>
+</html>

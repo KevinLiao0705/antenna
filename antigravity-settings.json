@@ -1,0 +1,17 @@
+{
+  "id": "6f2fd5fd-aa88-4201-a39b-50547cd2abd3",
+  "name": "antenna",
+  "projectResources": {
+    "resources": [
+      {
+        "folderUri": "file:///d%3A/a1/antiGravity/antenna"
+      }
+    ]
+  },
+  "settings": {
+    "fileAccessPolicy": "AGENT_SETTING_POLICY_ASK",
+    "internetPolicy": "AGENT_SETTING_POLICY_ASK",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_OFF",
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_ALWAYS"
+  }
+}

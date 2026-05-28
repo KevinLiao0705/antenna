@@ -1,0 +1,17 @@
+# OS generated files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Backup files
+*.original_backup
+*.bak
+*.tmp
+*.temp
+
+# Local/User specific settings (we sync user settings via vscode-settings.json)
+# If local .vscode is used, ignore it to prevent conflict with other computers
+.vscode/
+
+# Logs
+*.log

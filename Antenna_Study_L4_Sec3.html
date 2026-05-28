@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friis 方程式與鏈路預算 (Lecture 4: Friis & Link Budget)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <span>天線輻射參數研讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 4: Radiation Parameters</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">64 / 64 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 36 ~ 39 CONTENT -->
+        <div id="page-36" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 36 ~ 39 頁 (Page 36~39)
+                </div>
+                <h1 class="main-title">Friis Transmission <span>& Mismatching</span></h1>
+                <p class="main-description">
+                    本節我們跨入電磁波空間傳報與接收鏈路的核心 —— **Friis 傳輸方程式 (Friis Transmission Formula)**。本頁剖析其物理本質與三大匹配損失。
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>極化失配因子 (PLF) 空間向量動態投影儀 (Polarization Loss Factor Vector Projector)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            調整發射與接收天線的極化模式，滑動<b>極化偏角 θ_pol</b>。左側將實時繪製 3D 空間中交變電場向量 $\vec{E}$ 及其在接收天線偏振基底上的幾何投影；右側即時展示嚴密的投影分解式與 PLF 分貝損耗！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 290px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    極化場型基底設定
+                                </div>
+                                
+                                <!-- Antenna Polarization Mode -->
+                                <div>
+                                    <label style="font-size: 0.68rem; color: var(--text-secondary); display:block; margin-bottom: 4px;">傳輸極化模式 (Polarization Basis):</label>
+                                    <select id="select-pol-type-36" style="width: 100%; background: #0f172a; color: white; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 5px; font-size: 0.72rem; cursor:pointer;">
+                                        <option value="lin2lin" selected>Linear to Linear (線極化對線極化)</option>
+                                        <option value="circ2lin">Circular to Linear (圓極化對線極化)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Polarization Angle Theta -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>偏振夾角 θ_pol:</span>
+                                        <span id="val-theta-36" style="color: var(--color-warning); font-weight:700;">30.0°</span>
+                                    </div>
+                                    <input type="range" id="slide-theta-36" min="0" max="90" step="5" value="30" style="width: 100%; margin-top: 4px; accent-color: var(--color-warning);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    3D 透視調整
+                                </div>
+
+                                <!-- Pitch -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>俯仰角 Pitch:</span>
+                                        <span id="val-pitch-36" style="color: var(--color-secondary); font-weight:800;">20°</span>
+                                    </div>
+                                    <input type="range" id="slide-pitch-36" min="-40" max="60" step="2" value="20" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+                            </div>
+
+                            <!-- Screen readouts & canvas -->
+                            <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; width: 100%;">
+                                <!-- Canvas Frame -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 290px; position:relative; overflow:hidden;">
+                                    <div id="badge-blocking-36" style="position:absolute; top:8px; right:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-danger); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-danger); background:rgba(239,68,68,0.1); display:none; animation: pulseL 1s infinite;">POLARIZATION BLOCKED</div>
+                                    <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">3D POLARIZATION VIEW</div>
+                                    <canvas id="canvas-pol-projection-36" width="310" height="270" style="max-height: 270px; max-width: 310px;"></canvas>
+                                </div>
+
+                                <!-- Math and physics contrast panel -->
+                                <div style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 15px; display:flex; flex-direction:column; justify-content:flex-start; overflow-y:auto; font-size:0.72rem;">
+                                    <div style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-warning); font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><i class="fa-solid fa-calculator"></i> 極化失配實時微積分求值</span>
+                                    </div>
+                                    
+                                    <div id="math-pol-steps" style="font-family: var(--font-inter); line-height: 1.65; color: var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                                        <!-- Dynamic Math -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-play"></i>
+                        <span>物理剖析：Friis 傳輸方程中各項損失的幾何幾率本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        Friis 傳輸方程式是射頻工程中無可動搖的黃金基石，它 quantitatively 描述了無線鏈路中發射機與接收機之間的能量關係。我們對其中的關鍵物理因子進行深度解讀：
+                        <br><br>
+                        * **自由空間路徑損耗 (Free Space Path Loss, FSPL)**：
+                          $$\text{FSPL} = \left( \frac{\lambda}{4\pi R} \right)^2$$
+                          許多初學者常犯一個嚴重概念錯誤，認為「自由空間路徑損耗」代表電磁波穿過真空時被真空「吸收」折損了。這是完全錯誤的！真空不消耗任何電磁能量。
+                          這個 $1/R^2$ 的折損本質上是**球面波三維幾何擴散的自然稀釋效應**（波面面積隨半徑的平方擴大，導致局部的能流密度被均勻稀釋）。而分子的 $\lambda^2$ 因子，則是由於接收天線的等效接收孔徑面積 $A_e = \frac{\lambda^2}{4\pi} G_r$ 本身與波長平方成正比，波長越短，接收孔徑物理尺寸越小，自然截獲的能量就越少。
+                        <br><br>
+                        * **極化損失因子 (Polarization Loss Factor, PLF)**：
+                          當發射天線為垂直極化，而接收天線為水平極化時，兩者偏振方向呈 $90^\circ$ 正交，此時 $\hat{\mathbf{\rho}}_t \cdot \hat{\mathbf{\rho}}_r = 0 \implies \text{PLF} = 0 \quad (-\infty\text{ dB})$！這意味著理論上接收端連 1 微瓦的能量也收不到，稱為**極化阻斷**。在實務設計中，偏振夾角 $\theta$ 產生的 PLF 折損為 $\cos^2\theta$。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 40 ~ 48 CONTENT & SIMULATOR CONSOLE -->
+        <div id="page-40" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-primary);"></i> 當前研讀章節：第 40 ~ 48 頁 (Page 40~48) - 雙向鏈路與級聯電平瀑布調試儀
+                </div>
+                <h1 class="main-title">Link Budget & <span>Receiver Cascade</span></h1>
+                <p class="main-description">
+                    本頁配備了最核心的**發射與接收雙向鏈路預算及接收機各級電平瀑布調試儀**。拖動滑桿，直觀解鎖射頻硬體架構調試！
+                </p>
+            </div>
+
+            <!-- Premium Visualizer Console -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>發射與接收雙向鏈路預算及接收機各級電平瀑布調試儀 (Link Budget & Receiver Cascade Visualizer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            調整發射功率、距離、天線增益與極化偏角，左側會渲染出 Friis 空間傳輸損耗曲線。同時，您可以動態微調右側接收機射頻前端（濾波器、LNA、混頻器、中頻放大器）的硬體級聯參數，動態觀察霓虹藍色功率瀑布圖的實時反饋與靈敏度邊界！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 310px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    天線與無線傳輸參數
+                                </div>
+                                
+                                <!-- TX Power P_TX -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>發射功率 PTX:</span>
+                                        <span id="val-ptx-l" style="color: var(--color-primary); font-weight:700;">+20.00 dBm</span>
+                                    </div>
+                                    <input type="range" id="slide-ptx-l" min="0" max="30" step="1" value="20" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- TX/RX Antenna Gain -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>天線增益 GTX / GRX:</span>
+                                        <span id="val-gtx-l" style="color: var(--color-primary); font-weight:700;">+6.0 dBi</span>
+                                    </div>
+                                    <input type="range" id="slide-gtx-l" min="0" max="25" step="1" value="6" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <!-- Path Distance d -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>傳輸距離 d (m):</span>
+                                        <span id="val-d-l" style="color: var(--color-secondary); font-weight:800;">100 m</span>
+                                    </div>
+                                    <input type="range" id="slide-d-l" min="10" max="500" step="10" value="100" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Polarization angle -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>極化失配夾角 θ_pol:</span>
+                                        <span id="val-theta-l" style="color: var(--color-warning); font-weight:700;">0.0°</span>
+                                    </div>
+                                    <input type="range" id="slide-theta-l" min="0" max="85" step="5" value="0" style="width: 100%; margin-top: 4px; accent-color: var(--color-warning);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    接收機射頻前端級聯調試
+                                </div>
+
+                                <!-- LNA Gain -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>LNA 增益 (dB):</span>
+                                        <span id="val-lna-l" style="color: var(--color-success); font-weight:800;">+15.0 dB</span>
+                                    </div>
+                                    <input type="range" id="slide-lna-l" min="0" max="30" step="1" value="15" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+
+                                <!-- IF Amp Gain -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>中頻 IF Amp 增益 (dB):</span>
+                                        <span id="val-if-l" style="color: var(--color-success); font-weight:800;">+20.0 dB</span>
+                                    </div>
+                                    <input type="range" id="slide-if-l" min="0" max="35" step="1" value="20" style="width: 100%; margin-top: 4px; accent-color: var(--color-success);">
+                                </div>
+                            </div>
+
+                            <!-- Screen Readouts & Twin Canvases -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex: 1;">
+                                    <!-- Left: Friis Path loss Canvas -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; min-height: 290px;">
+                                        <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-secondary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-secondary); background:rgba(177,99,255,0.15);">FRIIS SPACE LOSS CURVE</div>
+                                        <canvas id="canvas-friis-curve" width="280" height="280" style="max-height: 270px; max-width: 270px;"></canvas>
+                                    </div>
+
+                                    <!-- Right: Cascade Level Diagram (Waterfall) -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; min-height: 290px;">
+                                        <div id="demod-success-neon" style="position:absolute; top:8px; right:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-success); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-success); background:rgba(16,185,129,0.1); display:none; animation: pulseL 1s infinite;">DEMOD SUCCESS</div>
+                                        <div id="demod-failed-neon" style="position:absolute; top:8px; right:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-danger); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-danger); background:rgba(239,68,68,0.1); display:none;">SIGNAL LOST!</div>
+                                        <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.15);">RX CASCADE WATERFALL</div>
+                                        <canvas id="canvas-cascade-waterfall" width="280" height="280" style="max-height: 270px; max-width: 270px;"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic calculations step readout box -->
+                                <div id="math-cascade-readouts" style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 12px; font-family: var(--font-inter); font-size: 0.74rem; color: var(--text-secondary); line-height: 1.6;">
+                                    <!-- Dynamic calculations -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizer Script -->
+            <script>
+            function updateCascadeVisualizer() {
+                const p_tx = parseFloat(document.getElementById('slide-ptx-l').value);
+                const ant_g = parseFloat(document.getElementById('slide-gtx-l').value);
+                const d = parseFloat(document.getElementById('slide-d-l').value);
+                const th_pol = parseFloat(document.getElementById('slide-theta-l').value);
+                const lna_g = parseFloat(document.getElementById('slide-lna-l').value);
+                const if_g = parseFloat(document.getElementById('slide-if-l').value);
+                
+                document.getElementById('val-ptx-l').innerText = (p_tx >= 0 ? '+' : '') + p_tx.toFixed(2) + ' dBm';
+                document.getElementById('val-gtx-l').innerText = '+' + ant_g.toFixed(1) + ' dBi';
+                document.getElementById('val-d-l').innerText = d.toFixed(0) + ' m';
+                document.getElementById('val-theta-l').innerText = th_pol.toFixed(1) + '°';
+                document.getElementById('val-lna-l').innerText = '+' + lna_g.toFixed(1) + ' dB';
+                document.getElementById('val-if-l').innerText = '+' + if_g.toFixed(1) + ' dB';
+                
+                // 1. Calculate space loss under 2.4 GHz (2400 MHz)
+                // FSPL = 20 * log10(d) + 20 * log10(2400) - 27.55 = 20 * log10(d) + 40.05 (dB)
+                const fspl = 20 * Math.log10(d) + 40.048;
+                
+                // PLF loss = 20 * log10(cos(theta_pol))
+                const plf_lin = Math.cos(th_pol * Math.PI / 180);
+                const plf = th_pol === 90 ? -999.0 : 20 * Math.log10(plf_lin);
+                
+                // Receiver Incident Power at Antenna terminal
+                // P_RX = P_TX + G_TX + G_RX - FSPL - PLF
+                const p_rx = p_tx + ant_g + ant_g - fspl + (th_pol === 90 ? -99 : plf);
+                
+                // 2. Cascade hardware levels calculation
+                // Step 0: Antenna Terminal (P_RX)
+                const lev_ant = p_rx;
+                // Step 1: RF Filter (loss: -1.5 dB)
+                const lev_filter = lev_ant - 1.5;
+                // Step 2: LNA (Gain: lna_g)
+                const lev_lna = lev_filter + lna_g;
+                // Step 3: Mixer (loss: -6.0 dB)
+                const lev_mixer = lev_lna - 6.0;
+                // Step 4: IF Amplifier (Gain: if_g)
+                const lev_if = lev_mixer + if_g;
+                
+                const levels = [lev_ant, lev_filter, lev_lna, lev_mixer, lev_if];
+                
+                // Sensitivity threshold
+                const rx_sensitivity = -95.0; // dBm
+                const isSuccess = lev_if >= rx_sensitivity;
+                
+                const neonSuccess = document.getElementById('demod-success-neon');
+                const neonFailed = document.getElementById('demod-failed-neon');
+                if (isSuccess) {
+                    neonSuccess.style.display = 'block';
+                    neonFailed.style.display = 'none';
+                } else {
+                    neonSuccess.style.display = 'none';
+                    neonFailed.style.display = 'block';
+                }
+                
+                // Render output steps
+                const status_color = isSuccess ? 'var(--color-success)' : 'var(--color-danger)';
+                const status_title = isSuccess ? '🎉 接收解調成功！信號強度充足' : '❌ 信號丟失！功率低於解調靈敏度';
+                
+                const math_html = `
+                    <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid ${status_color}; padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:4px;">
+                        <span style="font-weight:bold; color:white; font-size:0.75rem;">${status_title}</span>
+                        <div>
+                            <strong>1. 空間傳輸折損 (Friis Space Transmission)：</strong>
+                            自由空間路徑損耗 $\\text{FSPL} = 20\\log_{10}(${d.toFixed(0)}\\text{ m}) + 40.05\\text{ dB} = \\mathbf{${fspl.toFixed(2)}\\text{ dB}}$。
+                            極化失配折損 $\\text{PLF} = \\mathbf{${Math.abs(plf).toFixed(2)}\\text{ dB}}$。
+                            接收天線端入射功率 $P_{RX,ant} = \\mathbf{${p_rx.toFixed(2)}\\text{ dBm}}$。
+                        </div>
+                        <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                            <strong>2. 接收機射頻前端級聯功率電平 (dBm)：</strong>
+                            * 濾波器輸出：$${lev_filter.toFixed(2)}\\text{ dBm}$ (插損: $-1.5\\text{ dB}$)。
+                            * LNA 輸出：$${lev_lna.toFixed(2)}\\text{ dBm}$ (增益: $+${lna_g.toFixed(1)}\\text{ dB}$)。
+                            * 混頻器輸出：$${lev_mixer.toFixed(2)}\\text{ dBm}$ (插損: $-6.0\\text{ dB}$)。
+                            * 中頻 IF 輸出：$\\mathbf{${lev_if.toFixed(2)}\\text{ dBm}}$ (增益: $+${if_g.toFixed(1)}\\text{ dB}$)。
+                            中頻輸出電平超限度靈敏度裕度：$\\Delta P = \\mathbf{${(lev_if - rx_sensitivity).toFixed(2)}\\text{ dB}}$。
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('math-cascade-readouts').innerHTML = math_html;
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise([document.getElementById('math-cascade-readouts')]);
+                }
+                
+                // Draw Canvas 1: Friis Curve
+                drawFriisCurve(p_tx, ant_g, fspl, p_rx, d);
+                
+                // Draw Canvas 2: Cascade Waterfall
+                drawCascadeWaterfall(levels, rx_sensitivity);
+            }
+
+            function drawFriisCurve(p_tx, ant_g, cur_fspl, cur_p_rx, cur_d) {
+                const canvas = document.getElementById('canvas-friis-curve');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const pad = 35;
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                // Draw grid lines
+                ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+                ctx.lineWidth = 0.8;
+                
+                // Vertical divisions (distance axis: 10m to 500m)
+                // Let's use linear mapping for plotting simplicity
+                for (let i = 1; i <= 5; i++) {
+                    const gx = pad + (i / 5) * (w - 2 * pad);
+                    ctx.beginPath(); ctx.moveTo(gx, pad); ctx.lineTo(gx, h - pad); ctx.stroke();
+                }
+                // Horizontal divisions (Power axis: +20dBm to -120dBm)
+                for (let i = 0; i <= 5; i++) {
+                    const gy = pad + (i / 5) * (h - 2 * pad);
+                    ctx.beginPath(); ctx.moveTo(pad, gy); ctx.lineTo(w - pad, gy); ctx.stroke();
+                }
+                
+                // Draw Axis
+                ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+                ctx.beginPath();
+                ctx.moveTo(pad, h - pad); ctx.lineTo(w - pad, h - pad);
+                ctx.moveTo(pad, pad); ctx.lineTo(pad, h - pad);
+                ctx.stroke();
+                
+                ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                ctx.font = '7px monospace';
+                ctx.fillText('10m', pad, h - pad + 10);
+                ctx.fillText('500m', w - pad - 15, h - pad + 10);
+                ctx.fillText('+20', pad - 20, pad + 3);
+                ctx.fillText('-120', pad - 20, h - pad + 3);
+                
+                // Plot curve
+                function toPixel(d_val, pr_val) {
+                    const x = pad + ((d_val - 10) / (500 - 10)) * (w - 2 * pad);
+                    // Map power from +20 to -120 dBm
+                    const y = pad + ((20.0 - pr_val) / (20.0 - (-120.0))) * (h - 2 * pad);
+                    return { x, y };
+                }
+                
+                ctx.strokeStyle = 'rgba(177, 99, 255, 0.75)'; // Purple curve
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                
+                const steps = 50;
+                for (let i = 0; i <= steps; i++) {
+                    const td = 10 + (i / steps) * (500 - 10);
+                    const t_fspl = 20 * Math.log10(td) + 40.048;
+                    const tpr = p_tx + ant_g + ant_g - t_fspl;
+                    
+                    const p = toPixel(td, tpr);
+                    if (i === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                }
+                ctx.stroke();
+                
+                // Draw current node
+                const cur_pt = toPixel(cur_d, cur_p_rx);
+                ctx.fillStyle = 'var(--color-primary)';
+                ctx.beginPath();
+                ctx.arc(cur_pt.x, cur_pt.y, 5, 0, 2*Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 7.5px Inter';
+                ctx.fillText('Pr = ' + cur_p_rx.toFixed(1) + ' dBm', cur_pt.x + 8, cur_pt.y - 4);
+            }
+
+            function drawCascadeWaterfall(levels, sens) {
+                const canvas = document.getElementById('canvas-cascade-waterfall');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const pad = 35;
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                // Grid background
+                ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+                ctx.lineWidth = 0.8;
+                for (let i = 0; i <= 5; i++) {
+                    const gy = pad + (i / 5) * (h - 2 * pad);
+                    ctx.beginPath(); ctx.moveTo(pad, gy); ctx.lineTo(w - pad, gy); ctx.stroke();
+                }
+                
+                // Draw sensitivity threshold dashed line
+                const sens_y = pad + ((20.0 - sens) / (20.0 - (-120.0))) * (h - 2 * pad);
+                ctx.strokeStyle = 'rgba(239, 68, 68, 0.45)'; // Red dashed
+                ctx.lineWidth = 1.2;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath(); ctx.moveTo(pad, sens_y); ctx.lineTo(w - pad, sens_y); ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = 'rgba(239, 68, 68, 0.7)';
+                ctx.font = '6.5px monospace';
+                ctx.fillText('Sens Limit (-95 dBm)', w - pad - 80, sens_y - 4);
+                
+                // Axis
+                ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+                ctx.beginPath();
+                ctx.moveTo(pad, h - pad); ctx.lineTo(w - pad, h - pad);
+                ctx.moveTo(pad, pad); ctx.lineTo(pad, h - pad);
+                ctx.stroke();
+                
+                ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                ctx.font = '7px monospace';
+                ctx.fillText('Ant', pad + 5, h - pad + 10);
+                ctx.fillText('Filt', pad + 38, h - pad + 10);
+                ctx.fillText('LNA', pad + 78, h - pad + 10);
+                ctx.fillText('Mix', pad + 115, h - pad + 10);
+                ctx.fillText('IF', pad + 155, h - pad + 10);
+                ctx.fillText('+20', pad - 20, pad + 3);
+                ctx.fillText('-120', pad - 20, h - pad + 3);
+                // Draw cascade steps
+                function toPixelY(pr_val) {
+                    // Clamp to -120 to +20
+                    let clamped = Math.max(-120.0, Math.min(20.0, pr_val));
+                    return pad + ((20.0 - clamped) / (20.0 - (-120.0))) * (h - 2 * pad);
+                }
+                
+                const colWidth = (w - 2 * pad) / 5;
+                ctx.strokeStyle = 'var(--color-primary)'; // Neon blue line
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                
+                const step_pts = [];
+                for (let i = 0; i < 5; i++) {
+                    const px1 = pad + i * colWidth + 5;
+                    const px2 = pad + (i + 1) * colWidth - 5;
+                    const py = toPixelY(levels[i]);
+                    
+                    step_pts.push({ x1: px1, x2: px2, y: py, val: levels[i] });
+                    
+                    if (i === 0) ctx.moveTo(px1, py);
+                    else ctx.lineTo(px1, py);
+                    ctx.lineTo(px2, py);
+                }
+                ctx.stroke();
+                
+                // Draw vertical step connector lines
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.25)';
+                ctx.lineWidth = 1.0;
+                for (let i = 0; i < 4; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(step_pts[i].x2, step_pts[i].y);
+                    ctx.lineTo(step_pts[i+1].x1, step_pts[i+1].y);
+                    ctx.stroke();
+                }
+                
+                // Draw Glowing Dots on levels
+                step_pts.forEach((pt, index) => {
+                    const dotColor = pt.val >= sens ? 'var(--color-success)' : 'var(--color-danger)';
+                    ctx.fillStyle = dotColor;
+                    ctx.beginPath();
+                    ctx.arc((pt.x1 + pt.x2)/2, pt.y, 4, 0, 2*Math.PI);
+                    ctx.fill();
+                    
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '6px monospace';
+                    ctx.fillText(pt.val.toFixed(0), (pt.x1 + pt.x2)/2 - 5, pt.y - 7);
+                });
+            }
+
+            // Register page visualizer initialization
+            window["initPageL4_40"] = function() {
+                const elements = [
+                    'slide-ptx-l', 'slide-gtx-l', 'slide-d-l', 'slide-theta-l', 'slide-lna-l', 'slide-if-l'
+                ];
+                elements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', updateCascadeVisualizer);
+                    }
+                });
+                updateCascadeVisualizer();
+            };
+
+            // --- PAGE 36: PLF SPACE VECTOR PROJECTOR ---
+            let animId36 = null;
+
+            function initPageL4_36() {
+                const canvas = document.getElementById('canvas-pol-projection-36');
+                if (!canvas) return;
+
+                const selectPol = document.getElementById('select-pol-type-36');
+                const slideTheta = document.getElementById('slide-theta-36');
+                const slidePitch = document.getElementById('slide-pitch-36');
+
+                selectPol.onchange = update36;
+                slideTheta.oninput = update36;
+                slidePitch.oninput = update36;
+
+                update36();
+
+                if (animId36) cancelAnimationFrame(animId36);
+                
+                function loop() {
+                    const pageCard = document.getElementById('page-36');
+                    if (pageCard && pageCard.classList.contains('active')) {
+                        drawPolProjection(canvas);
+                        animId36 = requestAnimationFrame(loop);
+                    }
+                }
+                loop();
+
+                function update36() {
+                    const polType = selectPol.value;
+                    const theta = parseFloat(slideTheta.value);
+                    
+                    document.getElementById('val-theta-36').innerText = theta.toFixed(1) + '°';
+                    document.getElementById('val-pitch-36').innerText = parseFloat(slidePitch.value) + '°';
+
+                    let plf_lin = 1.0;
+                    let plf_db = 0.0;
+                    let blockingBadge = document.getElementById('badge-blocking-36');
+                    
+                    if (theta === 90 && polType === 'lin2lin') {
+                        if (blockingBadge) blockingBadge.style.display = 'block';
+                    } else {
+                        if (blockingBadge) blockingBadge.style.display = 'none';
+                    }
+
+                    let mathHtml = "";
+                    if (polType === 'lin2lin') {
+                        plf_lin = Math.cos(theta * Math.PI / 180);
+                        const plf_pwr = plf_lin * plf_lin;
+                        plf_db = theta === 90 ? -999.0 : 10 * Math.log10(plf_pwr);
+
+                        mathHtml = `
+                            <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid var(--color-warning); padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                                <strong style="color:white; font-size:0.74rem;">線極化對線極化 (Linear to Linear):</strong>
+                                <div>
+                                    • 發射天線極化方向：垂直偏振 $\\hat{\\mathbf{\\rho}}_t = \\hat{\\mathbf{z}}$<br>
+                                    • 接收天線偏振夾角：$\\theta = ${theta.toFixed(0)}^\\circ$<br>
+                                    • 接收偏振單位向量：$\\hat{\\mathbf{\\rho}}_r = \\sin\\theta \\hat{\\mathbf{y}} + \\cos\\theta \\hat{\\mathbf{z}}$
+                                </div>
+                                <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                                    <strong>極化損失因子 (PLF) 計算：</strong>
+                                    $$\\text{PLF} = |\\hat{\\mathbf{\\rho}}_t \\cdot \\hat{\\mathbf{\\rho}}_r|^2 = \\cos^2(\\theta)$$
+                                    $$\\text{PLF} = \\cos^2(${theta.toFixed(0)}^\\circ) = \\mathbf{${plf_pwr.toFixed(4)}}$$
+                                    對數衰減：$\\text{PLF}_{dB} = \\mathbf{${theta === 90 ? '-\\infty' : plf_db.toFixed(2)}\\text{ dB}}$。
+                                </div>
+                                <span style="font-size:0.65rem; color:var(--text-secondary);">※ 當夾角為 $90^\\circ$ 時，PLF 為 0，信號被完全屏蔽阻斷！</span>
+                            </div>
+                        `;
+                    } else {
+                        const plf_pwr = 0.5;
+                        const plf_db = -3.01;
+
+                        mathHtml = `
+                            <div style="background: rgba(0, 242, 254, 0.01); border-left:3px solid var(--color-primary); padding:8px; border-radius:4px; font-size:0.71rem; display:flex; flex-direction:column; gap:5px;">
+                                <strong style="color:white; font-size:0.74rem;">圓極化對線極化 (Circular to Linear):</strong>
+                                <div>
+                                    • 發射端：右圓極化 (RHCP) $\\hat{\\mathbf{\\rho}}_t = \\frac{1}{\\sqrt{2}}(\\hat{\\mathbf{y}} - i \\hat{\\mathbf{z}})$<br>
+                                    • 接收端：線極化天線，旋夾角 $\\theta = ${theta.toFixed(0)}^\\circ$<br>
+                                    • 接收偏振：$\\hat{\\mathbf{\\rho}}_r = \\sin\\theta \\hat{\\mathbf{y}} + \\cos\\theta \\hat{\\mathbf{z}}$
+                                </div>
+                                <div style="border-top:1px dashed rgba(255,255,255,0.06); padding-top:4px;">
+                                    <strong>極化損失因子 (PLF) 計算：</strong>
+                                    $$\\text{PLF} = |\\hat{\\mathbf{\\rho}}_t \\cdot \\hat{\\mathbf{\\rho}}_r|^2 = \\left| \\frac{\\sin\\theta - i\\cos\\theta}{\\sqrt{2}} \\right|^2 = \\mathbf{0.50}$$
+                                    對數衰減：$\\text{PLF}_{dB} = \\mathbf{-3.01\\text{ dB}} \\quad (\\text{恆定})$。
+                                </div>
+                                <span style="font-size:0.65rem; color:var(--color-primary); font-weight:600;">※ 線極化天線不論如何旋轉，均只能攔截圓極化旋轉向量的一半能量，PLF 恆定為 -3 dB！</span>
+                            </div>
+                        `;
+                    }
+
+                    document.getElementById('math-pol-steps').innerHTML = mathHtml;
+                    if (window.MathJax && window.MathJax.typesetPromise) {
+                        window.MathJax.typesetPromise([document.getElementById('math-pol-steps')]);
+                    }
+                }
+            }
+
+            function drawPolProjection(canvas) {
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const selectPol = document.getElementById('select-pol-type-36');
+                const slideTheta = document.getElementById('slide-theta-36');
+                const slidePitch = document.getElementById('slide-pitch-36');
+                if(!selectPol || !slideTheta || !slidePitch) return;
+
+                const polType = selectPol.value;
+                const theta_deg = parseFloat(slideTheta.value);
+                const pitch_deg = parseFloat(slidePitch.value);
+
+                const cx = w / 2;
+                const cy = h / 2;
+                const r_max = 75;
+
+                const rad_p = pitch_deg * Math.PI / 180;
+                function project(x, y, z) {
+                    const y1 = y * Math.cos(rad_p) - z * Math.sin(rad_p);
+                    const z1 = y * Math.sin(rad_p) + z * Math.cos(rad_p);
+                    return {
+                        x: cx + x,
+                        y: cy - y1,
+                        depth: z1
+                    };
+                }
+
+                const t = Date.now() / 250;
+
+                ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                for (let a = 0; a <= 360; a += 10) {
+                    const rad = a * Math.PI / 180;
+                    const p = project(0, r_max * Math.cos(rad), r_max * Math.sin(rad));
+                    if (a === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                }
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+                ctx.lineWidth = 1.0;
+                
+                const p_x1 = project(-100, 0, 0);
+                const p_x2 = project(100, 0, 0);
+                ctx.beginPath(); ctx.moveTo(p_x1.x, p_x1.y); ctx.lineTo(p_x2.x, p_x2.y); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                ctx.font = '6px monospace';
+                ctx.fillText('X (Propagation)', p_x2.x + 4, p_x2.y + 2);
+
+                const p_y1 = project(0, -90, 0);
+                const p_y2 = project(0, 90, 0);
+                ctx.beginPath(); ctx.moveTo(p_y1.x, p_y1.y); ctx.lineTo(p_y2.x, p_y2.y); ctx.stroke();
+                ctx.fillText('Y (H-Pol)', p_y2.x + 3, p_y2.y + 2);
+
+                const p_z1 = project(0, 0, -90);
+                const p_z2 = project(0, 0, 90);
+                ctx.beginPath(); ctx.moveTo(p_z1.x, p_z1.y); ctx.lineTo(p_z2.x, p_z2.y); ctx.stroke();
+                ctx.fillText('Z (V-Pol)', p_z2.x + 3, p_z2.y - 3);
+
+                const txX = -35;
+                const p_tx_origin = project(txX, 0, 0);
+                let ey = 0;
+                let ez = 0;
+
+                if (polType === 'lin2lin') {
+                    ez = r_max * 0.85 * Math.sin(t);
+                    ey = 0;
+                } else {
+                    ey = r_max * 0.85 * Math.cos(t);
+                    ez = r_max * 0.85 * Math.sin(t);
+                }
+
+                const p_e_tx = project(txX, ey, ez);
+
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 3;
+                const p_tx_top = project(txX, 0, 40);
+                const p_tx_bot = project(txX, 0, -40);
+                ctx.beginPath(); ctx.moveTo(p_tx_top.x, p_tx_top.y); ctx.lineTo(p_tx_bot.x, p_tx_bot.y); ctx.stroke();
+
+                ctx.strokeStyle = 'var(--color-primary)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(p_tx_origin.x, p_tx_origin.y);
+                ctx.lineTo(p_e_tx.x, p_e_tx.y);
+                ctx.stroke();
+
+                drawArrowhead(ctx, p_tx_origin.x, p_tx_origin.y, p_e_tx.x, p_e_tx.y, 'var(--color-primary)');
+
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                const steps = 30;
+                for (let i = 0; i <= steps; i++) {
+                    const wx = txX + (i / steps) * (45 - txX);
+                    const phase = t - (i / steps) * Math.PI * 2.5;
+                    let wy = 0;
+                    let wz = 0;
+                    if (polType === 'lin2lin') {
+                        wz = r_max * 0.55 * Math.sin(phase);
+                    } else {
+                        wy = r_max * 0.55 * Math.cos(phase);
+                        wz = r_max * 0.55 * Math.sin(phase);
+                    }
+                    const wp = project(wx, wy, wz);
+                    if (i === 0) ctx.moveTo(wp.x, wp.y);
+                    else ctx.lineTo(wp.x, wp.y);
+                }
+                ctx.strokeStyle = polType === 'lin2lin' ? 'rgba(0, 242, 254, 0.25)' : 'rgba(177, 99, 255, 0.3)';
+                ctx.stroke();
+
+                const rxX = 45;
+                const theta_rad = theta_deg * Math.PI / 180;
+                
+                const rx_top = project(rxX, 42 * Math.sin(theta_rad), 42 * Math.cos(theta_rad));
+                const rx_bot = project(rxX, -42 * Math.sin(theta_rad), -42 * Math.cos(theta_rad));
+                const p_rx_origin = project(rxX, 0, 0);
+
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(rx_top.x, rx_top.y);
+                ctx.lineTo(rx_bot.x, rx_bot.y);
+                ctx.stroke();
+
+                const rx_pol_arrow = project(rxX, r_max * 0.85 * Math.sin(theta_rad), r_max * 0.85 * Math.cos(theta_rad));
+                ctx.strokeStyle = 'rgba(0, 245, 160, 0.6)';
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([2, 2]);
+                ctx.beginPath(); ctx.moveTo(p_rx_origin.x, p_rx_origin.y); ctx.lineTo(rx_pol_arrow.x, rx_pol_arrow.y); ctx.stroke();
+                ctx.setLineDash([]);
+                drawArrowhead(ctx, p_rx_origin.x, p_rx_origin.y, rx_pol_arrow.x, rx_pol_arrow.y, 'rgba(0, 245, 160, 0.6)');
+
+                let rx_ey = 0;
+                let rx_ez = 0;
+                const rx_phase = t - Math.PI * 2.5;
+
+                if (polType === 'lin2lin') {
+                    rx_ez = r_max * 0.85 * Math.sin(rx_phase);
+                    rx_ey = 0;
+                } else {
+                    rx_ey = r_max * 0.85 * Math.cos(rx_phase);
+                    rx_ez = r_max * 0.85 * Math.sin(rx_phase);
+                }
+                const p_e_rx = project(rxX, rx_ey, rx_ez);
+
+                ctx.strokeStyle = 'var(--color-primary)';
+                ctx.lineWidth = 2.0;
+                ctx.beginPath();
+                ctx.moveTo(p_rx_origin.x, p_rx_origin.y);
+                ctx.lineTo(p_e_rx.x, p_e_rx.y);
+                ctx.stroke();
+                drawArrowhead(ctx, p_rx_origin.x, p_rx_origin.y, p_e_rx.x, p_e_rx.y, 'var(--color-primary)');
+
+                const dot = rx_ey * Math.sin(theta_rad) + rx_ez * Math.cos(theta_rad);
+                const proj_y = dot * Math.sin(theta_rad);
+                const proj_z = dot * Math.cos(theta_rad);
+                const p_e_proj = project(rxX, proj_y, proj_z);
+
+                ctx.strokeStyle = 'var(--color-warning)';
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                ctx.moveTo(p_rx_origin.x, p_rx_origin.y);
+                ctx.lineTo(p_e_proj.x, p_e_proj.y);
+                ctx.stroke();
+                drawArrowhead(ctx, p_rx_origin.x, p_rx_origin.y, p_e_proj.x, p_e_proj.y, 'var(--color-warning)');
+
+                ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                ctx.lineWidth = 0.8;
+                ctx.setLineDash([2, 2]);
+                ctx.beginPath();
+                ctx.moveTo(p_e_rx.x, p_e_rx.y);
+                ctx.lineTo(p_e_proj.x, p_e_proj.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            function drawArrowhead(ctx, fromx, fromy, tox, toy, color) {
+                const angle = Math.atan2(toy - fromy, tox - fromx);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(tox, toy);
+                ctx.lineTo(tox - 7 * Math.cos(angle - Math.PI/7), toy - 7 * Math.sin(angle - Math.PI/7));
+                ctx.lineTo(tox - 7 * Math.cos(angle + Math.PI/7), toy - 7 * Math.sin(angle + Math.PI/7));
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            window.initPageL4_36 = initPageL4_36;
+            </script>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 3;
+        const DEFAULT_PAGE = 40;
+    </script>
+    <script src="resource/common_l4.js"></script>
+</body>
+</html>

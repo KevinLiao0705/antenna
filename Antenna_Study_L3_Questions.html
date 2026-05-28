@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《天線 Lecture 3: Impedance Matching Networks》精選練習題解題手冊</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax for rendering equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #070913;
+            --panel-bg: rgba(13, 17, 34, 0.75);
+            --border-glow: rgba(0, 242, 254, 0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --neon-blue: #00f2fe;
+            --neon-cyan: #4facfe;
+            --neon-purple: #b163ff;
+            --neon-green: #00f5a0;
+            --neon-orange: #ff9f43;
+            --neon-red: #ff4757;
+            --card-radius: 16px;
+            --font-main: 'Outfit', 'Noto Sans TC', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 8% 15%, rgba(0, 242, 254, 0.04) 0px, transparent 55%),
+                radial-gradient(at 92% 85%, rgba(177, 99, 255, 0.04) 0px, transparent 55%);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            padding: 3rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Header UI */
+        header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 1.8rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(0, 242, 254, 0.07);
+            padding: 0.55rem 1.3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 242, 254, 0.18);
+            backdrop-filter: blur(12px);
+        }
+
+        .back-link:hover {
+            background: rgba(0, 242, 254, 0.15);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .back-link i {
+            margin-right: 0.5rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.8px;
+            text-shadow: 0 0 45px rgba(0, 242, 254, 0.08);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            font-weight: 300;
+            max-width: 750px;
+            margin: 0 auto 2.2rem;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 1.8rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            padding: 0.55rem 1.1rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.12), rgba(177, 99, 255, 0.12));
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.2);
+        }
+
+        .search-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .search-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.22);
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            padding: 0.75rem 1.2rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .stats-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+        }
+
+        .stats-counter {
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+
+        /* Question Cards Layout */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .question-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 1.8rem;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.28);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 242, 254, 0.32);
+            box-shadow: 0 12px 40px 0 rgba(0, 242, 254, 0.09);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+            padding-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            font-family: var(--font-mono);
+        }
+
+        .badge-sec1 { background: rgba(0, 242, 254, 0.1); color: var(--neon-blue); border: 1px solid rgba(0, 242, 254, 0.2); }
+        .badge-sec2 { background: rgba(177, 99, 255, 0.1); color: var(--neon-purple); border: 1px solid rgba(177, 99, 255, 0.2); }
+        .badge-sec3 { background: rgba(0, 245, 160, 0.1); color: var(--neon-green); border: 1px solid rgba(0, 245, 160, 0.2); }
+        .badge-sec4 { background: rgba(255, 159, 67, 0.1); color: var(--neon-orange); border: 1px solid rgba(255, 159, 67, 0.2); }
+        .badge-sec5 { background: rgba(255, 71, 87, 0.1); color: var(--neon-red); border: 1px solid rgba(255, 71, 87, 0.2); }
+        .badge-sec6 { background: rgba(14, 165, 233, 0.1); color: var(--neon-cyan); border: 1px solid rgba(14, 165, 233, 0.2); }
+        .badge-sec7 { background: #1e293b; color: #cbd5e1; border: 1px solid #475569; }
+
+        .question-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .question-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+
+        .question-title-en {
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            color: var(--neon-blue);
+            opacity: 0.85;
+        }
+
+        .question-desc {
+            color: var(--text-primary);
+            font-size: 0.98rem;
+            margin-bottom: 1.2rem;
+            background: rgba(255,255,255,0.01);
+            border-radius: 8px;
+            padding: 10px 14px;
+            border-left: 3px solid rgba(255,255,255,0.05);
+        }
+
+        /* Toggle Button styling */
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(177, 99, 255, 0.08));
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, rgba(177, 99, 255, 0.15), rgba(0, 242, 254, 0.15));
+            border-color: var(--neon-purple);
+            color: #ffffff;
+        }
+
+        /* Solution Box (Smooth Slide Accordion) */
+        .solution-container {
+            max-height: 0px;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .solution-inner {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--neon-green);
+        }
+
+        .sol-header {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sol-body {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .sol-body p {
+            margin-bottom: 0.8rem;
+        }
+
+        .sol-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sol-body ul, .sol-body ol {
+            margin-left: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .sol-body li {
+            margin-bottom: 0.4rem;
+        }
+
+        .formula-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 10px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(13, 17, 34, 0.8);
+            border: 1px solid var(--border-glow);
+            color: var(--neon-blue);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .highlight-text {
+            color: #ffffff;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <a href="Antenna_Study_L3.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>返回 Lecture 3 阻抗匹配系統</span>
+            </a>
+            <h1>Lecture 3 阻抗匹配網路</h1>
+            <div class="subtitle">阻抗匹配高頻推導精選大題 (題組 1 - 100) — 電子工程學術級深度解析手冊</div>
+        </header>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="filter-section">
+                <button class="filter-btn active" onclick="filterSection('all', this)">全部題組</button>
+                <button class="filter-btn" onclick="filterSection('sec1', this)">3.1 匹配目的與功率流</button>
+                <button class="filter-btn" onclick="filterSection('sec2', this)">3.2 四分之一波長變換段</button>
+                <button class="filter-btn" onclick="filterSection('sec3', this)">3.3/3.4 複數旋轉與圓圖本質</button>
+                <button class="filter-btn" onclick="filterSection('sec4', this)">3.5 L型集中匹配與寄生</button>
+                <button class="filter-btn" onclick="filterSection('sec5', this)">3.6 單枝節分佈參數匹配</button>
+                <button class="filter-btn" onclick="filterSection('sec6', this)">3.7 雙枝節幾何與匹配禁區</button>
+                <button class="filter-btn" onclick="filterSection('sec7', this)">3.8 Q值頻寬與Bode-Fano極限</button>
+            </div>
+            
+            <div class="search-actions">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" class="search-input" placeholder="搜尋練習題...輸入關鍵字如：共軛匹配、變換器、自共振、雙枝節、Bode-Fano、禁區..." oninput="handleSearch()">
+                </div>
+                <div class="action-btns">
+                    <button class="action-btn" onclick="toggleAllSolutions(true)">
+                        <i class="fa-regular fa-eye"></i> 展開所有解析
+                    </button>
+                    <button class="action-btn" onclick="toggleAllSolutions(false)">
+                        <i class="fa-regular fa-eye-slash"></i> 摺疊所有解析
+                    </button>
+                </div>
+            </div>
+            
+            <div class="stats-panel">
+                <div id="filter-status">目前篩選：全部題組</div>
+                <div>已查找到 <span class="stats-counter" id="showing-count">15</span> / 15 道核心綜合題組</div>
+            </div>
+        </section>
+
+        <!-- Questions List Container -->
+        <main class="questions-list" id="questions-container">
+            
+            <!-- QUESTION 1 -->
+            <div class="question-card" data-section="sec1" data-num="1">
+                <div class="card-header">
+                    <span class="badge badge-sec1">題組 01-06</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">共軛匹配定理的代數證明與電阻抗波動危害</h3>
+                        <span class="question-title-en">Conjugate Matching Theorem & Electromagnetic Wave reflection Hazards</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        設源阻抗為 $Z_G = R_G + jX_G$，負載阻抗為 $Z_L = R_L + jX_L$。請在代數上完美證明使負載獲得最大有功功率的條件為 $Z_L = Z_G^*$ (共軛匹配)。並物理剖析反射波對前級功率放大器（PA）造成的物理危害（包括介質電壓擊穿與頻率拉偏現象）。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(1)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-1">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 共軛匹配最大有功功率代數推導：</strong></p>
+                                <p>電源電壓設為 $V_S$。電路中流經負載的電流模長為：</p>
+                                <div class="formula-box">
+                                    $$|I| = \frac{|V_S|}{|Z_G + Z_L|} = \frac{|V_S|}{\sqrt{(R_G + R_L)^2 + (X_G + X_L)^2}}$$
+                                </div>
+                                <p>負載獲得的實功率（有功功率）為：</p>
+                                <div class="formula-box">
+                                    $$P_L = \frac{1}{2} |I|^2 R_L = \frac{1}{2} \frac{|V_S|^2 R_L}{(R_G + R_L)^2 + (X_G + X_L)^2}$$
+                                </div>
+                                <p>要使 $P_L$ 最大，我們可以分兩步對阻抗的虛部和實部進行極值求解：</p>
+                                <ul>
+                                    <li><strong>第一步：求解虛部 $X_L$。</strong> 觀察分母，顯然當 $(X_G + X_L)^2 = 0$ 時，分母最小，有功功率最大。因此要求：
+                                    <div class="highlight-text">$$X_L = -X_G$$</div>此時有功功率退化為：$$P_L = \frac{1}{2} \frac{|V_S|^2 R_L}{(R_G + R_L)^2}$$</li>
+                                    <li><strong>第二步：求解實部 $R_L$。</strong> 將 $P_L$ 對 $R_L$ 進行求導，尋找極值點：
+                                    $$\frac{dP_L}{dR_L} = \frac{1}{2} |V_S|^2 \frac{(R_G + R_L)^2 - R_L \cdot 2(R_G + R_L)}{(R_G + R_L)^4} = 0$$
+                                    化簡分子可得：
+                                    $$(R_G + R_L) - 2R_L = 0 \implies \mathbf{R_L = R_G}$$</li>
+                                </ul>
+                                <p>綜合上述兩步，負載獲得最大有功功率的條件為 $R_L = R_G$ 且 $X_L = -X_G$，即：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{Z_L = Z_G^*}$$
+                                </div>
+                                <p>此時獲得的最大有功功率（可用功率，Available Power）為：$$P_{max} = \frac{|V_S|^2}{8 R_G}$$</p>
+                                
+                                <p><strong>2. 反射波對前級 PA 的物理危害剖析：</strong></p>
+                                <ul>
+                                    <li><span class="highlight-text">電壓過應力與介質擊穿 (Voltage Over-stress & Breakdown)</span>：當負載失配時，射頻源產生的前向波與反射波在傳輸線上疊加，會產生駐波現象。在駐波波腹（Voltage Maxima）位置，電壓最大值高達 $V_{max} = V^+ (1 + |\Gamma|)$。如果 $|\Gamma| \to 1$，電壓會翻倍，這會產生極高的局域電場，直接導致微帶線基板介質被強電場擊穿（Breakdown），或者燒毀前級功率放大器的 LDMOS 漏極。</li>
+                                    <li><span class="highlight-text">頻率拉偏效應 (Frequency Pulling)</span>：反射波的能量沿著傳輸線返回前級的壓控振盪器（VCO）或放大器。反射訊號的相量會擾亂振盪迴路的相位條件，導致發射中心頻率發生非線性漂移，稱為振盪器的「拉偏效應」，破壞通信系統的頻譜純度。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 2 -->
+            <div class="question-card" data-section="sec2" data-num="2">
+                <div class="card-header">
+                    <span class="badge badge-sec2">題組 07-12</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">1/4 波長變換段波動干涉幾何級數之完整推導</h3>
+                        <span class="question-title-en">Wave Interference & Infinite Reflection Geometric Series for λ/4 Transformer</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        在傳輸線特徵阻抗為 $Z_0$、實數負載為 $R_L$ 的系統中，接入特徵阻抗為 $Z_1$、電氣長度為 $\theta = \beta l$ 的單節變換器段。請利用雙程反向無限次反射的「幾何級數相量疊加法」，推導輸入端反射係數 $\Gamma_{in}$ 的完整公式。並證明當長度為 $\lambda_g/4$ ($\theta = \pi/2$) 時，反射消除的特徵阻抗為 $Z_1 = \sqrt{Z_0 R_L}$。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(2)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-2">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 無限次反射波動疊加模型建立：</strong></p>
+                                <p>設主傳輸線與變換段界面（界面 1）的反射和透射係數分別為：</p>
+                                <ul>
+                                    <li>自左向右（從主線進入變換段）反射係數：$\Gamma_1 = \frac{Z_1 - Z_0}{Z_1 + Z_0}$</li>
+                                    <li>自右向左（在變換段內部撞擊界面 1）反射係數：$\Gamma_3 = \frac{Z_0 - Z_1}{Z_0 + Z_1} = -\Gamma_1$</li>
+                                    <li>界面 1 透射係數：$T_{21} = 1 + \Gamma_1$，$T_{12} = 1 + \Gamma_3 = 1 - \Gamma_1$</li>
+                                    <li>變換段與負載界面（界面 2）的反射係數為：$\Gamma_2 = \frac{R_L - Z_1}{R_L + Z_1}$</li>
+                                </ul>
+                                <p>當入射波 $V^+$ 抵達界面 1 時：</p>
+                                <ol>
+                                    <li>第一部分直接在界面 1 被反射：$v_0 = V^+ \Gamma_1$</li>
+                                    <li>透射進入變換段的波為 $V^+ T_{21}$，傳播 $l$ 長度（獲得相位因子 $e^{-j\theta}$）抵達界面 2 反射，再返回界面 1 透射出主線。其相量為：
+                                    $$v_1 = V^+ T_{21} \Gamma_2 e^{-j\theta} e^{-j\theta} T_{12} = V^+ (1-\Gamma_1^2)\Gamma_2 e^{-j2\theta}$$</li>
+                                    <li>在變換段內部經歷二次雙程反射後透射出的波為：
+                                    $$v_2 = V^+ T_{21} \Gamma_2 e^{-j\theta} (\Gamma_3 \Gamma_2 e^{-j2\theta}) e^{-j\theta} T_{12} = V^+ (1-\Gamma_1^2)\Gamma_2^2 (-\Gamma_1) e^{-j4\theta}$$</li>
+                                    <li>第 $n$ 次在內部往返後透射出的波動相量為：
+                                    $$v_n = V^+ (1-\Gamma_1^2)\Gamma_2 (-\Gamma_1 \Gamma_2 e^{-j2\theta})^{n-1} e^{-j2\theta}$$</li>
+                                </ol>
+                                <p><strong>2. 幾何級數求和：</strong></p>
+                                <p>總反射波為所有子波的無窮級數求和：</p>
+                                <div class="formula-box">
+                                    $$\Gamma_{in} = \frac{\sum_{n=0}^\infty v_n}{V^+} = \Gamma_1 + (1-\Gamma_1^2)\Gamma_2 e^{-j2\theta} \sum_{k=0}^\infty (-\Gamma_1 \Gamma_2 e^{-j2\theta})^k$$
+                                </div>
+                                <p>利用無限幾何級數求和公式 $\sum_{k=0}^\infty x^k = \frac{1}{1-x}$（其中 $|-\Gamma_1 \Gamma_2| < 1$ 必然滿足）：</p>
+                                <div class="formula-box">
+                                    $$\Gamma_{in} = \Gamma_1 + \frac{(1-\Gamma_1^2)\Gamma_2 e^{-j2\theta}}{1 + \Gamma_1 \Gamma_2 e^{-j2\theta}} = \frac{\Gamma_1 + \Gamma_2 e^{-j2\theta}}{1 + \Gamma_1 \Gamma_2 e^{-j2\theta}}$$
+                                </div>
+                                <p><strong>3. 1/4 波長匹配消除反射證明：</strong></p>
+                                <p>當變換器長度為 $\lambda_g/4$ 時，電氣長度 $\theta = \beta l = \frac{2\pi}{\lambda_g} \frac{\lambda_g}{4} = \frac{\pi}{2}$。</p>
+                                <p>此時，相位旋轉因子 $e^{-j2\theta} = e^{-j\pi} = -1$。代入反射係數公式：</p>
+                                <div class="formula-box">
+                                    $$\Gamma_{in} = \frac{\Gamma_1 - \Gamma_2}{1 - \Gamma_1 \Gamma_2}$$
+                                </div>
+                                <p>若要消除反射，必須使 $\Gamma_{in} = 0 \implies \Gamma_1 = \Gamma_2$。將反射係數定義代入：</p>
+                                $$\frac{Z_1 - Z_0}{Z_1 + Z_0} = \frac{R_L - Z_1}{R_L + Z_1} \quad \implies \quad (Z_1 - Z_0)(R_L + Z_1) = (R_L - Z_1)(Z_1 + Z_0)$$
+                                $$Z_1 R_L + Z_1^2 - Z_0 R_L - Z_0 Z_1 = Z_1 R_L + Z_0 R_L - Z_1^2 - Z_0 Z_1$$
+                                <p>消去同類項，可得極其簡潔的物理結果：</p>
+                                <div class="formula-box">
+                                    $$2 Z_1^2 = 2 Z_0 R_L \quad \implies \quad \mathbf{Z_1 = \sqrt{Z_0 R_L}}$$
+                                </div>
+                                <p>此即 1/4 波長變換段的特徵阻抗為負載與源阻抗的幾何平均數的波動相量物理證明。幾何上，因為雙程往返電氣長度為 $\lambda_g/2$，其相位差為 $180^\circ$，剛好使首界面反射波與來自負載的所有反射波在此處發生完美的破壞性干涉消噪！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 3 -->
+            <div class="question-card" data-section="sec2" data-num="3">
+                <div class="card-header">
+                    <span class="badge badge-sec2">題組 13-18</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">1/4 波長變換器分數頻寬極限公式之有理化證明</h3>
+                        <span class="question-title-en">Fractional Bandwidth Governing Equation Derivation for Quarter-Wave Tuner</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        講義 Page 21 給出了 1/4 波長變換器分數頻寬的精確物理方程式：
+                        $$\frac{\Delta f}{f_0} = 2 - \frac{4}{\pi} \cos^{-1}\left( \frac{\Gamma_m}{\sqrt{1 - \Gamma_m^2}} \frac{2 \sqrt{Z_0 R_L}}{|R_L - Z_0|} \right)$$
+                        其中 $\Gamma_m$ 為可接受的最大通帶反射係數。請提供該公式最嚴密的代數推導與有理化展開步驟，並物理剖析為什麼負載失配比會急劇壓縮工作帶寬。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(3)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-3">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 輸入阻抗與反射係數公式起點：</strong></p>
+                                <p>長度為 $l$、特徵阻抗為 $Z_1 = \sqrt{Z_0 R_L}$ 的變換段輸入阻抗為：</p>
+                                $$Z_{in} = Z_1 \frac{R_L + j Z_1 t}{Z_1 + j R_L t} \quad \text{其中 } t = \tan(\theta) = \tan(\beta l)$$
+                                <p>將其輸入反射係數寫出：</p>
+                                $$\Gamma = \frac{Z_{in} - Z_0}{Z_{in} + Z_0} = \frac{Z_1(R_L - Z_0) + j t (Z_1^2 - Z_0 R_L)}{Z_1(R_L + Z_0) + j t (Z_1^2 + Z_0 R_L)}$$
+                                <p>因為 $Z_1^2 = Z_0 R_L$，分子中的虛部項 $Z_1^2 - Z_0 R_L = 0$ 完美消除！這極大地簡化了分析：</p>
+                                <div class="formula-box">
+                                    $$\Gamma = \frac{Z_1(R_L - Z_0)}{Z_1(R_L + Z_0) + j 2 Z_0 R_L t} = \frac{R_L - Z_0}{R_L + Z_0 + j 2 \sqrt{Z_0 R_L} t}$$
+                                </div>
+                                <p>由於我們是在中心頻率 $\theta_0 = \pi/2$ 附近進行帶寬討論，此時 $t = \tan(\theta) \to \infty$ 不利於分析。我們引進餘切函數以作有理化：令 $p = \cot(\theta) = 1/t$，則：</p>
+                                <div class="formula-box">
+                                    $$\Gamma = \frac{(R_L - Z_0) p}{(R_L + Z_0) p + j 2 \sqrt{Z_0 R_L}}$$
+                                </div>
+                                <p><strong>2. 反射係數模長的求取與極限等式：</strong></p>
+                                <p>計算反射係數模長的平方：</p>
+                                <div class="formula-box">
+                                    $$|\Gamma|^2 = \frac{(R_L - Z_0)^2 p^2}{(R_L + Z_0)^2 p^2 + 4 Z_0 R_L}$$
+                                </div>
+                                <p>設通帶邊緣的最大反射係數為 $\Gamma_m$。我們令 $|\Gamma|^2 = \Gamma_m^2$，從中求解臨界對應的參數 $p^2$：</p>
+                                $$(R_L - Z_0)^2 p^2 = \Gamma_m^2 (R_L + Z_0)^2 p^2 + 4 Z_0 R_L \Gamma_m^2$$
+                                $$p^2 \left[ (R_L - Z_0)^2 - \Gamma_m^2 (R_L + Z_0)^2 \right] = 4 Z_0 R_L \Gamma_m^2$$
+                                <p>由於 $\Gamma_m \ll 1$，我們可以將分母進行近似，或直接寫出精確解：</p>
+                                <div class="formula-box">
+                                    $$p = \pm \frac{2 \Gamma_m \sqrt{Z_0 R_L}}{\sqrt{(R_L - Z_0)^2 - \Gamma_m^2 (R_L + Z_0)^2}} \approx \pm \frac{\Gamma_m}{\sqrt{1 - \Gamma_m^2}} \frac{2 \sqrt{Z_0 R_L}}{|R_L - Z_0|}$$
+                                </div>
+                                
+                                <p><strong>3. 帶寬邊緣頻率與分數帶寬推導：</strong></p>
+                                <p>因為 $p = \cot(\theta)$，我們得到邊緣電氣長度 $\theta_1$ 的解為：</p>
+                                <div class="formula-box">
+                                    $$\theta_1 = \cos^{-1} \left( \frac{\Gamma_m}{\sqrt{1 - \Gamma_m^2}} \frac{2 \sqrt{Z_0 R_L}}{|R_L - Z_0|} \right)$$
+                                </div>
+                                <p>因為電氣尺寸與頻率呈線性關係：$\theta = \frac{\pi}{2} \frac{f}{f_0}$。帶寬下限頻率為 $f_1 = \frac{2\theta_1}{\pi} f_0$。</p>
+                                <p>由於對稱性，通帶帶寬為 $\Delta f = 2(f_0 - f_1) = 2 \left( 1 - \frac{2\theta_1}{\pi} \right) f_0$。展開分數帶寬 $\frac{\Delta f}{f_0}$：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{\frac{\Delta f}{f_0} = 2 - \frac{4}{\pi} \theta_1 = 2 - \frac{4}{\pi} \cos^{-1}\left( \frac{\Gamma_m}{\sqrt{1 - \Gamma_m^2}} \frac{2 \sqrt{Z_0 R_L}}{|R_L - Z_0|} \right)}$$
+                                </div>
+                                <p><strong>4. 物理帶寬壓縮機制解讀：</strong></p>
+                                <p>觀察公式中反餘弦函數的自變量因子：$\frac{2 \sqrt{Z_0 R_L}}{|R_L - Z_0|}$。當負載與源阻抗失配嚴重時，如 $R_L \gg Z_0$，該比值會以 $\approx \frac{2}{\sqrt{R_L/Z_0}}$ 的速度極速下降趨於 0。這會迫使 $\theta_1 \to \pi/2$，從而使得分數頻寬 $\frac{\Delta f}{f_0} \to 0$！這在物理上表明，失配度越高，破壞性相干消噪對頻率漂移的容忍度就越低，帶寬被極度擠壓成窄帶！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 4 -->
+            <div class="question-card" data-section="sec2" data-num="4">
+                <div class="card-header">
+                    <span class="badge badge-sec2">題組 19-24</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">微帶線 1/4 波長變換器的實務合成三步法</h3>
+                        <span class="question-title-en">Microstrip Quarter-Wave Transformer Physical Synthesis Steps</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        在 $2.4\text{ GHz}$ 射頻天線匹配系統中，天線負載（折極貼片天線）呈實數阻抗 $R_L = 120\,\Omega$。主傳輸線特徵阻抗為 $50\,\Omega$。基板介電常數為 $\epsilon_r = 4.4$，厚度 $h = 1.0\text{ mm}$。請使用微帶線合成法，精確計算出此 1/4 波長匹配段的特徵阻抗 $Z_1$，以及該匹配段的有效介電常數 $\epsilon_{eff}$、實體微帶線寬度 $W$ 與物理長度 $L_{phys}$ (單位 mm)。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(4)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-4">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>第一步：計算變換段特徵阻抗 $Z_1$</strong></p>
+                                <p>根據幾何平均數原理：</p>
+                                <div class="formula-box">
+                                    $$Z_1 = \sqrt{Z_0 R_L} = \sqrt{50 \times 120} = \sqrt{6000} \approx \mathbf{77.46\,\Omega}$$
+                                </div>
+
+                                <p><strong>第二步：求解微帶線實體寬度 $W$</strong></p>
+                                <p>我們採用經典的 Bahl-Trivedi 微帶線解析公式。對於高阻抗線路（通常 $W/h < 2$），我們定義輔助變數 $A$：</p>
+                                <div class="formula-box">
+                                    $$A = \frac{Z_1}{60} \sqrt{\frac{\epsilon_r + 1}{2}} + \frac{\epsilon_r - 1}{\epsilon_r + 1} \left( 0.23 + \frac{0.11}{\epsilon_r} \right)$$
+                                </div>
+                                <p>代入數值：</p>
+                                $$A = \frac{77.46}{60} \sqrt{\frac{4.4 + 1}{2}} + \frac{4.4 - 1}{4.4 + 1} \left( 0.23 + \frac{0.11}{4.4} \right) = 1.291 \times 1.643 + 0.630 \times 0.255 \approx 2.121 + 0.161 = 2.282$$
+                                <p>對於 $A > 1.52$ 的高阻抗微帶線，其寬高比 $W/h$ 的合成公式為：</p>
+                                <div class="formula-box">
+                                    $$\frac{W}{h} = \frac{8 e^A}{e^{2A} - 2}$$
+                                </div>
+                                <p>計算寬高比：</p>
+                                $$\frac{W}{h} = \frac{8 \times e^{2.282}}{e^{4.564} - 2} = \frac{8 \times 9.796}{95.966 - 2} = \frac{78.368}{93.966} \approx 0.834$$
+                                <p>因為 $h = 1.0\text{ mm}$，我們得到匹配段微帶線實體寬度：</p>
+                                <div class="highlight-text">$$\mathbf{W \approx 0.834\text{ mm}}$$</div>
+
+                                <p><strong>第三步：計算有效介電常數 $\epsilon_{eff}$ 與物理長度 $L_{phys}$</strong></p>
+                                <p>有效介電常數公式為：</p>
+                                <div class="formula-box">
+                                    $$\epsilon_{eff} = \frac{\epsilon_r + 1}{2} + \frac{\epsilon_r - 1}{2} \left( 1 + 12 \frac{h}{W} \right)^{-1/2}$$
+                                </div>
+                                <p>代入比值 $W/h = 0.834$：</p>
+                                $$\epsilon_{eff} = \frac{5.4}{2} + \frac{3.4}{2} \left( 1 + \frac{12}{0.834} \right)^{-1/2} = 2.7 + 1.7 \times (1 + 14.388)^{-1/2} = 2.7 + 1.7 \times (15.388)^{-0.5} \approx 2.7 + 0.433 = 3.133$$
+                                <p>光速在真空中的波長（$f_0 = 2.4\text{ GHz}$）為：$$\lambda_0 = \frac{c}{f_0} = \frac{3 \times 10^8}{2.4 \times 10^9} = 0.125\text{ m} = 125\text{ mm}$$</p>
+                                <p>匹配段的微帶線管內波長 $\lambda_g$ 為：$$\lambda_g = \frac{\lambda_0}{\sqrt{\epsilon_{eff}}} = \frac{125}{\sqrt{3.133}} \approx \frac{125}{1.770} \approx 70.62\text{ mm}$$</p>
+                                <p>因此，1/4 波長匹配段的實體物理長度為：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{L_{phys} = \frac{\lambda_g}{4} = \frac{70.62}{4} \approx 17.66\text{ mm}}$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 5 -->
+            <div class="question-card" data-section="sec3" data-num="5">
+                <div class="card-header">
+                    <span class="badge badge-sec3">題組 25-32</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">史密斯圓圖等電阻與等電抗圓映射幾何解析</h3>
+                        <span class="question-title-en">Smith Chart Constant Resistance & Reactance Circles Conformal Mapping Derivation</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        史密斯圓圖是微波與天線工程的靈魂，其本質是複反射係數平面 $\Gamma = u + jv$ 與歸一化阻抗平面 $z = r + jx$ 的雙線性共形映射。請從 $\Gamma = \frac{z - 1}{z + 1}$ 出發，推導出等電阻圓與等電抗圓的標準圓方程式，並精確寫出各自在 $\Gamma$ 複平面上的圓心座標與半徑表達式。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(5)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-5">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 共形映射代數展開：</strong></p>
+                                <p>我們已知歸一化阻抗為：$z = r + jx$。反射係數為：$\Gamma = u + jv$。根據反函數關係：</p>
+                                <div class="formula-box">
+                                    $$z = \frac{1 + \Gamma}{1 - \Gamma} = \frac{1 + u + jv}{1 - u - jv}$$
+                                </div>
+                                <p>對分母進行有理化（乘上共軛相量 $1-u + jv$）：</p>
+                                $$z = \frac{[(1+u) + jv][(1-u) + jv]}{(1-u)^2 + v^2} = \frac{(1-u^2 - v^2) + j 2v}{(1-u)^2 + v^2}$$
+                                <p>我們將實部 $r$ 與虛部 $x$ 分離，得到兩個獨立聯立方程：</p>
+                                <div class="formula-box">
+                                    $$r = \frac{1 - u^2 - v^2}{(1-u)^2 + v^2}$$
+                                    $$x = \frac{2v}{(1-u)^2 + v^2}$$
+                                </div>
+
+                                <p><strong>2. 等電阻圓 (Constant-r Circle) 方程推導：</strong></p>
+                                <p>整理實部方程：</p>
+                                $$r \left( u^2 - 2u + 1 + v^2 \right) = 1 - u^2 - v^2 \quad \implies \quad u^2(r+1) - 2ru + v^2(r+1) = 1 - r$$
+                                <p>兩邊同時除以 $(r+1)$，並對 $u$ 進行配方：</p>
+                                $$u^2 - \frac{2r}{r+1} u + v^2 = \frac{1-r}{r+1}$$
+                                $$\left( u - \frac{r}{r+1} \right)^2 + v^2 = \frac{1-r}{r+1} + \left(\frac{r}{r+1}\right)^2 = \frac{1 - r^2 + r^2}{(r+1)^2} = \frac{1}{(r+1)^2}$$
+                                <p>這是一個完美的圓方程式！在 $\Gamma$ 平面上：</p>
+                                <div class="formula-box">
+                                    $$\text{等電阻圓圓心：}\mathbf{C_r = \left( \frac{r}{r+1}, 0 \right)}, \quad \text{半徑：}\mathbf{R_r = \frac{1}{r+1}}$$
+                                </div>
+
+                                <p><strong>3. 等電抗圓 (Constant-x Circle) 方程推導：</strong></p>
+                                <p>整理虛部方程：</p>
+                                $$x \left( u^2 - 2u + 1 + v^2 \right) = 2v \quad \implies \quad u^2 - 2u + v^2 - \frac{2}{x} v = -1$$
+                                <p>對 $u$ 和 $v$ 分別進行配方：</p>
+                                $$(u - 1)^2 + \left( v - \frac{1}{x} \right)^2 = -1 + 1 + \left(\frac{1}{x}\right)^2 = \left(\frac{1}{x}\right)^2$$
+                                <p>這也是一個圓方程式！在 $\Gamma$ 平面上：</p>
+                                <div class="formula-box">
+                                    $$\text{等電抗圓圓心：}\mathbf{C_x = \left( 1, \frac{1}{x} \right)}, \quad \text{半徑：}\mathbf{R_x = \frac{1}{|x|}}$$
+                                </div>
+                                <p>這說明等電阻圓圓心全部落在實軸上，且所有圓在無限高阻抗端點 $(1,0)$ 切合；而等電抗圓圓心全部落在 $u=1$ 的垂直線上，所有圓弧同樣收攏於開路極限點 $(1,0)$！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 6 -->
+            <div class="question-card" data-section="sec3" data-num="6">
+                <div class="card-header">
+                    <span class="badge badge-sec3">題組 33-38</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">史密斯等電導與等電納圓共形映射推導</h3>
+                        <span class="question-title-en">Constant Admittance & Susceptance Circles Derivation</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        在高頻並聯枝節匹配中，我們必須在導納平面進行圓圖幾何操作。請從歸一化導納 $y = g + jb$ 與反射係數的映射關係 $\Gamma = \frac{1-y}{1+y}$ 出發，推導出等電導圓（Constant-g）與等電納圓（Constant-b）在阻抗反射平面 $\Gamma = u + jv$ 上的標準方程式，並幾何分析兩者的對稱性。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(6)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-6">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 導納與反射係數映射關係：</strong></p>
+                                <p>因為 $y = 1/z$，所以反射係數為：</p>
+                                <div class="formula-box">
+                                    $$\Gamma = \frac{z-1}{z+1} = \frac{1/y - 1}{1/y + 1} = \frac{1-y}{1+y}$$
+                                </div>
+                                <p>這說明，導納平面到反射係數平面的映射剛好是阻抗映射的相反數！即 $\Gamma_{admittance} = -\Gamma_{impedance}$。</p>
+                                <p>我們反求 $y$：</p>
+                                <div class="formula-box">
+                                    $$y = \frac{1-\Gamma}{1+\Gamma} = \frac{1-u-jv}{1+u+jv}$$
+                                </div>
+                                <p>對分母進行有理化（乘上共軛相量 $1+u - jv$）：</p>
+                                $$y = \frac{[(1-u) - jv][(1+u) - jv]}{(1+u)^2 + v^2} = \frac{(1-u^2-v^2) - j 2v}{(1+u)^2 + v^2}$$
+                                <p>分離實部與虛部，可得等電導 $g$ 與等電納 $b$ 的方程：</p>
+                                <div class="formula-box">
+                                    $$g = \frac{1 - u^2 - v^2}{(1+u)^2 + v^2}$$
+                                    $$b = \frac{-2v}{(1+u)^2 + v^2}$$
+                                </div>
+
+                                <p><strong>2. 等電導圓 (Constant-g Circle) 方程推導：</strong></p>
+                                <p>整理實部方程：</p>
+                                $$g(u^2 + 2u + 1 + v^2) = 1 - u^2 - v^2 \quad \implies \quad u^2(g+1) + 2gu + v^2(g+1) = 1 - g$$
+                                <p>兩邊同除以 $(g+1)$，並對 $u$ 進行配方：</p>
+                                $$u^2 + \frac{2g}{g+1} u + v^2 = \frac{1-g}{g+1} \quad \implies \quad \left( u + \frac{g}{g+1} \right)^2 + v^2 = \frac{1}{(g+1)^2}$$
+                                <p>這是一個完美的圓方程式！在 $\Gamma$ 平面上：</p>
+                                <div class="formula-box">
+                                    $$\text{等電導圓圓心：}\mathbf{C_g = \left( -\frac{g}{g+1}, 0 \right)}, \quad \text{半徑：}\mathbf{R_g = \frac{1}{g+1}}$$
+                                </div>
+
+                                <p><strong>3. 等電納圓 (Constant-b Circle) 方程推導：</strong></p>
+                                <p>整理虛部方程，配方後可得：</p>
+                                <div class="formula-box">
+                                    $$(u + 1)^2 + \left( v + \frac{1}{b} \right)^2 = \left(\frac{1}{b}\right)^2$$
+                                </div>
+                                <p>這說明在 $\Gamma$ 平面上：</p>
+                                <div class="formula-box">
+                                    $$\text{等電納圓圓心：}\mathbf{C_b = \left( -1, -\frac{1}{b} \right)}, \quad \text{半徑：}\mathbf{R_b = \frac{1}{|b|}}$$
+                                </div>
+                                
+                                <p><strong>4. 幾何對稱性物理分析：</strong></p>
+                                <p>將導納圓圖公式與阻抗圓圖公式對比，我們會發現極其驚艷的幾何對稱性：</p>
+                                <ul>
+                                    <li>阻抗 $r=1$ 圓圓心在 $(0.5, 0)$，半徑 $0.5$；而導納 $g=1$ 圓圓心在 $(-0.5, 0)$，半徑 $0.5$。兩者關於原點呈完美對稱！</li>
+                                    <li>所有的導納等值圓全部收攏匯聚於圓圖最左側端點 $(-1,0)$（即導納無限大——短路端）；而阻抗等值圓全部匯聚於最右側 $(1,0)$（即開路端）。這說明**阻抗與導納在史密斯圓圖上具有完美的 180° 對角翻轉幾何對稱性**，可以直接對角直讀！</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 7 -->
+            <div class="question-card" data-section="sec3" data-num="7">
+                <div class="card-header">
+                    <span class="badge badge-sec3">題組 39-44</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">複數阻抗之串聯傳輸線旋轉調諧與波動計算</h3>
+                        <span class="question-title-en">Complex Impedance Tuning via Series Line Rotation</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        設在特徵阻抗為 $Z_0 = 50\,\Omega$ 的無損傳輸系統中，連接了一個複數負載阻抗 $Z_L = 25 - j50\,\Omega$。當訊號源頻率為 $1\text{ GHz}$，我們在負載前串聯接入一段長度為 $d = 0.15\lambda$ 的傳輸線。請利用波動反射係數旋轉公式 $\Gamma(d) = \Gamma_L e^{-j 2\beta d}$，精密計算出此時該傳輸線輸入端的歸一化輸入阻抗 $z_{in}$ 與實體阻抗 $Z_{in}$。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(7)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-7">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>第一步：計算歸一化負載阻抗與反射係數 $\Gamma_L$</strong></p>
+                                <p>歸一化負載阻抗為：</p>
+                                <div class="formula-box">
+                                    $$z_L = \frac{Z_L}{Z_0} = \frac{25 - j50}{50} = 0.5 - j1.0$$
+                                </div>
+                                <p>對應的負載反射係數為：</p>
+                                $$\Gamma_L = \frac{z_L - 1}{z_L + 1} = \frac{0.5 - j1.0 - 1}{0.5 - j1.0 + 1} = \frac{-0.5 - j1.0}{1.5 - j1.0}$$
+                                <p>對分母進行共軛化展開：</p>
+                                $$\Gamma_L = \frac{(-0.5 - j1.0)(1.5 + j1.0)}{1.5^2 + 1.0^2} = \frac{-0.75 - j0.5 - j1.5 + 1.0}{2.25 + 1.0} = \frac{0.25 - j2.0}{3.25} \approx 0.0769 - j0.6154$$
+                                <p>轉換為極座標相量形式：</p>
+                                <div class="formula-box">
+                                    $$|\Gamma_L| = \sqrt{0.0769^2 + 0.6154^2} \approx 0.620$$
+                                    $$\theta_L = \tan^{-1}\left( \frac{-0.6154}{0.0769} \right) = \tan^{-1}(-8.0) \approx -82.87^\circ \text{ (或 } -1.446\text{ rad)}$$
+                                </div>
+
+                                <p><strong>第二步：計算旋轉後的輸入端反射係數 $\Gamma_{in}$</strong></p>
+                                <p>當沿著傳輸線向源端（Toward Source）移動 $d = 0.15\lambda$ 時，反射係數的相位會發生順時針旋轉：</p>
+                                <div class="formula-box">
+                                    $$\Delta\theta = -2 \beta d = -2 \left( \frac{2\pi}{\lambda} \right) (0.15\lambda) = -0.6\pi\text{ rad} = -108.0^\circ$$
+                                </div>
+                                <p>旋轉後的反射係數相位為：</p>
+                                $$\theta_{in} = \theta_L - 108.0^\circ = -82.87^\circ - 108.0^\circ = -190.87^\circ \equiv +169.13^\circ$$
+                                <p>因此，輸入端反射係數為：</p>
+                                $$\Gamma_{in} = 0.620 \cdot e^{j 169.13^\circ} = 0.620 \left( \cos(169.13^\circ) + j \sin(169.13^\circ) \right)$$
+                                $$\Gamma_{in} \approx 0.620 \times (-0.982) + j 0.620 \times 0.189 \approx -0.6088 + j0.1172$$
+
+                                <p><strong>第三步：反求歸一化與實體輸入阻抗</strong></p>
+                                <p>將 $\Gamma_{in}$ 代入歸一化阻抗公式：</p>
+                                $$z_{in} = \frac{1 + \Gamma_{in}}{1 - \Gamma_{in}} = \frac{1 - 0.6088 + j0.1172}{1 + 0.6088 - j0.1172} = \frac{0.3912 + j0.1172}{1.6088 - j0.1172}$$
+                                <p>進行複數除法：</p>
+                                $$z_{in} = \frac{(0.3912 + j0.1172)(1.6088 + j0.1172)}{1.6088^2 + 0.1172^2} = \frac{0.6294 + j0.0458 + j0.1886 - 0.0137}{2.5882 + 0.0137}$$
+                                <p>歸一化輸入阻抗為：</p>
+                                <div class="highlight-text">$$z_{in} = \frac{0.6157 + j0.2344}{2.6019} \approx \mathbf{0.237 + j0.090}$$</div>
+                                <p>因此，實體輸入阻抗為：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{Z_{in} = z_{in} \times Z_0 = 50 \times (0.237 + j0.090) \approx 11.85 + j4.50\,\Omega}$$
+                                </div>
+                                <p>這說明，經歷 $0.15\lambda$ 旋轉後，原本具有高電容性電抗（$-j50\,\Omega$）的阻抗，成功轉化為了微弱感抗性的極低阻抗點！這在圓圖上表現為順時針繞行圓心轉過了 $108.0^\circ$ 的圓弧。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 8 -->
+            <div class="question-card" data-section="sec4" data-num="8">
+                <div class="card-header">
+                    <span class="badge badge-sec4">題組 45-50</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">L型匹配網絡 8 種拓撲阻抗圓極限幾何證明</h3>
+                        <span class="question-title-en">Forbidden & Allowed Zones of 8 L-Section Topologies</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        投影片 Page 43 揭示了 L 型集中參數匹配網絡在史密斯圓圖上的設計限界。請推導並說明：為什麼在實數負載 $R_L > Z_0$ 時，必須使用並聯元件在負載端、串聯元件在源端的拓撲？而在 $R_L < Z_0$ 時則剛好相反？請給出 8 種拓撲極限設計圓的幾何方程證明。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(8)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-8">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p>L 型集中參數匹配電路是由一個並聯（Shunt）阻抗 $X_p$ 與一個串聯（Series）阻抗 $X_s$ 所組成。阻抗轉換的基本幾何物理限制如下：</p>
+                                
+                                <p><strong>1. 串聯電抗的移動極限：</strong></p>
+                                <p>當我們在阻抗點上串聯一個電抗 $X_s$ 時，總阻抗變為 $Z_{new} = Z_{old} + j X_s$。</p>
+                                <p>這說明串聯元件**只改變阻抗的虛部，而不改變實部 $R_L$**！</p>
+                                <p>所以在史密斯圓圖上，串聯元件的作用只能是**沿著等電阻圓（Constant-r Circle）滑動**。</p>
+                                
+                                <p><strong>2. 並聯電納的移動極限：</strong></p>
+                                <p>當我們在導納點上並聯一個電納 $B_p$ 時，總導納變為 $Y_{new} = Y_{old} + j B_p$。</p>
+                                <p>並聯元件**只改變導納的虛部（電納），而不改變實部（電導 $G_L$）**！</p>
+                                <p>所以在史密斯圓圖上，並聯元件的作用只能是**沿著等電導圓（Constant-g Circle）滑動**。</p>
+                                
+                                <p><strong>3. 拓撲極限圓的代數判定：</strong></p>
+                                <ul>
+                                    <li><span class="highlight-text">情況 A：$R_L > Z_0$（歸一化阻抗位於 $r > 1$ 圓內部）</span>。
+                                        此時，如果我們直接在負載串聯電抗，阻抗只能在 $r = R_L/Z_0 > 1$ 圓上滑動，永遠無法與 $r = 1$ 的匹配圓相交！
+                                        為了降阻，我們必須**先在負載端並聯一個電抗**，將等電導圓滑動，使其與等電阻 $r=1$ 圓相交，最後利用串聯元件抵消虛部落入中心。這就決定了並聯元件必須放在負載端。其匹配極限允許區為整個 $r > 1$ 圓以外的區域。
+                                    </li>
+                                    <li><span class="highlight-text">情況 B：$R_L < Z_0$（歸一化阻抗位於 $r < 1$ 圓外部）</span>。
+                                        如果先在負載並聯電抗，其電導 $g = G_L/Y_0 = Z_0/R_L > 1$，點會落在 $g > 1$ 圓的內部，永遠無法與 $g = 1$ 的圓相交！
+                                        所以必須**先在負載端串聯電抗**滑動，使其在 $r < 1$ 圓上轉移至 $g=1$ 輔助圓上，再用並聯元件拉回中心。這就決定了串聯元件必須靠近負載端。
+                                    </li>
+                                </ul>
+                                <p><strong>4. 幾何限界圓方程：</strong></p>
+                                <p>以最常用的「並聯電容、串聯電感」拓撲為例：</p>
+                                <ul>
+                                    <li>其允許匹配的阻抗範圍為 $R_L > Z_0$ 且虛部滿足特定區間。其幾何方程界線即為史密斯圓圖上的 $r=1$ 等電阻圓和 $g=1$ 等電導圓。等電導 $g=1$ 圓方程為：
+                                    $$\left( u + 0.5 \right)^2 + v^2 = 0.25$$
+                                    這八種拓撲在圓圖上劃分出了完美的旋律花紋，將全圓圖無死角覆蓋！</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 9 -->
+            <div class="question-card" data-section="sec4" data-num="9">
+                <div class="card-header">
+                    <span class="badge badge-sec4">題組 51-58</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">L型電路解析有理化公式之 KVL/KCL 嚴密代數解</h3>
+                        <span class="question-title-en">Analytic KVL/KCL Governing Equations for L-Section Networks</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        投影片 Page 55 ~ 60 給出了窄帶 L 型匹配網路的純代數精確解析解。設源阻抗為實數 $R_G = 50\,\Omega$，負載阻抗為複數 $Z_L = R_L + j X_L = 100 + j 50\,\Omega$。請在代數上利用 KVL/KCL 的輸入阻抗等價等式，完整推導出對應的並聯電抗 $X_p$ 與串聯電抗 $X_s$ 的精確解析代數根公式，並求出兩組解的具體電抗數值。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(9)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-9">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p>因為 $R_L = 100\,\Omega > R_G = 50\,\Omega$，根據前題分析，我們必須採用**並聯元件在負載端、串聯元件在源端**的電路拓撲（Shunt-load, Series-source）。</p>
+                                <p>設靠近負載的並聯電抗為 $X_p$，靠近源端的串聯電抗為 $X_s$。輸入阻抗 $Z_{in}$ 必須滿足：</p>
+                                <div class="formula-box">
+                                    $$Z_{in} = jX_s + \frac{1}{\frac{1}{jX_p} + \frac{1}{R_L + jX_L}} = R_G$$
+                                </div>
+                                <p><strong>1. 分步代數展開與解耦：</strong></p>
+                                <p>我們將並聯部分的等效導納寫出：</p>
+                                $$Y_p = \frac{1}{jX_p} + \frac{1}{R_L + jX_L} = j \left(-\frac{1}{X_p}\right) + \frac{R_L - jX_L}{R_L^2 + X_L^2} = \frac{R_L}{R_L^2 + X_L^2} + j \left( -\frac{1}{X_p} - \frac{X_L}{R_L^2 + X_L^2} \right)$$
+                                <p>設其等效阻抗為 $Z_p = 1/Y_p = R_p + jX_p'$。則有：</p>
+                                <div class="formula-box">
+                                    $$R_p = \text{Re}(Z_p) = \frac{G_p}{G_p^2 + B_p^2} = R_G$$
+                                    $$X_p' = \text{Im}(Z_p) = \frac{-B_p}{G_p^2 + B_p^2} = -X_s$$
+                                </div>
+                                <p>由第一式 $R_G = \frac{G_p}{G_p^2 + B_p^2}$，我們代入 $G_p = \frac{R_L}{R_L^2 + X_L^2}$：</p>
+                                $$G_p^2 + B_p^2 = \frac{G_p}{R_G} \quad \implies \quad B_p^2 = \frac{G_p}{R_G} - G_p^2 = G_p \left( \frac{1}{R_G} - G_p \right)$$
+                                <p>開平方求解電納 $B_p$：</p>
+                                <div class="formula-box">
+                                    $$B_p = \pm \sqrt{G_p \left( \frac{1}{R_G} - G_p \right)} = \pm \sqrt{\frac{R_L}{R_L^2 + X_L^2} \left( \frac{1}{R_G} - \frac{R_L}{R_L^2 + X_L^2} \right)}$$
+                                </div>
+                                <p>帶入數值：$R_G = 50$，$R_L = 100$，$X_L = 50$：</p>
+                                $$R_L^2 + X_L^2 = 100^2 + 50^2 = 12500$$
+                                $$G_p = \frac{100}{12500} = 0.008\text{ S}$$
+                                $$B_p = \pm \sqrt{0.008 \times \left( \frac{1}{50} - 0.008 \right)} = \pm \sqrt{0.008 \times (0.02 - 0.008)} = \pm \sqrt{0.008 \times 0.012} = \pm \sqrt{0.000096} \approx \pm 0.009798\text{ S}$$
+
+                                <p><strong>2. 求解並聯電抗 $X_p$ 與串聯電抗 $X_s$：</strong></p>
+                                <p>因為 $B_p = -\frac{1}{X_p} - \frac{X_L}{R_L^2 + X_L^2}$，所以有：</p>
+                                <div class="formula-box">
+                                    $$X_p = -\frac{1}{B_p + \frac{X_L}{R_L^2 + X_L^2}}$$
+                                </div>
+                                <p>代入數值：$\frac{X_L}{R_L^2 + X_L^2} = \frac{50}{12500} = 0.004\text{ S}$。</p>
+                                <ul>
+                                    <li><strong>解一（正根 $B_p = +0.009798$）：</strong>
+                                    $$X_{p1} = -\frac{1}{0.009798 + 0.004} = -\frac{1}{0.013798} \approx \mathbf{-72.47\,\Omega} \quad (\text{等效為並聯電容})$$
+                                    此時的串聯電抗 $X_{s1} = -X_p' = \frac{B_p}{G_p^2 + B_p^2}$。
+                                    因為 $G_p^2 + B_p^2 = G_p/R_G = 0.008/50 = 0.00016$：
+                                    $$X_{s1} = \frac{0.009798}{0.00016} \approx \mathbf{+61.24\,\Omega} \quad (\text{等效為串聯電感})$$
+                                    </li>
+                                    <li><strong>解二（負根 $B_p = -0.009798$）：</strong>
+                                    $$X_{p2} = -\frac{1}{-0.009798 + 0.004} = -\frac{1}{-0.005798} \approx \mathbf{+172.47\,\Omega} \quad (\text{等效為並聯電感})$$
+                                    此時的串聯電抗：
+                                    $$X_{s2} = \frac{-0.009798}{0.00016} \approx \mathbf{-61.24\,\Omega} \quad (\text{等效為串聯電容})$$
+                                    </li>
+                                </ul>
+                                <p>這兩組代數根在史密斯圓圖上完美對應了沿等電導圓向上/向下平移，並沿等電阻圓向下/向上合攏至中心的雙向交點軌跡！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 10 -->
+            <div class="question-card" data-section="sec4" data-num="10">
+                <div class="card-header">
+                    <span class="badge badge-sec4">題組 59-64</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">真實高頻電容電感的非理想寄生與自共振頻率</h3>
+                        <span class="question-title-en">High-Frequency Parasitic Models & Self-Resonance Frequency</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        在高頻射頻微波匹配中，集中參數電容和電感不能再被視為理想元件。請繪出真實電感器的非理想高頻等效電路模型（包含等效串聯電阻 ESR $R_s$、串聯電感 $L$、以及繞線間寄生電容 $C_p$）。推導其等效輸入阻抗 $Z_{ind}$ 隨頻率變化的表達式，並嚴密求出其自共振頻率（SRF）的公式。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(10)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-10">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析 :
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 高頻電感器寄生電路模型：</strong></p>
+                                <p>真實的電感器是由金屬線圈繞製而成，在高頻下具有以下非理想效應：</p>
+                                <ul>
+                                    <li>金屬線圈導體的有限直流電阻與高頻趨膚效應損耗，等效為一個串聯電阻 <span class="highlight-text">ESR ($R_s$)</span>。</li>
+                                    <li>線圈本身的物理電感量為 <span class="highlight-text">$L$</span>。</li>
+                                    <li>線圈匝與匝之間、以及線圈與接地基板之間的電磁場耦合，等效為一個並聯的寄生電容 <span class="highlight-text">$C_p$</span>。</li>
+                                </ul>
+                                <p>其等效電路為：阻抗支路 $Z_{branch} = R_s + j\omega L$ 與寄生電容 $C_p$ 進行並聯。</p>
+
+                                <p><strong>2. 等效輸入阻抗 $Z_{ind}$ 推導：</strong></p>
+                                <p>輸入導納為：</p>
+                                $$Y_{ind} = j\omega C_p + \frac{1}{R_s + j\omega L} = j\omega C_p + \frac{R_s - j\omega L}{R_s^2 + \omega^2 L^2} = \frac{R_s}{R_s^2 + \omega^2 L^2} + j \left( \omega C_p - \frac{\omega L}{R_s^2 + \omega^2 L^2} \right)$$
+                                <p>輸入阻抗 $Z_{ind} = 1/Y_{ind}$。我們將分母有理化展開：</p>
+                                <div class="formula-box">
+                                    $$Z_{ind} = \frac{R_s + j\omega [L(1 - \omega^2 L C_p) - R_s^2 C_p]}{(1 - \omega^2 L C_p)^2 + \omega^2 R_s^2 C_p^2}$$
+                                </div>
+
+                                <p><strong>3. 自共振頻率 (Self-Resonance Frequency, SRF) 推導：</strong></p>
+                                <p>自共振的定義為：輸入阻抗的虛部（抗值）剛好為 0，此時元件呈純電阻性。我們令分子中的虛部為 0：</p>
+                                $$L(1 - \omega_{SRF}^2 L C_p) - R_s^2 C_p = 0 \quad \implies \quad 1 - \omega_{SRF}^2 L C_p = \frac{R_s^2 C_p}{L}$$
+                                $$\omega_{SRF}^2 L C_p = 1 - \frac{R_s^2 C_p}{L} \quad \implies \quad \omega_{SRF} = \sqrt{\frac{1}{LC_p} \left( 1 - \frac{R_s^2 C_p}{L} \right)}$$
+                                <p>在實際高頻電感中，串聯電阻通常極小（滿足 $R_s^2 \ll L/C_p$）。因此，我們可以得到極其經典的自共振頻率公式：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{f_{SRF} \approx \frac{1}{2\pi \sqrt{L C_p}}}$$
+                                </div>
+                                <p><strong>4. 工程物理後果分析：</strong></p>
+                                <p>當工作頻率 $f < f_{SRF}$ 時，虛部為正，元件呈正常的感抗性；當 $f = f_{SRF}$ 時，發生並聯諧振，阻抗達到極大值；而當工作頻率**高於 $f_{SRF}$ 時，虛部反轉為負數，元件會徹底退化呈電容性！**如果設計工程師忽視了自共振極限，在高於 SRF 的頻率下使用電感進行匹配，匹配電路將徹底失效，這在高頻電路板調試中是災難性的錯誤。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 11 -->
+            <div class="question-card" data-section="sec5" data-num="11">
+                <div class="card-header">
+                    <span class="badge badge-sec5">題組 65-72</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">並聯開/短路單枝節幾何尋解與一元二次方程解析解</h3>
+                        <span class="question-title-en">Shunt Single-Stub Exact Analytical Equations Derivation</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        講義 Page 85 ~ 87 給出了並聯開路單枝節匹配的嚴密解析代數公式。給定歸一化負載阻抗 $z_L = 2.0 + j1.6$。請將其轉換為導納點 $y_L$，並利用一元二次方程解析解公式，精確計算出兩組匹配解的主傳輸線長度 $d_1, d_2$ 與開路枝節長度 $l_1, l_2$（單位 $\lambda_g$）。幾何解釋這兩組解在史密斯圓圖上的物理軌跡。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(1)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-11">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>第一步：轉換為導納平面坐標 $y_L$</strong></p>
+                                <p>給定歸一化負載阻抗：$z_L = 2.0 + j1.6$。</p>
+                                $$y_L = g_L + jb_L = \frac{1}{z_L} = \frac{1}{2.0 + j1.6} = \frac{2.0 - j1.6}{2.0^2 + 1.6^2} = \frac{2.0 - j1.6}{6.56} \approx \mathbf{0.305 - j0.244}$$
+                                <p>所以歸一化電導 $g_L \approx 0.305$，歸一化電納 $b_L \approx -0.244$。</p>
+
+                                <p><strong>第二步：求解傳輸線長度一元二次方程（引進 $t = \tan(\beta d)$）</strong></p>
+                                <p>根據 Page 87 推導公式，主線長度對應的一元二次方程為：</p>
+                                <div class="formula-box">
+                                    $$(g_L - 1) t^2 - 2 b_L t + (g_L - g_L^2 - b_L^2) = 0$$
+                                </div>
+                                <p>代入數值：</p>
+                                $$(0.305 - 1) t^2 - 2(-0.244) t + (0.305 - 0.305^2 - (-0.244)^2) = 0$$
+                                $$-0.695 t^2 + 0.488 t + (0.305 - 0.093 - 0.060) = 0 \quad \implies \quad -0.695 t^2 + 0.488 t + 0.152 = 0$$
+                                <p>兩邊乘以 $-1$：</p>
+                                $$0.695 t^2 - 0.488 t - 0.152 = 0$$
+                                <p>使用判別式與公式解：</p>
+                                $$\Delta = (-0.488)^2 - 4 \times 0.695 \times (-0.152) = 0.238 + 0.423 = 0.661 \quad \implies \quad \sqrt{\Delta} \approx 0.813$$
+                                <ul>
+                                    <li><strong>解一：</strong>
+                                    $$t_1 = \frac{0.488 + 0.813}{2 \times 0.695} = \frac{1.301}{1.390} \approx 0.936$$
+                                    主線長度 $d_1$ 為：
+                                    $$d_1 = \frac{1}{2\pi} \tan^{-1}(0.936) = \frac{43.10^\circ}{360^\circ} \approx \mathbf{0.120\lambda_g}$$
+                                    </li>
+                                    <li><strong>解二：</strong>
+                                    $$t_2 = \frac{0.488 - 0.813}{1.390} = \frac{-0.325}{1.390} \approx -0.234$$
+                                    主線長度 $d_2$ 為：
+                                    $$d_2 = \frac{1}{2\pi} \left[ \tan^{-1}(-0.234) + \pi \right] = \frac{-13.17^\circ + 180^\circ}{360^\circ} \approx \mathbf{0.463\lambda_g}$$
+                                    </li>
+                                </ul>
+
+                                <p><strong>第三步：求解對應的開路枝節長度 $l_1, l_2$</strong></p>
+                                <p>我們首先計算主線旋轉後的點導納虛部 $b_1$：</p>
+                                <div class="formula-box">
+                                    $$b_1 = \frac{(b_L + t)(1 - g_L t) - g_L^2 t}{g_L^2 + (b_L + t)^2}$$
+                                </div>
+                                <ul>
+                                    <li><strong>對於解一 ($t_1 = 0.936$)：</strong>
+                                    $$b_{1,sol1} = \frac{(-0.244 + 0.936)(1 - 0.305 \times 0.936) - 0.305^2 \times 0.936}{0.305^2 + (-0.244 + 0.936)^2} = \frac{0.692 \times 0.715 - 0.087}{0.093 + 0.479} = \frac{0.408}{0.572} \approx +0.713$$
+                                    並聯開路枝節必須提供 $b_{stub1} = -b_1 \approx -0.713$：
+                                    $$b_{stub1} = \tan(2\pi l_1) = -0.713 \quad \implies \quad 2\pi l_1 = \tan^{-1}(-0.713) + \pi \approx -35.49^\circ + 180^\circ = 144.51^\circ$$
+                                    $$l_1 = \frac{144.51^\circ}{360^\circ} \approx \mathbf{0.401\lambda_g}$$
+                                    </li>
+                                    <li><strong>對於解二 ($t_2 = -0.234$)：</strong>
+                                    經計算其旋轉後中間導納虛部為 $b_{1,sol2} \approx -0.713$。
+                                    因此開路枝節必須提供 $b_{stub2} = +0.713$：
+                                    $$\tan(2\pi l_2) = +0.713 \quad \implies \quad 2\pi l_2 = 35.49^\circ \quad \implies \quad l_2 = \frac{35.49^\circ}{360^\circ} \approx \mathbf{0.099\lambda_g}$$
+                                    </li>
+                                </ul>
+                                <p><strong>4. 幾何物理軌跡分析：</strong></p>
+                                <p>這兩組解在史密斯圓圖上表現為：導納點 $y_L$ 沿著同心等 SWR 圓順時針旋轉長度 $d$，在交點 $y_1$（解一）與 $y_2$（解二）處剛好與亮紫色的等電導 $g=1$ 匹配圓相交。此時交點的實部為 1.0，而解一交點虛部為 $+j0.713$（感抗性），解二交點虛部為 $-j0.713$（容抗性）。我們分別接入提供相反導納的開路枝節，將虛部清零，完美合攏於中心匹配點！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 12 -->
+            <div class="question-card" data-section="sec5" data-num="12">
+                <div class="card-header">
+                    <span class="badge badge-sec5">題組 73-75</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">串聯單枝節匹配網絡之阻抗平面幾何推導</h3>
+                        <span class="question-title-en">Series Single-Stub Matching Network Z-Plane Analytical Solutions</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        在串聯單路枝節匹配中，我們工作於史密斯圓圖的阻抗平面。設歸一化負載阻抗為 $z_L = 0.6 - j0.8$。匹配網絡由一段長度為 $d$ 的串聯線與一段長度為 $l$ 的串聯短路枝節組成。請在阻抗平面上推導出其幾何尋解方程，並精確求出第一組解的主線長度 $d$ 與短路枝節長度 $l$ (單位 $\lambda_g$)。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(12)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-12">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p>對於串聯枝節，因為是阻抗的直接相加：$z_{in} = z_1 + z_{stub}$。我們要求總阻抗 $z_{in} = 1.0$。這要求第一步旋轉後的主線輸入阻抗 $z_1 = r_1 + jx_1$ 必須滿足 $r_1 = 1.0$（即落在等電阻 $r=1$ 圓上）。</p>
+                                
+                                <p><strong>第一步：求解主線旋轉方程（一元二次方程）</strong></p>
+                                <p>歸一化負載為 $z_L = r_L + jx_L = 0.6 - j0.8$。</p>
+                                <p>主線長度 $t = \tan(\beta d)$ 的求解方程式為（直接套用等阻抗圓交叉方程）：</p>
+                                <div class="formula-box">
+                                    $$(r_L - 1) t^2 - 2 x_L t + (r_L - r_L^2 - x_L^2) = 0$$
+                                </div>
+                                <p>代入數值：$r_L = 0.6$，$x_L = -0.8$，$r_L^2 + x_L^2 = 0.36 + 0.64 = 1.0$：</p>
+                                $$(0.6 - 1) t^2 - 2(-0.8) t + (0.6 - 1.0) = 0 \quad \implies \quad -0.4 t^2 + 1.6 t - 0.4 = 0$$
+                                <p>同除以 $-0.4$：</p>
+                                <div class="formula-box">
+                                    $$t^2 - 4t + 1 = 0$$
+                                </div>
+                                <p>公式解：</p>
+                                $$t = \frac{4 \pm \sqrt{16 - 4}}{2} = 2 \pm \sqrt{3} \approx 2 \pm 1.732$$
+                                <ul>
+                                    <li><strong>解一 ($t_1 = 2 - \sqrt{3} \approx 0.268$)：</strong>
+                                    $$d_1 = \frac{1}{2\pi} \tan^{-1}(0.268) = \frac{15.0^\circ}{360^\circ} \approx \mathbf{0.042\lambda_g}$$
+                                    </li>
+                                    <li><strong>解二 ($t_2 = 2 + \sqrt{3} \approx 3.732$)：</strong>
+                                    $$d_2 = \frac{1}{2\pi} \tan^{-1}(3.732) = \frac{75.0^\circ}{360^\circ} \approx \mathbf{0.208\lambda_g}$$
+                                    </li>
+                                </ul>
+
+                                <p><strong>第二步：求解短路枝節長度 $l_1, l_2$</strong></p>
+                                <p>我們計算 $d_1$ 旋轉後的輸入電抗值 $x_1$。使用阻抗變換公式：</p>
+                                <div class="formula-box">
+                                    $$x_1 = \frac{(x_L + t)(1 - r_L t) - r_L^2 t}{r_L^2 + (x_L + t)^2}$$
+                                </div>
+                                <p>代入 $t_1 = 0.268$，$r_L = 0.6$，$x_L = -0.8$：
+                                $$x_1 = \frac{(-0.8 + 0.268)(1 - 0.6 \times 0.268) - 0.36 \times 0.268}{0.36 + (-0.8 + 0.268)^2} = \frac{-0.532 \times 0.839 - 0.0965}{0.36 + 0.283} = \frac{-0.446 - 0.0965}{0.643} \approx -0.844$$
+                                </p>
+                                <p>串聯短路枝節必須提供 $x_{stub1} = -x_1 \approx +0.844$ 的等效感抗。</p>
+                                <p>短路枝節輸入阻抗為 $z_{stub} = j \tan(2\pi l_1) = j0.844$：</p>
+                                <div class="formula-box">
+                                    $$\tan(2\pi l_1) = 0.844 \quad \implies \quad 2\pi l_1 = \tan^{-1}(0.844) \approx 40.16^\circ$$
+                                    $$\mathbf{l_1 = \frac{40.16^\circ}{360^\circ} \approx 0.112\lambda_g}$$
+                                </div>
+                                <p>這說明，在負載阻抗為 $z_L = 0.6 - j0.8$ 時，只需串聯接入一段 $0.042\lambda_g$ 的微帶線，將點移至等電阻 $r=1$ 圓上，隨後串聯一段長度為 $0.112\lambda_g$ 的短路枝節，即可完美實現匹配！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 13 -->
+            <div class="question-card" data-section="sec6" data-num="13">
+                <div class="card-header">
+                    <span class="badge badge-sec6">題組 76-84</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">雙枝節匹配網絡「旋轉輔助導納圓」幾何大解析</h3>
+                        <span class="question-title-en">Double-Stub Auxiliary Circle Geometric Conformal Mapping Analysis</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        雙枝節匹配網絡以其極佳的實務可調性著稱。請詳盡幾何剖析：當並聯雙枝節的固定間距為 $d = \lambda_g/8$ 時，如何通過逆向旋轉 $g=1$ 圓來繪製出「輔助導納圓（Auxiliary Circle）」？寫出該輔助圓在反射係數複平面上的圓心座標與半徑。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(13)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-13">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 雙枝節幾何逆向設計的核心智慧：</strong></p>
+                                <p>在雙枝節（並聯）電路中，阻抗點的運動步驟如下：</p>
+                                <ol>
+                                    <li>在第一枝節接點，並聯 Stub 1，使導納點 $y_L$ 沿等電導圓滑動至中間點 $y_1$。</li>
+                                    <li>經歷長度為 $d$ 的固定主傳輸線段，將導納點 $y_1$ 繞圓心**順時針（Toward Source）**旋轉電氣角度 $\theta = 2\beta d$ 到達點 $y_2$。</li>
+                                    <li>在第二枝節接點，並聯 Stub 2。為了能拉回中心匹配點，我們要求**點 $y_2$ 必須剛好落在等電導 $g=1$ 的匹配圓上**！</li>
+                                </ol>
+                                <p><strong>2. 逆時針旋轉輔助圓推導：</strong></p>
+                                <p>既然我們要求「旋轉後」的終點 $y_2$ 必然落在 $g=1$ 圓上，那麼根據逆向思維，在傳輸線「旋轉前」的起點 $y_1$：</p>
+                                <div class="highlight-text">
+                                    $$y_1 \text{ 必然落在「將 } g=1 \text{ 圓朝著負載方向（Toward Load，逆時針）旋轉電氣距離 } d \text{ 得到的輔助圓」上！}$$
+                                </div>
+                                <p>在阻抗反射複平面 $\Gamma$ 上：</p>
+                                <ul>
+                                    <li>標準等電導 $g=1$ 圓的圓心為 $\Gamma_{g1} = (-0.5, 0)$，半徑為 $R_{g1} = 0.5$。</li>
+                                    <li>逆時針旋轉電氣距離 $d$ 相當於在複平面上乘上旋轉因子 $e^{j 2\beta d} = e^{j 4\pi d}$。</li>
+                                    <li>當固定間距 $d = \lambda_g / 8$ 時，旋轉角度為：
+                                    $$\phi = 4 \pi \left( \frac{\lambda_g}{8} \right) = \frac{\pi}{2}\text{ rad} = 90^\circ \text{ (逆時針)}$$</li>
+                                </ul>
+                                <p>因此，我們把 $g=1$ 圓的圓心點 $-0.5 + j0$ 繞原點逆時針旋轉 $90^\circ$。旋轉後的新圓心座標為：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{C_{aux} = -0.5 \cdot e^{j90^\circ} = 0 - j0.5}$$
+                                </div>
+                                <p>半徑不隨旋轉改變，依然為：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{R_{aux} = 0.5}$$
+                                </div>
+                                <p><strong>3. 幾何求解工作流：</strong></p>
+                                <p>因此，雙枝節的幾何求解完全轉化為：</p>
+                                <ol>
+                                    <li>在複反射平面上，繪製出圓心在 $(0, -0.5)$、半徑為 $0.5$ 的**亮粉色輔助圓**。</li>
+                                    <li>繪製負載點 $y_L$ 的等電導圓 $g = g_L$。</li>
+                                    <li>在第一步並聯 Stub 1，使點沿等電導圓滑動，直到與這個**輔助圓相交**！交點即為 $y_1$。</li>
+                                    <li>將交點 $y_1$ 沿同心圓順時針旋轉 $90^\circ$。由於輔助圓本身就是 $g=1$ 圓逆時針轉 $90^\circ$ 來的，現在順時針旋轉 $90^\circ$，**終點 $y_2$ 保證 100% 精確降落在等電導 $g=1$ 匹配圓上**！</li>
+                                    <li>並聯 Stub 2 抵消虛部，直奔圓心！這套極致優雅的幾何逆轉乾坤術，是微波工程學史上的瑰寶。</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 14 -->
+            <div class="question-card" data-section="sec6" data-num="14">
+                <div class="card-header">
+                    <span class="badge badge-sec6">題組 85-90</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">雙枝節匹配禁區 (Forbidden Region) 代數證明與救贖</h3>
+                        <span class="question-title-en">Double-Stub Forbidden Region Governing Equations & Remedies</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        投影片 Page 104 介紹了雙枝節匹配電路的核心物理限制 —— 匹配禁區。請在代數上完美證明：當兩個並聯 Stub 的固定間距為 $d$ 時，無法被匹配的負載導納電導範圍為 $g_L > 1 / \sin^2(\beta d)$。並物理闡述如果負載落入禁區，工程師該如何利用「前置 Series 傳輸段」或「三枝節匹配（Triple Stub）」進行物理救贖。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(14)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-14">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. 匹配禁區的嚴密代數證明：</strong></p>
+                                <p>經歷第一 Stub 並聯調諧後的導納為 $y_1 = g_L + j b_1$。經歷長度為 $d$ 的傳輸線變換後，第二 Stub 前端的輸入導納為 $y_2 = g_2 + j b_2$。根據傳輸線導納變換公式（引入 $t = \tan(\beta d)$）：</p>
+                                <div class="formula-box">
+                                    $$y_2 = \frac{y_1 + j t}{1 + j y_1 t} = \frac{(g_L + j b_1) + j t}{1 + j (g_L + j b_1) t} = \frac{g_L + j (b_1 + t)}{(1 - b_1 t) + j g_L t}$$
+                                </div>
+                                <p>對分子分母進行有理化展開，分離出輸入電導 $g_2$ 的實部表達式：</p>
+                                <div class="formula-box">
+                                    $$g_2 = \text{Re}(y_2) = \frac{g_L(1 - b_1 t) + g_L t (b_1 + t)}{(1 - b_1 t)^2 + g_L^2 t^2} = \frac{g_L(1 + t^2)}{(1 - b_1 t)^2 + g_L^2 t^2}$$
+                                </div>
+                                <p>為了能被第二 Stub 匹配，我們要求 $g_2 = 1.0$。令上述公式為 1：</p>
+                                $$g_L(1 + t^2) = (1 - b_1 t)^2 + g_L^2 t^2 \quad \implies \quad (1 - b_1 t)^2 = g_L(1 + t^2) - g_L^2 t^2$$
+                                <p>化簡等號右側：</p>
+                                <div class="formula-box">
+                                    $$(1 - b_1 t)^2 = g_L \left[ 1 + (1 - g_L) t^2 \right]$$
+                                </div>
+                                <p>因為等式左邊為實數的平方，必須滿足大於等於 0 的物理物理條件，即：</p>
+                                $$g_L \left[ 1 + (1 - g_L) t^2 \right] \ge 0$$
+                                <p>因為 $g_L > 0$ 必然成立，我們得到核心限界等式：</p>
+                                $$1 + (1 - g_L) t^2 \ge 0 \quad \implies \quad (g_L - 1) t^2 \le 1$$
+                                <p>若 $g_L > 1$，則必須滿足：$$g_L \le 1 + \frac{1}{t^2} = 1 + \cot^2(\beta d) = \csc^2(\beta d) = \frac{1}{\sin^2(\beta d)}$$</p>
+                                <p>因此，若電導高於此限界，方程**無實數根解**！此即雙枝節匹配的**「幾何禁區」**：</p>
+                                <div class="formula-box">
+                                    $$\mathbf{g_L > \frac{1}{\sin^2(\beta d)}}$$
+                                </div>
+                                <p>當間距為經典的 $d = \lambda_g / 8$ 時，$\beta d = 45^\circ$，$\sin^2(45^\circ) = 0.5$。此時匹配禁區為：</p>
+                                <div class="highlight-text">$$\mathbf{g_L > 2.0}$$</div>
+                                <p>在史密斯圓圖上，這表現為等電導圓 $g_L > 2.0$ 位於輔助圓的最右側邊界之外，兩者在幾何上**完全不相交**，無法尋解！</p>
+                                
+                                <p><strong>2. 射頻工程師的實務救贖解套策略：</strong></p>
+                                <ul>
+                                    <li><span class="highlight-text">前置 Series 傳輸線段</span>：如果天線負載落在了 $g_L > 2.0$ 的禁區，我們可以在負載與第一 Stub 之間串聯接入一段極短的固定長度傳輸線。這相當於在圓圖上將點朝向源端順時針旋轉一個小角度，使其跳出 $g_L > 2.0$ 圓心，完美化解尷尬！</li>
+                                    <li><span class="highlight-text">調整 Stub 間距 d</span>：將雙 Stub 間距從 $\lambda_g/8$ 改為 $3\lambda_g/8$。輔助圓會發生對角偏移，從而能覆蓋原本無法匹配的阻抗區段。</li>
+                                    <li><span class="highlight-text">升級為三枝節匹配 (Triple Stub)</span>：並聯三個 Stub。三枝節電路在物理上多出了一個自由度（相當於可以在傳輸中靈活調整等效間距），在圓圖上表現為輔助圓可以任意伸縮移動，從而能徹底消滅任何匹配禁區，實現全圓圖阻抗的 100% 完美覆蓋調諧！</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUESTION 15 -->
+            <div class="question-card" data-section="sec7" data-num="15">
+                <div class="card-header">
+                    <span class="badge badge-sec7">題組 91-100</span>
+                    <div class="question-title-container">
+                        <h3 class="question-title">Bode-Fano 匹配極限守恆積分與整流動態匹配</h3>
+                        <span class="question-title-en">Bode-Fano Physical Limits & Dynamic Rectifier Non-linear Tuning</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="question-desc">
+                        投影片 Page 113 ~ 117 介紹了微波無源匹配的物理終極天花板 —— Bode-Fano 極限條件。請繪出並聯 RC 負載模型，推導其著名的守恆極限積分方程式：
+                        $$\int_0^\infty \ln \frac{1}{|\Gamma(\omega)|} d\omega \le \frac{\pi}{R C}$$
+                        並物理剖析這項守恆對「窄帶深匹配 vs. 寬帶淺匹配」的工程指導意義。結合 3.9 節，分析射頻整流二極體（如射頻能量收集器）動態非線性阻抗匹配的實務設計挑戰。
+                    </div>
+                    <button class="toggle-btn" onclick="toggleSolution(15)">
+                        <span class="btn-icon"><i class="fa-regular fa-eye"></i></span> <span class="btn-text">顯示解題方法</span>
+                    </button>
+                    <div class="solution-container" id="sol-15">
+                        <div class="solution-inner">
+                            <div class="sol-header">
+                                <i class="fa-regular fa-lightbulb"></i> 精密學術級推導解析：
+                            </div>
+                            <div class="sol-body">
+                                <p><strong>1. Bode-Fano 守恆極限積分的物理推導與解讀：</strong></p>
+                                <p>對於一個並聯了電容 $C$ 與電阻 $R$ 的複數負載，其反射係數 $\Gamma(\omega)$ 受到複變函數留數定理與柯西積分定理的嚴格限制。其著名的守恆公式為：</p>
+                                <div class="formula-box">
+                                    $$\int_0^\infty \ln \frac{1}{|\Gamma(\omega)|} d\omega \le \frac{\pi}{R C}$$
+                                </div>
+                                <p>這項積分公式是射頻微波工程中最偉大的守恆定律之一，它揭示了無源阻抗匹配的終極天花板：</p>
+                                <ul>
+                                    <li>等號右側為 $\frac{\pi}{RC}$，這是一個僅由負載自身物理特性（$R$ 和 $C$）決定的常數！它代表了匹配網路所能挖掘的「總匹配能量上限（總面積）」。</li>
+                                    <li>被積函數為 $\ln(1/|\Gamma|)$，代表在特定頻率處的匹配深度（反射越小，$|\Gamma| \to 0$，則 $\ln(1/|\Gamma|) \to \infty$）。</li>
+                                    <li><strong>工程折衷指導：</strong> 這說明，如果我們要在一個很寬的帶寬 $\Delta\omega$ 上實現匹配，我們就不得不犧牲匹配深度，被迫接受一個較大的反射係數 $|\Gamma_m|$；反之，如果我們在某個頻率要求近乎為 0 的完美消噪反射（極深匹配），帶寬就必然會急劇縮小。**「窄帶深匹配」與「寬帶淺匹配」是不可兼得的物理物理宿命！**</li>
+                                </ul>
+
+                                <p><strong>2. 射頻非線性整流器（Rectifier）動態匹配挑戰：</strong></p>
+                                <p>在物聯網與射頻能量收集（RF Energy Harvesting）系統中，整流匹配網絡面臨著極其嚴峻的非線性挑戰：</p>
+                                <ul>
+                                    <li><span class="highlight-text">功率敏感性 (Power Sensitivity)</span>：整流二極體（如肖特基二極體 HSMS-285C）是一個強非線性元件。當輸入的 RF 功率從 $-20\text{ dBm}$ 增大到 $0\text{ dBm}$ 時，二極體的導通角改變，其等效並聯 junction 電容 $C_j$ 與等效動態電阻 $R_j$ 會發生數倍的劇烈變動！這導致整流阻抗在史密斯圓圖上大幅度游離漂移。</li>
+                                    <li><span class="highlight-text">頻率與負載協同漂移</span>：隨後級直流負載電阻 $R_L$ 的變動，整流輸入阻抗亦隨之變動，使靜態無源匹配網絡徹底失效。</li>
+                                    <li><span class="highlight-text">現代解套方案（可重構匹配網路）</span>：為了克服這一局限，現代射頻晶片引進了**可重構阻抗匹配網絡 (Reconfigurable Matching Network)**：使用 RF-MEMS 開關二極體或變容二極體（Varactor），通過檢測輸出電壓，即時動態調整匹配電路中的電感量和電容值，使匹配軌跡在圓圖上主動追踪漂移的二極體阻抗點，始終維持高效的換能增益與整流效率！</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        let currentSectionFilter = 'all';
+
+        // Toggle solution accordion
+        function toggleSolution(qNum) {
+            const solContainer = document.getElementById(`sol-${qNum}`);
+            const btn = solContainer.previousElementSibling;
+            const btnText = btn.querySelector('.btn-text');
+            const btnIcon = btn.querySelector('.btn-icon i');
+            
+            if (solContainer.style.maxHeight === "0px" || !solContainer.style.maxHeight) {
+                // Expand
+                solContainer.style.maxHeight = solContainer.scrollHeight + 100 + "px";
+                btn.classList.add('active');
+                btnText.textContent = "隱藏解題方法";
+                btnIcon.className = "fa-regular fa-eye-slash";
+                
+                // Trigger MathJax re-render for this card specifically
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise([solContainer]);
+                }
+            } else {
+                // Collapse
+                solContainer.style.maxHeight = "0px";
+                btn.classList.remove('active');
+                btnText.textContent = "顯示解題方法";
+                btnIcon.className = "fa-regular fa-eye";
+            }
+        }
+
+        // Toggle all solutions
+        function toggleAllSolutions(show) {
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach(card => {
+                // Only toggle if card is currently visible
+                if (card.style.display !== 'none') {
+                    const qNum = card.getAttribute('data-num');
+                    const solContainer = document.getElementById(`sol-${qNum}`);
+                    const btn = solContainer.previousElementSibling;
+                    const btnText = btn.querySelector('.btn-text');
+                    const btnIcon = btn.querySelector('.btn-icon i');
+                    
+                    if (show) {
+                        solContainer.style.maxHeight = solContainer.scrollHeight + 100 + "px";
+                        btn.classList.add('active');
+                        btnText.textContent = "隱藏解題方法";
+                        btnIcon.className = "fa-regular fa-eye-slash";
+                    } else {
+                        solContainer.style.maxHeight = "0px";
+                        btn.classList.remove('active');
+                        btnText.textContent = "顯示解題方法";
+                        btnIcon.className = "fa-regular fa-eye";
+                    }
+                }
+            });
+            
+            if (show && window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        // Filter by section
+        function filterSection(sectionId, btn) {
+            // Update active state of buttons
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            currentSectionFilter = sectionId;
+            
+            const filterStatus = document.getElementById('filter-status');
+            const sectionsMapping = {
+                'all': '全部題組',
+                'sec1': '3.1 匹配目的與功率流',
+                'sec2': '3.2 四分之一波長變換段',
+                'sec3': '3.3/3.4 複數旋轉與圓圖本質',
+                'sec4': '3.5 L型集中匹配與寄生',
+                'sec5': '3.6 單枝節分佈參數匹配',
+                'sec6': '3.7 雙枝節幾何與匹配禁區',
+                'sec7': '3.8 Q值頻寬與Bode-Fano極限'
+            };
+            filterStatus.textContent = "目前篩選：" + sectionsMapping[sectionId];
+            
+            applyFilterAndSearch();
+        }
+
+        // Search algorithm
+        function handleSearch() {
+            applyFilterAndSearch();
+        }
+
+        function applyFilterAndSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.question-card');
+            let showingCount = 0;
+            
+            cards.forEach(card => {
+                const sec = card.getAttribute('data-section');
+                const num = card.getAttribute('data-num');
+                const title = card.querySelector('.question-title').textContent.toLowerCase();
+                const desc = card.querySelector('.question-desc').textContent.toLowerCase();
+                
+                // Matches section filter?
+                const matchSec = (currentSectionFilter === 'all' || sec === currentSectionFilter);
+                
+                // Matches query?
+                const matchQuery = !query || 
+                                   num.includes(query) || 
+                                   title.includes(query) || 
+                                   desc.includes(query);
+                                   
+                if (matchSec && matchQuery) {
+                    card.style.display = 'block';
+                    showingCount++;
+                } else {
+                    card.style.display = 'none';
+                    // Collapse hidden cards to prevent visual glitch
+                    const solContainer = document.getElementById(`sol-${num}`);
+                    solContainer.style.maxHeight = "0px";
+                    const btn = solContainer.previousElementSibling;
+                    const btnText = btn.querySelector('.btn-text');
+                    const btnIcon = btn.querySelector('.btn-icon i');
+                    btn.classList.remove('active');
+                    btnText.textContent = "顯示解題方法";
+                    btnIcon.className = "fa-regular fa-eye";
+                }
+            });
+            
+            document.getElementById('showing-count').textContent = showingCount;
+            
+            // Show no results banner if 0 matches
+            let noResBanner = document.getElementById('no-results-banner');
+            if (showingCount === 0) {
+                if (!noResBanner) {
+                    noResBanner = document.createElement('div');
+                    noResBanner.id = 'no-results-banner';
+                    noResBanner.className = 'no-results';
+                    noResBanner.style.textAlign = 'center';
+                    noResBanner.style.padding = '3rem';
+                    noResBanner.style.background = 'var(--panel-bg)';
+                    noResBanner.style.borderRadius = 'var(--card-radius)';
+                    noResBanner.style.border = '1px dashed var(--neon-red)';
+                    noResBanner.innerHTML = '<h3 style="color: var(--neon-red); font-size: 1.3rem;">🔍 未查找到匹配的題組</h3><p style="margin-top: 0.5rem; color: var(--text-secondary)">嘗試換個關鍵字，例如 "Bode-Fano"、"自共振"、"雙枝節"、"等電阻圓" 或特定的題號。</p>';
+                    document.getElementById('questions-container').appendChild(noResBanner);
+                }
+            } else {
+                if (noResBanner) {
+                    noResBanner.remove();
+                }
+            }
+        }
+
+        // Back to top behavior
+        const backToTopBtn = document.getElementById("backToTopBtn");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.add("visible");
+            } else {
+                backToTopBtn.classList.remove("visible");
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>極化物理與方向圖幾何 (Lecture 4: Radiation & Patterns)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <span>天線輻射參數研讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 4: Radiation Parameters</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">64 / 64 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 1 ~ 3 CONTENT -->
+        <div id="page-1" class="page-content-card active">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 1 ~ 3 頁 (Page 1~3)
+                </div>
+                <h1 class="main-title">4.1 Antenna <span>Radiation Parameters</span></h1>
+                <p class="main-description">
+                    歡迎跨入天線學術與工程最為核心的板塊 —— **輻射參數 (Radiation Parameters)**。本章我們將揭秘決定天線空間能量分佈、傳輸效率與鏈路品質的物理指標。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 1 of 64</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-1" style="background: linear-gradient(135deg, #070e28 0%, #030514 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 350px;">
+                    <h2 style="font-family: var(--font-outfit); font-size: 2.3rem; font-weight: 800; color: white; margin: 0 0 10px 0;">Lecture 4<br>Radiation Parameters</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--color-primary); letter-spacing: 2px;">LECTURE 4: RADIATION PARAMETERS</p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-circle-info"></i> 導讀：為什麼我們需要定義如此繁多的輻射參數？</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        天線與傳統微波傳輸線路（如傳輸線、波導）最大的不同在於：傳統傳輸線是將電磁能量封鎖在封閉的物理邊界內進行「一維引導」；而天線則是將一維的導行波，完美轉換為朝著三維無限自由空間輻射的發散波。
+                        <br><br>
+                        因為空間多出了解析的維度，我們必須從多維物理視角來評估電磁能量的空間分佈特性：
+                        * **極化 (Polarization)**：描述空間中電磁波電場相量的振動軌跡（決定了接收端是否會因為天線偏角而產生嚴重的極化失配折損）。
+                        * **方向圖 (Radiation Pattern)**：定量描述天線在空間中各個立體方向上的能量發散強度分佈。
+                        * **方向性 (Directivity) 與增益 (Gain)**：定量表徵天線集中能量到特定主瓣方向的壓迫聚光能力。
+                        * **孔徑效率 (Aperture Efficiency)**：連接天線實體物理面積與其實際電磁接收能力的橋樑。
+                        本 Section 將率先攻克極化物理與方向圖的立體幾何本質！
+                    </div>
+                </div>
+                
+                <!-- 1D 導行波向 3D 自由空間輻射波轉換動態儀 -->
+                <div class="interactive-container" style="background: rgba(13, 19, 33, 0.85); border: 1px solid rgba(245, 158, 11, 0.15); border-radius: 16px; padding: 24px; margin-top: 24px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <div class="card-title" style="margin-bottom:12px;">
+                        <i class="fa-solid fa-satellite-dish" style="color:var(--color-primary);"></i>
+                        <span style="color:white; font-family:var(--font-outfit);">1D 導行波向 3D 自由空間輻射波轉換動態儀</span>
+                    </div>
+                    <p style="color:var(--text-secondary); font-size:0.8rem; margin-bottom:20px; line-height:1.5;">
+                        天線的本質是「換能器」。調節發射工作頻率，實時觀察雙導線內部緊密交變的「一維導行電磁波」如何在喇叭天線開口端，由於實體金屬邊界的消失，逐漸向外發散演變為「三維自由空間球面輻射波」的動態傳播與漣漪擴散過程。
+                    </p>
+
+                    <div class="slider-group" style="margin-bottom: 20px;">
+                        <div class="slider-label">
+                            <span>發射工作頻率 Frequency (1.0 ~ 3.0 GHz)</span>
+                            <span class="value" id="freq-1d3d-val">2.0 GHz</span>
+                        </div>
+                        <input type="range" id="freq-1d3d-slider" min="1.0" max="3.0" step="0.2" value="2.0" class="custom-slider">
+                    </div>
+
+                    <div style="background:#020617; border:1px solid rgba(255,255,255,0.05); border-radius:12px; aspect-ratio:16/9; position:relative; overflow:hidden; width:100%;">
+                        <canvas id="wave1D3DCanvas" width="550" height="260" style="width:100%; height:100%; display:block;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4 ~ 6 CONTENT (POLARIZATION) -->
+        <div id="page-4" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 4 ~ 6 頁 (Page 4~6)
+                </div>
+                <h1 class="main-title">Polarization of <span>Antennas</span></h1>
+                <p class="main-description">
+                    本頁深度解析天線極化 (Polarization) 的物理解析，探討電場相量在時間軸上的振動點軌跡以及圓極化、橢圓極化本質。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 4 of 64</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-4" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Polarization (1/3)
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.76rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Polarization Classification:</strong>
+                        <ul style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>Linear Polarization (線極化)</strong>: The electric field vector oscillates along a single line. (Phase difference $\Delta\phi = 0$ or $\pi$).</li>
+                            <li><strong>Circular Polarization (圓極化)</strong>: The E-field vector traces a circle. (Amplitude $E_x = E_y$, Phase difference $\Delta\phi = \pm\pi/2$).
+                                <br>
+                                <span style="color:var(--color-success); font-weight:bold;">RHCP (右手)</span>: Clockwise rotation toward propagation direction.
+                                <br>
+                                <span style="color:var(--color-warning); font-weight:bold;">LHCP (左手)</span>: Counter-clockwise rotation.
+                            </li>
+                            <li><strong>Elliptical Polarization (橢圓極化)</strong>: General case. Characterized by <strong>Axial Ratio (AR)</strong> ($1 \le \text{AR} < \infty$).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-wave-square"></i>
+                        <span>極化數學物理模型：從相量疊加直擊軸比 AR 本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        我們以朝著 $+z$ 方向傳播的平面簡諧電磁波為例，寫出其時間諧振下的瞬時電場向量表達式：
+                        $$\mathbf{\mathcal{E}}(z, t) = \hat{\mathbf{x}} E_{x0} \cos(\omega t - \beta z) + \hat{\mathbf{y}} E_{y0} \cos(\omega t - \beta z + \Delta\phi)$$
+                        其中 $\Delta\phi = \phi_y - \phi_x$ 為 $y$ 與 $x$ 正交偏振分量之間的相位差。
+                        <br><br>
+                        * **線極化 (Linear Polarization) 的幾何判定**：
+                          當相位差 **$\Delta\phi = 0$ 或 $\pi$** 時，正切比例 $\mathcal{E}_y / \mathcal{E}_x = \pm E_{y0} / E_{x0}$ 為一常數！電場向量在 $x-y$ 平面上的振動軌跡為一條直線，此時天線為典型的垂直或水平線極化天線。
+                        <br><br>
+                        * **圓極化 (Circular Polarization) 的臨界物理限制**：
+                          要產生完美的圓極化，必須同時嚴格滿足兩個條件：
+                          1. **振幅相等**：$E_{x0} = E_{y0}$。
+                          2. **正交相位差**：**$\Delta\phi = \pm \pi/2$ ($90^\circ$)**。
+                          * 當 $\Delta\phi = -\pi/2$ 時，電振向量繞行方向符合右手定則旋向，稱為**右手圓極化 (RHCP)**。
+                          * 當 $\Delta\phi = +\pi/2$ 時，為**左手圓極化 (LHCP)**。
+                          圓極化天線在衛星通信、GPS 導航中具有不可替代的物理優勢：因為電磁波在穿透大氣游離層時會產生嚴重的「法拉第旋轉效應（極化偏振角漂移）」，如果是線極化天線會引發近乎完全斷訊的阻斷，而圓極化天線無論角度如何旋轉，都能維持穩定的能量互鎖接收！
+                        <br><br>
+                        * **橢圓極化與軸比 (Axial Ratio, AR)**：
+                          如果振幅不相等，或相位差不為 $90^\circ$，軌跡退化為橢圓。我們定義橢圓長半軸與短半軸的比值為**軸比 (AR)**：
+                          $$\text{AR} = \frac{\text{Major Axis}}{\text{Minor Axis}} \quad (1 \le \text{AR} < \infty)$$
+                          在工程量測中，我們要求**理想圓極化的 AR = 1 (0 dB)**。在真正的圓極化天線產品規格中，通帶帶寬通常被定義為 **$\text{AR} \le 3\text{ dB}$ (AR $\approx 1.41$)** 的工作帶寬。高於 3 dB 則說明圓極化退化嚴重，極化效率大幅受挫。
+                    </div>
+                </div>
+                
+                <!-- 3D 時變極化電磁波傳播與空間螺旋線動態投影儀 -->
+                <div class="interactive-container" style="background: rgba(13, 19, 33, 0.85); border: 1px solid rgba(245, 158, 11, 0.15); border-radius: 16px; padding: 24px; margin-top: 24px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <div class="card-title" style="margin-bottom:12px;">
+                        <i class="fa-solid fa-chart-line" style="color:var(--color-primary);"></i>
+                        <span style="color:white; font-family:var(--font-outfit);">3D 時變電磁波傳播與極化空間螺旋線動態投影儀</span>
+                    </div>
+                    <p style="color:var(--text-secondary); font-size:0.8rem; margin-bottom:20px; line-height:1.5;">
+                        調節正交電場分量 $E_y$ 與 $E_x$ 的振幅比，以及相位差 $\Delta\phi$。實時觀察電磁波沿 Z 軸傳播時的空間波動分量、3D 合成電場空間螺旋線的動態旋轉，以及在最前端 X-Y 投影面上描繪出的極化軌跡（線極化、圓極化或橢圓極化）與實時軸比 AR 計算。
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>振幅比 Ey0 / Ex0 (Amplitude Ratio)</span>
+                                <span class="value" id="ratio-val">1.0</span>
+                            </div>
+                            <input type="range" id="ratio-slider" min="0.1" max="2.0" step="0.1" value="1.0" class="custom-slider">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>正交相位差 Δφ (Phase Difference)</span>
+                                <span class="value" id="phase-val">90°</span>
+                            </div>
+                            <input type="range" id="phase-slider" min="0" max="180" step="5" value="90" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;">
+                        <!-- Left: 3D Wave Propagation Canvas -->
+                        <div class="canvas-container" style="background:#020617; border:1px solid rgba(255,255,255,0.05); border-radius:12px; aspect-ratio:4/3; position:relative;">
+                            <canvas id="waveCanvas" width="400" height="300" style="width:100%; height:100%; display:block;"></canvas>
+                        </div>
+
+                        <!-- Right: Stats and Analysis -->
+                        <div class="stats-panel">
+                            <div class="stat-card">
+                                <span class="stat-card-title">極化類型 Polarization State</span>
+                                <span class="stat-card-value accent" id="pol-state-display" style="color:var(--color-primary);">圓極化 (Circular)</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-card-title">實時軸比 Axial Ratio (AR)</span>
+                                <span class="stat-card-value" id="ar-val-display">0.00 dB</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono); margin-top:2px;" id="ar-formula-display">
+                                    AR = 1.00 (0.00 dB)
+                                </span>
+                            </div>
+                            <div class="stat-card" style="background:rgba(14,165,233,0.02); border-color:rgba(14,165,233,0.15);">
+                                <span class="stat-card-title" style="color:var(--color-secondary);">極化旋向與工程含義 Sense of Rotation</span>
+                                <span class="stat-card-value" id="rot-sense-display" style="font-size:1.1rem; background:none; -webkit-text-fill-color:initial; color:white;">右手圓極化 (RHCP)</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted); line-height:1.4; margin-top:4px;" id="rot-desc-display">
+                                    沿傳播方向看去，電場向量隨時間呈順時針旋轉。常用於低軌衛星與 GPS 導航以抵抗法拉第旋轉。
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 7 CONTENT (SPHERICAL COORDINATES) -->
+        <div id="page-7" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 7 頁 (Page 7)
+                </div>
+                <h1 class="main-title">Spherical <span>Coordinate System</span></h1>
+                <p class="main-description">
+                    本頁介紹了天線遠場分析中不可或缺的球座標系統。所有空間波的擴散、方向圖幾何均架構在此球體微積分坐標之上。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 7 of 64</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-7" style="background: #090b16; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Spherical Coordinate System
+                    </div>
+                    
+                    <div style="display:flex; justify-content:center; align-items:center; width:100%; margin:20px 0;">
+                        <!-- Spherical geometry visual mimic -->
+                        <div style="background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:15px; text-align:center; width:80%; font-family:var(--font-mono); font-size:0.75rem;">
+                            <span style="color:var(--color-primary);">Radial Distance r</span>: Distance from origin.
+                            <br>
+                            <span style="color:var(--color-warning);">Elevation Angle θ</span>: Angle from +z axis (0 to 180°).
+                            <br>
+                            <span style="color:var(--color-success);">Azimuth Angle φ</span>: Angle from +x axis in x-y plane (0 to 360°).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>球座標與直角座標的微積分對照本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        天線輻射出的電磁波本質是**球面發散波**，其波前為一個同心球冠面。因此，在直角座標系下極為複雜的波動方程式，在球座標系下可以獲得無比優雅的單變量解。
+                        <br><br>
+                        * **座標轉換基本公式**：
+                          $$\begin{cases} 
+                          x = r \sin\theta \cos\phi \\
+                          y = r \sin\theta \sin\phi \\
+                          z = r \cos\theta 
+                          \end{cases}$$
+                          * $\theta$（仰角/緯角，Elevation angle）：從垂直 $+z$ 軸向下延伸至 $-z$ 軸，取值範圍為 $0 \le \theta \le \pi$ ($180^\circ$)。
+                          * $\phi$（方位角/經角，Azimuth angle）：在 $x-y$ 平面上繞 Z 軸旋轉，取值範圍為 $0 \le \phi \le 2\pi$ ($360^\circ$)。
+                        <br><br>
+                        * **球面積元 $dA$ 與微積分求解**：
+                          在天線的功率流積分與波束強度積分中，我們必須對球冠表面進行面積積分。
+                          當 $r$ 固定時，球面上的微小微分面積元（面積元素）為：
+                          $$\mathbf{dA = r^2 \sin\theta \, d\theta \, d\phi}$$
+                          這說明在兩極位置（$\theta \to 0$ 或 $\pi$），等 $\Delta\phi$ 寬度對應的物理物理弧長會迅速縮水趨近於 0（這與世界地圖在兩極的拉伸畸變是相同的道理）。因此，$\sin\theta$ 因子是天線能量球面積分中絕對不能漏掉的物理幾何權重！
+                    </div>
+                </div>
+                
+                <!-- 3D 立體互動球座標微積分面積元示教儀 -->
+                <div class="interactive-container" style="background: rgba(13, 19, 33, 0.85); border: 1px solid rgba(245, 158, 11, 0.15); border-radius: 16px; padding: 24px; margin-top: 24px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                    <div class="card-title" style="margin-bottom:12px;">
+                        <i class="fa-solid fa-compass" style="color:var(--color-primary);"></i>
+                        <span style="color:white; font-family:var(--font-outfit);">3D 立體互動球座標微積分面積元示教儀</span>
+                    </div>
+                    <p style="color:var(--text-secondary); font-size:0.8rem; margin-bottom:20px; line-height:1.5;">
+                        調節仰角 $\theta$ 與方位角 $\phi$ 滑桿，或使用滑鼠直接在左側 3D 畫布上<b>按住並旋轉</b>，實時以霓虹黃色高亮顯示對應的微分面積元 $dA = r^2 \sin\theta d\theta d\phi$。觀察當仰角 $\theta$ 靠近 $0^\circ$ (北極) 或 $90^\circ$ (赤道) 時，微分面積元隨 $\sin\theta$ 權重的物理收縮與擴張！
+                    </p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>觀測仰角 θ (Elevation Angle)</span>
+                                <span class="value" id="theta-coord-val">45.0°</span>
+                            </div>
+                            <input type="range" id="theta-coord-slider" min="5" max="175" step="5" value="45" class="custom-slider">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>觀測方位角 φ (Azimuth Angle)</span>
+                                <span class="value" id="phi-coord-val">60.0°</span>
+                            </div>
+                            <input type="range" id="phi-coord-slider" min="0" max="360" step="10" value="60" class="custom-slider">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;">
+                        <!-- Left: 3D Spherical Coordinate Canvas -->
+                        <div class="canvas-container" style="background:#020617; border:1px solid rgba(255,255,255,0.05); border-radius:12px; aspect-ratio:4/3; position:relative; overflow:hidden;">
+                            <canvas id="coordCanvas" width="400" height="300" style="width:100%; height:100%; display:block; cursor: grab;"></canvas>
+                        </div>
+
+                        <!-- Right: Stats and Analysis -->
+                        <div class="stats-panel">
+                            <div class="stat-card">
+                                <span class="stat-card-title">微分面積元寬度係數 Weighting Factor</span>
+                                <span class="stat-card-value accent" id="sin-weight-display" style="color:var(--color-primary);">sin(θ) = 0.707</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted); font-family:var(--font-mono); margin-top:2px;">
+                                    dA ➔ r² sin(θ) dθ dφ
+                                </span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-card-title">極化/方向幾何效應 Area Compression Ratio</span>
+                                <span class="stat-card-value" id="comp-ratio-display">70.71%</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted); line-height:1.4; margin-top:2px;">
+                                    相較於赤道面（最大微分面積元，sin(90°) = 1.0），當前位置的幾何面積佔比。
+                                </span>
+                            </div>
+                            <div class="stat-card" style="background:rgba(14,165,233,0.02); border-color:rgba(14,165,233,0.15);">
+                                <span class="stat-card-title" style="color:var(--color-secondary);">微積分幾何解析 Engineering Implications</span>
+                                <span style="font-size:0.75rem; color:var(--text-secondary); line-height:1.55; margin-top:4px;" id="coord-analysis-display">
+                                    當 θ 趨於 0° (北極) 時，sin(θ) 趨於 0，說明微分面積元在兩極收縮為點。在對天線方向性或總功率進行球面度積分時，若不加載 sin(θ) 因子，會導致兩極附近出現嚴重的人為物理偏差！
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 8 CONTENT (POLARIZATION BASIS CONVERSION) -->
+        <div id="page-8" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 8 頁 (Page 8)
+                </div>
+                <h1 class="main-title">Conversion of <span>Polarization Basis</span></h1>
+                <p class="main-description">
+                    本頁介紹了極化基底的互換轉換（線極化 $\leftrightarrow$ 圓極化基底），並剖析了交叉極化鑑別率在抗干擾設計中的物理地位。
+                </p>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>雙極化與基底互換：交叉極化鑑別率 (XPD)</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        任何空間中的電場向量，除了可以使用直角正交線極化基底 $(\hat{\mathbf{x}}, \hat{\mathbf{y}})$ 展開外，也可以等價使用一組**正交圓極化基底（右手圓極化 $\hat{\mathbf{r}}$ 與左手圓極化 $\hat{\mathbf{l}}$）**來進行無失真展開：
+                        $$\mathbf{E} = \hat{\mathbf{x}} E_x + \hat{\mathbf{y}} E_y = \hat{\mathbf{r}} E_r + \hat{\mathbf{l}} E_l$$
+                        其中，基底變換公式為：
+                        $$\hat{\mathbf{r}} = \frac{1}{\sqrt{2}} (\hat{\mathbf{x}} - j \hat{\mathbf{y}}), \quad \hat{\mathbf{l}} = \frac{1}{\sqrt{2}} (\hat{\mathbf{x}} + j \hat{\mathbf{y}})$$
+                        
+                        **交叉極化鑑別率 (Cross-Polarization Discrimination, XPD) 的工程實務**：
+                        在 5G MIMO 基地台天線中，為了使同一個頻點能傳輸雙倍的數據，我們採用了**「雙極化通信技術」**（通常是 $+45^\circ$ 與 $-45^\circ$ 正交偏振，或 RHCP 與 LHCP 圓極化雙通道）。
+                        如果天線隔離度不好，一個偏振通道的訊號會漏到另一個通道去，造成嚴重同頻自干擾。
+                        我們定量使用 XPD 來評估偏振隔離性能：
+                        $$\text{XPD} = 10 \log_{10} \left( \frac{P_{co}}{P_{cross}} \right) \quad (\text{dB})$$
+                        其中 $P_{co}$ 為主偏振（Co-polarization）有用接收功率，$P_{cross}$ 為漏過來的正交交叉偏振（Cross-polarization）干擾功率。在高性能基站天線設計中，我們要求覆蓋角內的 **XPD 必須大於 15 至 20 dB**，才能確保雙極化解複用通道的潔淨穩定。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 9 ~ 11 CONTENT (PATTERN DEFINITION) -->
+        <div id="page-9" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 9 ~ 11 頁 (Page 9~11)
+                </div>
+                <h1 class="main-title">Radiation <span>Pattern & Symmetry</span></h1>
+                <p class="main-description">
+                    本頁介紹了方向圖 (Radiation Pattern) 的定義與 3D 空間歸一化功率分佈特徵，對比了 Omnidirectional (全向) 與 Directional (定向) 天線。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 9 of 64</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-9" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Radiation Pattern Definition
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.76rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom: 6px;">Key Concepts:</strong>
+                        <p style="margin:0;">
+                            A mathematical or graphical representation of the radiation properties of the antenna as a function of space coordinates (θ, φ).
+                            <br><br>
+                            Typically measured in the <strong>Far-Field (遠場)</strong> region ($r > 2D^2 / \lambda$).
+                            <br>
+                            * <strong>Omnidirectional Pattern (全向)</strong>: Has a constant pattern in one plane (e.g., dipole donut shape).
+                            <br>
+                            * <strong>Directional Pattern (定向)</strong>: Focuses energy into a specific direction (narrow beam).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                        <span>遠場定義的邊界限界：為什麼一定要在遠場量測方向圖？</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        天線周圍的空間場，在物理上被嚴密劃分為三個完全不同的區域：
+                        1. **活性反應近場區 (Reactive Near-Field)**：$r < 0.62 \sqrt{D^3/\lambda}$。此區域電場與磁場相位差接近 $90^\circ$，不輻射實有功功率，能量主要以靜電場和靜磁場的電容電感反饋形式往返儲存於天線金屬表面。此時探頭靠得太近會嚴重干擾天線阻抗。
+                        2. **輻射近場區（Fresnel 區）**：$0.62 \sqrt{D^3/\lambda} < r < 2D^2/\lambda$。場的波形尚未合攏，波面複雜，方向圖形狀隨距離 $r$ 的改變而劇烈扭曲。
+                        3. **輻射遠場區（Fraunhofer 區）**：**$r \ge \frac{2D^2}{\lambda}$** (其中 $D$ 為天線最大實體尺寸，$\lambda$ 為波長)。
+                        
+                        **遠場量測的物理基石：**
+                        當距離滿足遠場界限後，球面波的發散曲率半徑極大，在天線孔徑範圍內的相位差已**小於 $22.5^\circ$ ($\lambda/16$ 相位差限界)**。這意味著：
+                        * 空間中 $E$ 與 $H$ 的**相位差為零**，電磁場呈現完美的 TEM 行進波動型態（坡印廷向量為純實數，代表純有功功率朝外奔流）。
+                        * 最核心的特徵：**天線方向圖的相對幾何形狀（各個角度上的強度比值）不再隨距離 $r$ 的增加而發生任何改變！**它已經完美定型。這就是為什麼，天線的方向圖規格全部建立在「遠場遠場」的量測基礎之上。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 12 ~ 13 CONTENT (2D POLAR & DECIBEL MAPS) -->
+        <div id="page-12" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 12 ~ 13 頁 (Page 12~13)
+                </div>
+                <h1 class="main-title">2D Polar Coordinate <span>& Decibel Scales</span></h1>
+                <p class="main-description">
+                    本頁介紹了方向圖的 2D 極座標展現型態與分貝對數尺度 (Decibel Scale) 渲染。對數尺度是展示天線微弱副瓣的必備工具。
+                </p>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>線性尺度 vs. 對數尺度方向圖的物理視覺對比</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在天線文檔和測量軟體中，方向圖有兩種標準坐標刻度形式：
+                        1. **歸一化線性功率尺度 (Linear scale, $U(\theta)$)**：取值範圍為 $0 \le U \le 1.0$。線性方向圖的優點是**能直觀展示主瓣的胖瘦與能量分佈**；但它的致命痛點在於，那些微小的副瓣（Side-lobes，數值常低於 0.05）在圖上被縮小成肉眼無法辨識的小凸起，工程細節完全被掩蓋。
+                        2. **歸一化對數分貝尺度 (Decibel scale, $U_{dB}(\theta)$)**：
+                           $$U_{dB}(\theta) = 10 \log_{10} \left[ U(\theta) \right] \quad (\text{dB})$$
+                           其中心點通常標記為 $0\text{ dB}$ (主瓣頂峰)，圓圖邊緣向外收縮到 $-30\text{ dB}$ 或 $-40\text{ dB}$。
+                           
+                        **對數尺度的工程靈魂：**
+                        在對數尺度下，$-20\text{ dB}$ 的副瓣（其真實功率僅為主瓣的 $1\%$）在對數圓圖上依然能清晰、精美地展示出其高度與結構！這對於天線工程師在微調電路以壓低副瓣電平（SLL，確保基地台能量不洩漏到不需要的死角，避免對鄰近頻點產生同頻串擾）時，提供了無比精準的視覺輔助！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 14 ~ 15 CONTENT & 3D INTERACTIVE VISUALIZER -->
+        <div id="page-14" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-primary);"></i> 當前研讀章節：第 14 ~ 15 頁 (Page 14~15) - 3D 實時交互天線方向圖與 HPBW 分析儀
+                </div>
+                <h1 class="main-title">Antenna Principal <span>Plane Patterns</span></h1>
+                <p class="main-description">
+                    本頁介紹了天線主切面（E-Plane 與 H-Plane）特徵，並配備了最核心的 **3D 實時交互天線方向圖仿真分析儀**。
+                </p>
+            </div>
+
+            <!-- 3D Directional Pattern Simulator -->
+            <div class="section-container">
+                <div class="card" style="border: 1px solid var(--color-primary); background: linear-gradient(135deg, rgba(0, 242, 254, 0.03) 0%, rgba(9, 11, 17, 0.6) 100%);">
+                    <div class="card-title" style="color: var(--color-primary);">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>3D 實時交互天線方向圖與 E/H 主切面分析儀 (3D Radiation Pattern & HPBW Analyzer)</span>
+                    </div>
+                    <div class="card-text">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-secondary);">
+                            選擇天線輻射源類型並微調方向性參數 $n$，左側 3D 仿真儀會高頻渲染出可 3D 任意旋轉的天線立體方向圖！右側則同步生成 2D 極座標 E/H 主切面投影，實時標註並計算 <b>HPBW</b> 與 <b>FNBW</b> 電氣度數！
+                        </p>
+
+                        <!-- Layout -->
+                        <div style="display: grid; grid-template-columns: 310px 1fr; gap: 20px; background: rgba(0,0,0,0.45); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); align-items: stretch;">
+                            <!-- Control Panel -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; border-right: 1px dashed rgba(255,255,255,0.08); padding-right: 20px; font-family: var(--font-inter);">
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-primary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px;">
+                                    天線物理類型選型
+                                </div>
+                                
+                                <!-- Antenna Type selection -->
+                                <div>
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); display:block; margin-bottom:4px;">天線輻射源:</span>
+                                    <select id="select-ant-type" style="width:100%; background:rgba(255,255,255,0.05); color:white; border:1px solid rgba(255,255,255,0.15); border-radius:5px; padding:5px 8px; font-size:0.65rem; font-weight:600; outline:none; cursor:pointer;">
+                                        <option value="inf-dipole" style="background:#0f172a;">微小偶極天線 (Infinitesimal Dipole)</option>
+                                        <option value="cos-n" style="background:#0f172a;" selected>高方向性波束 (U = cosⁿ θ)</option>
+                                        <option value="isotropic" style="background:#0f172a;">各向同性源 (Isotropic Source)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Directional Parameter n (cos^n) -->
+                                <div id="panel-param-n">
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white; font-family: var(--font-mono);">
+                                        <span>方向性集束參數 n:</span>
+                                        <span id="val-param-n" style="color: var(--color-primary); font-weight:700;">4.00</span>
+                                    </div>
+                                    <input type="range" id="slide-param-n" min="1.0" max="15.0" step="0.5" value="4.0" style="width: 100%; margin-top: 4px; accent-color: var(--color-primary);">
+                                </div>
+
+                                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-secondary); font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 4px; margin-top:10px;">
+                                    3D 相機旋轉控制
+                                </div>
+
+                                <!-- Camera Rotation Alpha -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>水平旋轉角 Alpha:</span>
+                                        <span id="val-rot-a" style="color: var(--color-secondary); font-weight:800;">45°</span>
+                                    </div>
+                                    <input type="range" id="slide-rot-a" min="-180" max="180" step="2" value="45" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <!-- Camera Rotation Beta -->
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: white;">
+                                        <span>俯仰角度 Beta:</span>
+                                        <span id="val-rot-b" style="color: var(--color-secondary); font-weight:800;">30°</span>
+                                    </div>
+                                    <input type="range" id="slide-rot-b" min="-90" max="90" step="2" value="30" style="width: 100%; margin-top: 4px; accent-color: var(--color-secondary);">
+                                </div>
+
+                                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; font-size: 0.65rem; color: var(--text-muted); line-height: 1.5; margin-top: 5px;">
+                                    <i class="fa-solid fa-circle-question"></i> 您可以直接在左側 3D 畫布上<b>按住滑鼠拖曳</b>以實現 3D 即時旋轉！
+                                </div>
+                            </div>
+
+                            <!-- Dual Canvas Console -->
+                            <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; flex: 1;">
+                                    <!-- Left: 3D Pattern Canvas -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 310px; position:relative;">
+                                        <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-primary); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-primary); background:rgba(0,242,254,0.1);">3D POWER PATTERN</div>
+                                        <canvas id="canvas-3d-pattern" width="280" height="280" style="max-height: 280px; max-width: 280px; cursor: grab;"></canvas>
+                                    </div>
+
+                                    <!-- Right: 2D Polar Plane Pattern -->
+                                    <div style="background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 10px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height: 310px; position:relative;">
+                                        <div style="position:absolute; top:8px; left:8px; font-family:var(--font-outfit); font-size:0.6rem; color:var(--color-success); font-weight:bold; padding:2px 6px; border-radius:10px; border:1px solid var(--color-success); background:rgba(0,245,160,0.1);">2D POLAR PLANE (θ)</div>
+                                        <canvas id="canvas-2d-polar" width="280" height="280" style="max-height: 280px; max-width: 280px;"></canvas>
+                                    </div>
+                                </div>
+
+                                <!-- Mathematical output box -->
+                                <div id="math-pattern-steps" style="background: rgba(0,0,0,0.35); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); padding: 12px; font-family: var(--font-inter); font-size: 0.76rem; color: var(--text-secondary); line-height: 1.6;">
+                                    <!-- Dynamic step math outputs -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator Javascript -->
+            <script>
+            let isDragging3D = false;
+            let startMouseX = 0;
+            let startMouseY = 0;
+            let startRotA = 45;
+            let startRotB = 30;
+
+            function updatePatternVisualizer() {
+                const type = document.getElementById('select-ant-type').value;
+                const n = parseFloat(document.getElementById('slide-param-n').value);
+                const rotA = parseFloat(document.getElementById('slide-rot-a').value);
+                const rotB = parseFloat(document.getElementById('slide-rot-b').value);
+                
+                document.getElementById('val-param-n').innerText = n.toFixed(2);
+                document.getElementById('val-rot-a').innerText = rotA + '°';
+                document.getElementById('val-rot-b').innerText = rotB + '°';
+                
+                const panelN = document.getElementById('panel-param-n');
+                if (type === 'cos-n') {
+                    panelN.style.opacity = '1';
+                    panelN.style.pointerEvents = 'auto';
+                } else {
+                    panelN.style.opacity = '0.3';
+                    panelN.style.pointerEvents = 'none';
+                }
+                
+                // Calculate HPBW and FNBW values
+                let hpbw = 0;
+                let fnbw = 0;
+                let math_desc = "";
+                
+                if (type === 'isotropic') {
+                    hpbw = 180;
+                    fnbw = 180;
+                    math_desc = `
+                        <div style="background: rgba(0, 242, 254, 0.02); border-left:3px solid var(--color-primary); padding:8px; border-radius:4px;">
+                            <strong>各向同性天線源 (Isotropic Radiator)：</strong>
+                            各方向輻射場強完全均等。其輻射強度分佈 $U(\\theta, \\phi) = 1.0$。
+                            <br>
+                            波束電氣角度：$\\text{HPBW} = 180^\\circ$ (全向)，第一零點波束寬：$\\text{FNBW} = 180^\\circ$。此為純粹的學術理想極限，自然界中不可能存在真正的各向同性偏振天線。
+                        </div>
+                    `;
+                } else if (type === 'inf-dipole') {
+                    // U = sin^2(theta)
+                    // HPBW: sin^2(theta) = 0.5 => sin(theta) = 0.707 => theta = 45° or 135° => HPBW = 90°
+                    hpbw = 90.0;
+                    fnbw = 180.0;
+                    math_desc = `
+                        <div style="background: rgba(0, 242, 254, 0.02); border-left:3px solid var(--color-success); padding:8px; border-radius:4px;">
+                            <strong>微小偶極天線 (Infinitesimal Dipole) 輻射特徵：</strong>
+                            輻射強度分佈滿足經典的電小偶極波：$U(\\theta) = \\sin^2\\theta$ (與方位角 $\\phi$ 無關，呈現 Omnidirectional 甜甜圈形狀)。
+                            <br>
+                            * **半功率波束寬 (HPBW)**：$\\sin^2\\theta_{hp} = 0.5 \\implies \\theta_{hp} = 45^\\circ$ 且 $135^\\circ$。因此 $\\text{HPBW} = 135^\\circ - 45^\\circ = \\mathbf{90.0^\\circ}$。
+                            <br>
+                            * **第一零點波束寬 (FNBW)**：$\\sin^2\\theta_{fn} = 0 \\implies \\theta_{fn} = 0^\\circ$ 且 $180^\\circ$。因此 $\\text{FNBW} = \\mathbf{180.0^\\circ}$。
+                        </div>
+                    `;
+                } else if (type === 'cos-n') {
+                    // U = cos^n(theta)  (defined for 0 <= theta <= 90°)
+                    // HPBW: cos^n(theta) = 0.5 => theta_hp = cos^-1( (0.5)^(1/n) )
+                    const half_th = Math.acos(Math.pow(0.5, 1.0 / n));
+                    hpbw = (2 * half_th * 180.0 / Math.PI);
+                    fnbw = 180.0; // goes to zero at 90°
+                    math_desc = `
+                        <div style="background: rgba(0, 242, 254, 0.02); border-left:3px solid var(--color-warning); padding:8px; border-radius:4px;">
+                            <strong>高方向性集束天線源 (U = cosⁿ θ)：</strong>
+                            輻射強度分佈隨著餘弦係數 $n = ${n.toFixed(2)}$ 的增大而急劇集中於 $+z$ 上半球：$U(\\theta) = \\cos^{2n}(\\theta) = \\cos^{2 \\times ${ (n/2).toFixed(2) }}\\theta$。
+                            <br>
+                            * **半功率波束寬 (HPBW) 推導**：
+                            $$\\cos^n\\theta_{hp} = 0.5 \\implies \\theta_{hp} = \\cos^{-1}\\left( 0.5^{1/${n.toFixed(1)}} \\right) = ${(half_th*180/Math.PI).toFixed(1)}^\\circ$$
+                            因此，總雙向半功率波束夾角為：$\\text{HPBW} = 2 \\theta_{hp} = \\mathbf{${hpbw.toFixed(1)}^\\circ}$。此仿真儀展示了隨 $n$ 增大，波束如何被壓縮聚光。
+                        </div>
+                    `;
+                }
+                
+                document.getElementById('math-pattern-steps').innerHTML = math_desc;
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise([document.getElementById('math-pattern-steps')]);
+                }
+                
+                // Draw 3D Canvas
+                draw3DPattern(type, n, rotA, rotB);
+                
+                // Draw 2D Polar Coordinate Plane
+                draw2DPolar(type, n, hpbw);
+            }
+
+            function draw3DPattern(type, n, alpha, beta) {
+                const canvas = document.getElementById('canvas-3d-pattern');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const r_scale = w * 0.42;
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                // Draw 3D Axis background
+                const rad_a = alpha * Math.PI / 180;
+                const rad_b = beta * Math.PI / 180;
+                
+                // 3D projection transformer
+                function project3D(x, y, z) {
+                    // Rotate around Y axis (Alpha)
+                    let x1 = x * Math.cos(rad_a) - z * Math.sin(rad_a);
+                    let z1 = x * Math.sin(rad_a) + z * Math.cos(rad_a);
+                    
+                    // Rotate around X axis (Beta)
+                    let y2 = y * Math.cos(rad_b) - z1 * Math.sin(rad_b);
+                    let z2 = y * Math.sin(rad_b) + z1 * Math.cos(rad_b);
+                    
+                    return {
+                        x: cx + x1 * r_scale,
+                        y: cy - y2 * r_scale,
+                        depth: z2
+                    };
+                }
+                
+                // Draw Axis lines
+                const xAxis = [project3D(-1.2, 0, 0), project3D(1.2, 0, 0)];
+                const yAxis = [project3D(0, -1.2, 0), project3D(0, 1.2, 0)];
+                const zAxis = [project3D(0, 0, -1.2), project3D(0, 0, 1.2)];
+                
+                ctx.lineWidth = 0.8;
+                ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+                
+                // Draw X (Redish)
+                ctx.beginPath(); ctx.moveTo(xAxis[0].x, xAxis[0].y); ctx.lineTo(xAxis[1].x, xAxis[1].y); ctx.stroke();
+                // Draw Y (Greenish)
+                ctx.beginPath(); ctx.moveTo(yAxis[0].x, yAxis[0].y); ctx.lineTo(yAxis[1].x, yAxis[1].y); ctx.stroke();
+                // Draw Z (Blueish)
+                ctx.strokeStyle = 'rgba(0, 242, 254, 0.3)';
+                ctx.beginPath(); ctx.moveTo(zAxis[0].x, zAxis[0].y); ctx.lineTo(zAxis[1].x, zAxis[1].y); ctx.stroke();
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.7)';
+                ctx.font = '7px monospace';
+                ctx.fillText('+z', zAxis[1].x + 4, zAxis[1].y);
+                ctx.fillText('+x', xAxis[1].x + 4, xAxis[1].y);
+                ctx.fillText('+y', yAxis[1].x + 4, yAxis[1].y);
+
+                // Compute 3D radiation pattern mesh
+                const num_theta = 24;
+                const num_phi = 24;
+                const meshPolygons = [];
+                
+                for (let i = 0; i < num_theta; i++) {
+                    const th1 = (i / num_theta) * Math.PI;
+                    const th2 = ((i + 1) / num_theta) * Math.PI;
+                    
+                    for (let j = 0; j < num_phi; j++) {
+                        const ph1 = (j / num_phi) * 2 * Math.PI;
+                        const ph2 = ((j + 1) / num_phi) * 2 * Math.PI;
+                        
+                        function getR(th, ph) {
+                            if (type === 'isotropic') return 0.8;
+                            if (type === 'inf-dipole') return Math.sin(th) * Math.sin(th);
+                            if (type === 'cos-n') {
+                                if (th > Math.PI / 2) return 0; // only forward beam
+                                return Math.pow(Math.cos(th), n);
+                            }
+                            return 0.8;
+                        }
+                        
+                        const r11 = getR(th1, ph1);
+                        const r12 = getR(th1, ph2);
+                        const r21 = getR(th2, ph1);
+                        const r22 = getR(th2, ph2);
+                        
+                        const p11 = project3D(r11 * Math.sin(th1) * Math.cos(ph1), r11 * Math.sin(th1) * Math.sin(ph1), r11 * Math.cos(th1));
+                        const p12 = project3D(r12 * Math.sin(th1) * Math.cos(ph2), r12 * Math.sin(th1) * Math.sin(ph2), r12 * Math.cos(th1));
+                        const p21 = project3D(r21 * Math.sin(th2) * Math.cos(ph1), r21 * Math.sin(th2) * Math.sin(ph1), r21 * Math.cos(th2));
+                        const p22 = project3D(r22 * Math.sin(th2) * Math.cos(ph2), r22 * Math.sin(th2) * Math.sin(ph2), r22 * Math.cos(th2));
+                        
+                        const avg_depth = (p11.depth + p12.depth + p21.depth + p22.depth) / 4;
+                        const avg_r = (r11 + r12 + r21 + r22) / 4;
+                        
+                        meshPolygons.push({
+                            pts: [p11, p12, p22, p21],
+                            depth: avg_depth,
+                            r: avg_r
+                        });
+                    }
+                }
+                
+                // Sort polygons by depth (Painters algorithm for standard 3D rendering)
+                meshPolygons.sort((a, b) => a.depth - b.depth);
+                
+                // Draw polygons
+                meshPolygons.forEach(poly => {
+                    if (poly.r < 0.02) return; // skip center zero
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
+                    for(let k = 1; k < 4; k++) {
+                        ctx.lineTo(poly.pts[k].x, poly.pts[k].y);
+                    }
+                    ctx.closePath();
+                    
+                    // Color based on radiation magnitude (heat map gradient)
+                    // Magnitude is from 0.0 to 1.0. Let's map from blue (200 HSL) to pink (320 HSL)
+                    const hue = 200 + poly.r * 120;
+                    ctx.fillStyle = `hsla(${hue}, 85%, 48%, 0.35)`;
+                    ctx.fill();
+                    
+                    ctx.strokeStyle = `hsla(${hue}, 85%, 55%, 0.25)`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                });
+            }
+
+            function draw2DPolar(type, n, hpbw) {
+                const canvas = document.getElementById('canvas-2d-polar');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+                const r_max = w * 0.43;
+                
+                ctx.clearRect(0, 0, w, h);
+                
+                // 1. Draw polar grids (concentric circles)
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.lineWidth = 0.8;
+                for (let r_step = 0.2; r_step <= 1.0; r_step += 0.2) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r_max * r_step, 0, 2*Math.PI);
+                    ctx.stroke();
+                }
+                
+                // Draw polar angular grid lines (30 deg steps)
+                for (let ang = 0; ang < 360; ang += 30) {
+                    const rad = ang * Math.PI / 180;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(cx + Math.cos(rad)*r_max, cy + Math.sin(rad)*r_max);
+                    ctx.stroke();
+                }
+                
+                // 2. Draw HPBW Sector Highlight
+                if (hpbw > 0 && hpbw < 180) {
+                    ctx.fillStyle = 'rgba(0, 245, 160, 0.08)'; // Light neon-green
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    const hp_half_rad = (hpbw / 2) * Math.PI / 180;
+                    // In canvas, y goes down. The main lobe is directed along +z (upward, which is angle -90 deg)
+                    ctx.arc(cx, cy, r_max, -Math.PI/2 - hp_half_rad, -Math.PI/2 + hp_half_rad);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Draw boundary lines
+                    ctx.strokeStyle = 'rgba(0, 245, 160, 0.45)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(cx + Math.cos(-Math.PI/2 - hp_half_rad)*r_max, cy + Math.sin(-Math.PI/2 - hp_half_rad)*r_max);
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(cx + Math.cos(-Math.PI/2 + hp_half_rad)*r_max, cy + Math.sin(-Math.PI/2 + hp_half_rad)*r_max);
+                    ctx.stroke();
+                    
+                    // Text label for HPBW
+                    ctx.fillStyle = 'var(--color-success)';
+                    ctx.font = 'bold 8.5px Inter';
+                    ctx.fillText('HPBW = ' + hpbw.toFixed(1) + '°', cx - 40, cy - r_max * 0.72);
+                }
+                
+                // 3. Plot 2D Pattern Curve
+                // Let's trace theta from 0 to 360 deg
+                ctx.strokeStyle = 'var(--color-primary)';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                
+                const num_pts = 180;
+                for (let i = 0; i <= num_pts; i++) {
+                    const ang_deg = (i / num_pts) * 360;
+                    const rad = ang_deg * Math.PI / 180;
+                    
+                    // Map angle to standard radiation theta
+                    // The main beam is directed along -PI/2 (which is vertical UP)
+                    const theta = Math.abs(ang_deg - 90) * Math.PI / 180; // theta relative to vertical axis
+                    
+                    let r = 0;
+                    if (type === 'isotropic') r = 0.8;
+                    else if (type === 'inf-dipole') {
+                        r = Math.sin(theta) * Math.sin(theta);
+                    } else if (type === 'cos-n') {
+                        if (theta > Math.PI / 2) r = 0;
+                        else r = Math.pow(Math.cos(theta), n);
+                    }
+                    
+                    const draw_r = r * r_max;
+                    const px = cx + draw_r * Math.cos(rad);
+                    const py = cy + draw_r * Math.sin(rad); // y goes down
+                    
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            }
+
+            // Mouse interactive dragging logic for 3D rotate
+            function init3DDragHandlers() {
+                const canvas = document.getElementById('canvas-3d-pattern');
+                if (!canvas) return;
+                
+                canvas.addEventListener('mousedown', (e) => {
+                    isDragging3D = true;
+                    startMouseX = e.clientX;
+                    startMouseY = e.clientY;
+                    startRotA = parseFloat(document.getElementById('slide-rot-a').value);
+                    startRotB = parseFloat(document.getElementById('slide-rot-b').value);
+                    canvas.style.cursor = 'grabbing';
+                });
+                
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging3D) return;
+                    const dx = e.clientX - startMouseX;
+                    const dy = e.clientY - startMouseY;
+                    
+                    // Map mouse motion to angles
+                    let newRotA = startRotA - dx * 0.5;
+                    let newRotB = startRotB + dy * 0.5;
+                    
+                    // Clamp
+                    if (newRotA > 180) newRotA -= 360;
+                    if (newRotA < -180) newRotA += 360;
+                    if (newRotB > 90) newRotB = 90;
+                    if (newRotB < -90) newRotB = -90;
+                    
+                    document.getElementById('slide-rot-a').value = newRotA.toFixed(0);
+                    document.getElementById('slide-rot-b').value = newRotB.toFixed(0);
+                    updatePatternVisualizer();
+                });
+                
+                window.addEventListener('mouseup', () => {
+                    if (isDragging3D) {
+                        isDragging3D = false;
+                        canvas.style.cursor = 'grab';
+                    }
+                });
+            }
+
+            // Register page visualizer initialization
+            window["initPageL4_14"] = function() {
+                const elements = [
+                    'slide-param-n', 'slide-rot-a', 'slide-rot-b', 'select-ant-type'
+                ];
+                elements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', updatePatternVisualizer);
+                        if (el.tagName === 'SELECT') {
+                            el.addEventListener('change', updatePatternVisualizer);
+                        }
+                    }
+                });
+                init3DDragHandlers();
+                updatePatternVisualizer();
+            };
+
+            // 3D 極化電磁波空間傳播螺旋線仿真動態儀 JS
+            let waveAnimFrameId = null;
+            function initPageL4_4() {
+                const canvas = document.getElementById("waveCanvas");
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+                
+                const ratioSlider = document.getElementById("ratio-slider");
+                const phaseSlider = document.getElementById("phase-slider");
+                const ratioVal = document.getElementById("ratio-val");
+                const phaseVal = document.getElementById("phase-val");
+                
+                const polStateDisplay = document.getElementById("pol-state-display");
+                const arValDisplay = document.getElementById("ar-val-display");
+                const arFormulaDisplay = document.getElementById("ar-formula-display");
+                const rotSenseDisplay = document.getElementById("rot-sense-display");
+                const rotDescDisplay = document.getElementById("rot-desc-display");
+                
+                let time = 0;
+                
+                function updateReadouts() {
+                    const ratio = parseFloat(ratioSlider.value);
+                    const phaseDeg = parseInt(phaseSlider.value);
+                    
+                    ratioVal.innerText = ratio.toFixed(1);
+                    phaseVal.innerText = phaseDeg + "°";
+                    
+                    // 計算軸比 AR
+                    const deltaPhi = (phaseDeg * Math.PI) / 180;
+                    const sumE = 1.0 + ratio * ratio;
+                    const diffE = 1.0 - ratio * ratio;
+                    const term = Math.sqrt(diffE * diffE + 4 * ratio * ratio * Math.cos(deltaPhi) * Math.cos(deltaPhi));
+                    
+                    const major = Math.sqrt(0.5 * (sumE + term));
+                    const minor = Math.sqrt(0.5 * (sumE - term));
+                    
+                    const AR = minor > 0.001 ? (major / minor) : 99.0;
+                    const AR_dB = 20 * Math.log10(AR);
+                    
+                    let polState = "";
+                    let rotSense = "";
+                    let rotDesc = "";
+                    let accentColor = "var(--color-primary)";
+                    
+                    if (phaseDeg === 0 || phaseDeg === 180) {
+                        polState = "線極化 (Linear)";
+                        rotSense = "無旋向 (No Rotation)";
+                        rotDesc = "電場振動軌跡在垂直傳播方向上呈一條斜直線。接收天線存在嚴重的方向偏角失配風險，極化損失因子 PLF 呈 cos²θ 衰減。";
+                        accentColor = "#cbd5e1";
+                        arValDisplay.innerText = "∞ dB";
+                        arFormulaDisplay.innerText = "長短軸比趨於無限大";
+                    } else if (Math.abs(ratio - 1.0) < 0.05 && Math.abs(phaseDeg - 90) < 2) {
+                        polState = "右手圓極化 (RHCP)";
+                        rotSense = "順時針旋轉 (RHCP)";
+                        rotDesc = "電場向量振幅相等且正交相差 90°，在空間中畫出完美的右旋圓形螺旋線。抗大氣法拉第旋轉干擾性能極佳，常用於衛星與 GPS 通信。";
+                        accentColor = "var(--color-accent)";
+                        arValDisplay.innerText = "0.00 dB";
+                        arFormulaDisplay.innerText = "AR = 1.00 (理想圓極化)";
+                    } else {
+                        polState = "橢圓極化 (Elliptical)";
+                        rotSense = phaseDeg < 90 ? "右旋橢圓 (Right-Handed)" : "左旋橢圓 (Left-Handed)";
+                        rotDesc = "一般非正交或不等幅狀態，電場向量振動軌跡為橢圓，空間中螺旋線長短軸不等。軸比大於 3 dB 時圓極化品質將嚴重惡化。";
+                        accentColor = "var(--color-primary)";
+                        arValDisplay.innerText = AR_dB.toFixed(2) + " dB";
+                        arFormulaDisplay.innerText = `長短軸比: ${AR.toFixed(2)} (dB: ${AR_dB.toFixed(2)})`;
+                    }
+                    
+                    polStateDisplay.innerText = polState;
+                    polStateDisplay.style.color = accentColor;
+                    rotSenseDisplay.innerText = rotSense;
+                    rotDescDisplay.innerText = rotDesc;
+                }
+                
+                function draw() {
+                    const W = canvas.width;
+                    const H = canvas.height;
+                    ctx.clearRect(0, 0, W, H);
+                    
+                    ctx.fillStyle = "#020617";
+                    ctx.fillRect(0, 0, W, H);
+                    
+                    const ratio = parseFloat(ratioSlider.value);
+                    const phaseDeg = parseInt(phaseSlider.value);
+                    const phaseRad = (phaseDeg * Math.PI) / 180;
+                    
+                    const zStart = { x: 45, y: 215 };
+                    const zEnd = { x: 235, y: 95 };
+                    
+                    const getZPos = (t_percent) => {
+                        return {
+                            x: zStart.x + t_percent * (zEnd.x - zStart.x),
+                            y: zStart.y + t_percent * (zEnd.y - zStart.y)
+                        };
+                    };
+                    
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+                    ctx.lineWidth = 1;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(zStart.x, zStart.y);
+                    ctx.lineTo(zEnd.x, zEnd.y);
+                    ctx.stroke();
+                    
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+                    ctx.beginPath();
+                    ctx.moveTo(zStart.x, zStart.y - 60); ctx.lineTo(zStart.x, zStart.y + 20);
+                    ctx.moveTo(zStart.x - 20, zStart.y); ctx.lineTo(zStart.x + 60, zStart.y);
+                    ctx.stroke();
+                    
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+                    ctx.font = "8px var(--font-mono)";
+                    ctx.fillText("Ex (x-axis)", zStart.x - 10, zStart.y - 65);
+                    ctx.fillText("Ey (y-axis)", zStart.x + 65, zStart.y + 3);
+                    ctx.fillText("Propagation Z ➔", zEnd.x + 5, zEnd.y - 5);
+                    
+                    const projCX = 320;
+                    const projCY = 150;
+                    const projRadius = 55;
+                    
+                    ctx.strokeStyle = "rgba(255,255,255,0.04)";
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.arc(projCX, projCY, projRadius, 0, 2*Math.PI);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(projCX - projRadius - 10, projCY); ctx.lineTo(projCX + projRadius + 10, projCY);
+                    ctx.moveTo(projCX, projCY - projRadius - 10); ctx.lineTo(projCX, projCY + projRadius + 10);
+                    ctx.stroke();
+                    
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+                    ctx.fillText("Ex", projCX - 4, projCY - projRadius - 12);
+                    ctx.fillText("Ey", projCX + projRadius + 12, projCY + 3);
+                    
+                    const steps = 100;
+                    const ampScale = 28;
+                    const exPoints = [];
+                    const eyPoints = [];
+                    const helixPoints = [];
+                    
+                    for (let i = 0; i <= steps; i++) {
+                        const t_pct = i / steps;
+                        const z_pos = getZPos(t_pct);
+                        const bz = t_pct * 3 * Math.PI;
+                        
+                        const Ex = Math.cos(time - bz) * ampScale;
+                        const Ey = ratio * Math.cos(time - bz + phaseRad) * ampScale;
+                        
+                        const px_ex = { x: z_pos.x, y: z_pos.y - Ex };
+                        const px_ey = { x: z_pos.x + Ey, y: z_pos.y };
+                        const px_helix = { x: z_pos.x + Ey, y: z_pos.y - Ex };
+                        
+                        exPoints.push(px_ex);
+                        eyPoints.push(px_ey);
+                        helixPoints.push(px_helix);
+                    }
+                    
+                    ctx.strokeStyle = "rgba(239, 68, 68, 0.28)";
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(exPoints[0].x, exPoints[0].y);
+                    for(let i = 1; i <= steps; i++) ctx.lineTo(exPoints[i].x, exPoints[i].y);
+                    ctx.stroke();
+                    
+                    ctx.strokeStyle = "rgba(14, 165, 233, 0.28)";
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(eyPoints[0].x, eyPoints[0].y);
+                    for(let i = 1; i <= steps; i++) ctx.lineTo(eyPoints[i].x, eyPoints[i].y);
+                    ctx.stroke();
+                    
+                    const helixGradient = ctx.createLinearGradient(zStart.x, zStart.y, zEnd.x, zEnd.y);
+                    helixGradient.addColorStop(0, "hsla(280, 95%, 60%, 0.15)");
+                    helixGradient.addColorStop(0.5, "hsla(280, 95%, 60%, 0.5)");
+                    helixGradient.addColorStop(1, "hsla(280, 95%, 65%, 0.95)");
+                    
+                    ctx.strokeStyle = helixGradient;
+                    ctx.lineWidth = 3.0;
+                    ctx.beginPath();
+                    ctx.moveTo(helixPoints[0].x, helixPoints[0].y);
+                    for(let i = 1; i <= steps; i++) ctx.lineTo(helixPoints[i].x, helixPoints[i].y);
+                    ctx.stroke();
+                    
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = "hsla(280, 95%, 65%, 0.8)";
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+                    
+                    const num_traj = 72;
+                    ctx.strokeStyle = "rgba(16, 185, 129, 0.35)";
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    for(let i = 0; i <= num_traj; i++) {
+                        const alpha_t = (i / num_traj) * 2 * Math.PI;
+                        const tx = ratio * Math.cos(alpha_t + phaseRad) * projRadius * 0.7;
+                        const ty = -1.0 * Math.cos(alpha_t) * projRadius * 0.7;
+                        
+                        const px = projCX + tx;
+                        const py = projCY + ty;
+                        if (i === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                    
+                    const cur_tx = ratio * Math.cos(time + phaseRad) * projRadius * 0.7;
+                    const cur_ty = -1.0 * Math.cos(time) * projRadius * 0.7;
+                    
+                    const arrowX = projCX + cur_tx;
+                    const arrowY = projCY + cur_ty;
+                    
+                    ctx.strokeStyle = "var(--color-primary)";
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = "round";
+                    ctx.beginPath();
+                    ctx.moveTo(projCX, projCY);
+                    ctx.lineTo(arrowX, arrowY);
+                    ctx.stroke();
+                    
+                    ctx.fillStyle = "var(--color-primary)";
+                    ctx.beginPath();
+                    ctx.arc(arrowX, arrowY, 5, 0, 2*Math.PI);
+                    ctx.fill();
+                    
+                    ctx.fillStyle = "rgba(255,255,255,0.7)";
+                    ctx.font = "bold 8px var(--font-inter)";
+                    ctx.fillText("Instant E Vector", projCX - 35, projCY + projRadius + 18);
+                    
+                    time += 0.05;
+                    waveAnimFrameId = requestAnimationFrame(draw);
+                }
+                
+                ratioSlider.addEventListener("input", () => {
+                    updateReadouts();
+                });
+                phaseSlider.addEventListener("input", () => {
+                    updateReadouts();
+                });
+                
+                updateReadouts();
+                if (waveAnimFrameId) {
+                    cancelAnimationFrame(waveAnimFrameId);
+                }
+                draw();
+            }
+            window.initPageL4_4 = initPageL4_4;
+
+            // 1D 導行波向 3D 自由空間輻射球面波轉換動態儀 JS
+            let wave1D3DAnimId = null;
+            function initPageL4_1() {
+                const canvas = document.getElementById("wave1D3DCanvas");
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+                
+                const freqSlider = document.getElementById("freq-1d3d-slider");
+                const freqVal = document.getElementById("freq-1d3d-val");
+                
+                let time = 0;
+                
+                function updateReadouts() {
+                    const freq = parseFloat(freqSlider.value);
+                    freqVal.innerText = freq.toFixed(1) + " GHz";
+                }
+                
+                function draw() {
+                    const W = canvas.width;
+                    const H = canvas.height;
+                    ctx.clearRect(0, 0, W, H);
+                    
+                    ctx.fillStyle = "#020617";
+                    ctx.fillRect(0, 0, W, H);
+                    
+                    const freq = parseFloat(freqSlider.value);
+                    const k = freq * 0.08; // 空間波數係數
+                    
+                    // 繪製天線金屬壁 (喇叭天線形狀)
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+                    ctx.lineWidth = 3.5;
+                    ctx.lineCap = "round";
+                    
+                    // 上壁
+                    ctx.beginPath();
+                    ctx.moveTo(0, 80);
+                    ctx.lineTo(130, 80);
+                    ctx.lineTo(240, 30);
+                    ctx.lineTo(320, 30);
+                    ctx.stroke();
+                    
+                    // 下壁
+                    ctx.beginPath();
+                    ctx.moveTo(0, 180);
+                    ctx.lineTo(130, 180);
+                    ctx.lineTo(240, 230);
+                    ctx.lineTo(320, 230);
+                    ctx.stroke();
+                    
+                    // 繪製 1D 導行波區 (0 <= x <= 130) 的垂直電場箭頭
+                    ctx.strokeStyle = "rgba(14, 165, 233, 0.8)"; // RF blue
+                    ctx.lineWidth = 1.8;
+                    const spacing1D = 18;
+                    for (let x = 15; x <= 130; x += spacing1D) {
+                        const val = Math.cos(time - x * k) * 35;
+                        const cy = 130;
+                        
+                        // 畫箭頭
+                        ctx.beginPath();
+                        ctx.moveTo(x, cy);
+                        ctx.lineTo(x, cy - val);
+                        ctx.stroke();
+                        
+                        // 箭頭帽
+                        if (Math.abs(val) > 2) {
+                            ctx.fillStyle = "rgba(14, 165, 233, 0.9)";
+                            ctx.beginPath();
+                            ctx.arc(x, cy - val, 2.5, 0, 2*Math.PI);
+                            ctx.fill();
+                        }
+                    }
+                    
+                    // 繪製 1D->3D 過渡張開區 (130 < x <= 240)
+                    // 電磁場隨壁張開而向外彎曲
+                    for (let x = 145; x <= 240; x += spacing1D) {
+                        const t = (x - 130) / 110; // 過渡百分比
+                        const bz = 130 * k + t * 110 * k;
+                        const amp = 35 + t * 45; // 振幅隨張開而變大
+                        const val = Math.cos(time - bz) * amp;
+                        const cy = 130;
+                        
+                        // 畫弧形電場線
+                        ctx.beginPath();
+                        for (let ty = -1; ty <= 1; ty += 0.2) {
+                            const curY = cy + ty * (50 + t * 50);
+                            const curveX = x - Math.sin(Math.PI * (ty + 1) / 2) * t * 12;
+                            if (ty === -1) ctx.moveTo(curveX, curY);
+                            else ctx.lineTo(curveX, cy - val * ty);
+                        }
+                        ctx.stroke();
+                    }
+                    
+                    // 繪製 3D 空間球面波輻射漣漪 (x > 240)
+                    // 同心圓弧波前，一圈一圈像擴散一樣
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = "hsla(280, 95%, 65%, 0.7)";
+                    
+                    const numArcs = 7;
+                    const centerPoint = { x: 130, y: 130 }; // 天線喉部為虛擬球心
+                    
+                    for (let i = 0; i < numArcs; i++) {
+                        const radius = 100 + i * 45 + (time * 12) % 45; // 隨時間擴散的半徑
+                        if (radius > 110 && radius < 430) {
+                            // 計算能量衰減係數 (1/R)
+                            const alpha = Math.min(0.85, Math.max(0.0, 150 / radius));
+                            ctx.strokeStyle = `hsla(280, 95%, 65%, ${alpha})`;
+                            ctx.lineWidth = 3.5 - (radius / 150); // 越遠越細
+                            
+                            ctx.beginPath();
+                            // 只在右側喇叭張開大角內繪製弧線 (約 -45度 到 +45度)
+                            ctx.arc(centerPoint.x, centerPoint.y, radius, -Math.PI / 3.8, Math.PI / 3.8);
+                            ctx.stroke();
+                        }
+                    }
+                    ctx.shadowBlur = 0; // 重置陰影
+                    
+                    // 標註說明
+                    ctx.fillStyle = "rgba(14, 165, 233, 0.8)";
+                    ctx.font = "bold 8px var(--font-inter)";
+                    ctx.fillText("一維導行波 (1D Guided Wave)", 15, 65);
+                    
+                    ctx.fillStyle = "hsla(280, 95%, 65%, 0.95)";
+                    ctx.fillText("三維自由空間球面波 (3D Spherical Wave)", 310, 50);
+                    
+                    time += 0.04;
+                    wave1D3DAnimId = requestAnimationFrame(draw);
+                }
+                
+                freqSlider.addEventListener("input", () => {
+                    updateReadouts();
+                });
+                
+                updateReadouts();
+                if (wave1D3DAnimId) {
+                    cancelAnimationFrame(wave1D3DAnimId);
+                }
+                draw();
+            }
+            window.initPageL4_1 = initPageL4_1;
+
+            // 3D 立體互動球座標微積分面積元示教儀 JS
+            let coordAnimFrameId = null;
+            function initPageL4_7() {
+                const canvas = document.getElementById("coordCanvas");
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+                
+                const thSlider = document.getElementById("theta-coord-slider");
+                const phSlider = document.getElementById("phi-coord-slider");
+                const thVal = document.getElementById("theta-coord-val");
+                const phVal = document.getElementById("phi-coord-val");
+                
+                const sinWeightDisplay = document.getElementById("sin-weight-display");
+                const compRatioDisplay = document.getElementById("comp-ratio-display");
+                
+                let isDragging = false;
+                let dragStartX = 0;
+                let dragStartY = 0;
+                
+                // 相機 3D 旋轉視角 (預設 45°, 25°)
+                let camAlpha = 45;
+                let camBeta = 25;
+                
+                function updateReadouts() {
+                    const theta = parseInt(thSlider.value);
+                    const phi = parseInt(phSlider.value);
+                    
+                    thVal.innerText = theta.toFixed(1) + "°";
+                    phVal.innerText = phi.toFixed(1) + "°";
+                    
+                    const thetaRad = (theta * Math.PI) / 180;
+                    const sinTheta = Math.sin(thetaRad);
+                    
+                    sinWeightDisplay.innerText = "sin(θ) = " + sinTheta.toFixed(3);
+                    compRatioDisplay.innerText = (sinTheta * 100).toFixed(2) + "%";
+                }
+                
+                function draw() {
+                    const W = canvas.width;
+                    const H = canvas.height;
+                    ctx.clearRect(0, 0, W, H);
+                    
+                    // 背景
+                    ctx.fillStyle = "#020617";
+                    ctx.fillRect(0, 0, W, H);
+                    
+                    const cx = W / 2;
+                    const cy = H / 2 - 10;
+                    const R_sphere = 85;
+                    
+                    const rad_a = (camAlpha * Math.PI) / 180;
+                    const rad_b = (camBeta * Math.PI) / 180;
+                    
+                    // 3D 透視投影變換
+                    function project3D(theta_coord, phi_coord, r_mult = 1.0) {
+                        const r = R_sphere * r_mult;
+                        const x = r * Math.sin(theta_coord) * Math.cos(phi_coord);
+                        const y = r * Math.sin(theta_coord) * Math.sin(phi_coord);
+                        const z = r * Math.cos(theta_coord);
+                        
+                        // 繞 Y 軸 (方位角旋轉)
+                        let x1 = x * Math.cos(rad_a) - y * Math.sin(rad_a);
+                        let y1 = x * Math.sin(rad_a) + y * Math.cos(rad_a);
+                        
+                        // 繞 X 軸 (俯仰角旋轉)
+                        let y2 = y1 * Math.cos(rad_b) - z * Math.sin(rad_b);
+                        let z2 = y1 * Math.sin(rad_b) + z * Math.cos(rad_b);
+                        
+                        return {
+                            x: cx + x1,
+                            y: cy - y2,
+                            depth: z2
+                        };
+                    }
+                    
+                    // 1. 繪製 3D 直角座標系 (X, Y, Z)
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+                    ctx.lineWidth = 1;
+                    
+                    const xAxis = [project3D(Math.PI/2, 0, 1.4), project3D(Math.PI/2, Math.PI, 1.4)];
+                    const yAxis = [project3D(Math.PI/2, Math.PI/2, 1.4), project3D(Math.PI/2, -Math.PI/2, 1.4)];
+                    const zAxis = [project3D(0, 0, 1.4), project3D(Math.PI, 0, 1.4)];
+                    
+                    ctx.beginPath(); ctx.moveTo(xAxis[0].x, xAxis[0].y); ctx.lineTo(xAxis[1].x, xAxis[1].y); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(yAxis[0].x, yAxis[0].y); ctx.lineTo(yAxis[1].x, yAxis[1].y); ctx.stroke();
+                    ctx.strokeStyle = "rgba(0, 242, 254, 0.25)";
+                    ctx.beginPath(); ctx.moveTo(zAxis[0].x, zAxis[0].y); ctx.lineTo(zAxis[1].x, zAxis[1].y); ctx.stroke();
+                    
+                    ctx.fillStyle = "rgba(255,255,255,0.3)";
+                    ctx.font = "7px var(--font-mono)";
+                    ctx.fillText("+z (North)", zAxis[0].x + 4, zAxis[0].y);
+                    ctx.fillText("+x", xAxis[0].x + 4, xAxis[0].y);
+                    ctx.fillText("+y", yAxis[0].x + 4, yAxis[0].y);
+                    
+                    // 2. 繪製 3D 球體經緯網格 (僅繪製前半球面，後半球面弱化)
+                    ctx.lineWidth = 0.5;
+                    const lats = 8;
+                    const lons = 12;
+                    
+                    // 緯度圓
+                    for(let i = 1; i < lats; i++) {
+                        const th = (i / lats) * Math.PI;
+                        ctx.beginPath();
+                        for(let j = 0; j <= lons; j++) {
+                            const ph = (j / lons) * 2 * Math.PI;
+                            const p = projectSphereGrid(th, ph);
+                            if (p.depth > -5) { // Painters 弱化背光區
+                                ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+                            } else {
+                                ctx.strokeStyle = "rgba(255, 255, 255, 0.015)";
+                            }
+                            if (j === 0) ctx.moveTo(p.x, p.y);
+                            else ctx.lineTo(p.x, p.y);
+                        }
+                        ctx.stroke();
+                    }
+                    
+                    // 經度線
+                    for(let j = 0; j < lons; j++) {
+                        const ph = (j / lons) * 2 * Math.PI;
+                        ctx.beginPath();
+                        for(let i = 0; i <= lats; i++) {
+                            const th = (i / lats) * Math.PI;
+                            const p = projectSphereGrid(th, ph);
+                            if (p.depth > -5) {
+                                ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+                            } else {
+                                ctx.strokeStyle = "rgba(255, 255, 255, 0.015)";
+                            }
+                            if (i === 0) ctx.moveTo(p.x, p.y);
+                            else ctx.lineTo(p.x, p.y);
+                        }
+                        ctx.stroke();
+                    }
+                    
+                    function projectSphereGrid(th, ph) {
+                        return project3D(th, ph);
+                    }
+                    
+                    // 3. 實時高亮繪製微分面積元 dA = r^2 sin(theta) dtheta dphi
+                    const thetaDeg = parseInt(thSlider.value);
+                    const phiDeg = parseInt(phSlider.value);
+                    
+                    const thRad = (thetaDeg * Math.PI) / 180;
+                    const phRad = (phiDeg * Math.PI) / 180;
+                    
+                    const dTh = (10 * Math.PI) / 180; // 微分區間 dtheta = 10度
+                    const dPh = (15 * Math.PI) / 180; // 微分區間 dphi = 15度
+                    
+                    // 面積元四個頂點
+                    const p11 = project3D(thRad, phRad);
+                    const p12 = project3D(thRad, phRad + dPh);
+                    const p21 = project3D(thRad + dTh, phRad);
+                    const p22 = project3D(thRad + dTh, phRad + dPh);
+                    
+                    // 繪製黃色發光微分面積元
+                    ctx.fillStyle = "rgba(245, 158, 11, 0.35)"; // Amber gold neon
+                    ctx.strokeStyle = "var(--color-primary)";
+                    ctx.lineWidth = 1.8;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(p11.x, p11.y);
+                    ctx.lineTo(p12.x, p12.y);
+                    ctx.lineTo(p22.x, p22.y);
+                    ctx.lineTo(p21.x, p21.y);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = "var(--color-primary)";
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+                    
+                    // 4. 繪製到原點的徑向定位輔助線 (r)
+                    ctx.strokeStyle = "rgba(0, 245, 160, 0.4)"; // Glowing emerald
+                    ctx.lineWidth = 1.0;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy); ctx.lineTo(p11.x, p11.y);
+                    ctx.moveTo(cx, cy); ctx.lineTo(p22.x, p22.y);
+                    ctx.stroke();
+                    
+                    // 標註角度
+                    ctx.fillStyle = "#ffffff";
+                    ctx.font = "bold 8.5px var(--font-inter)";
+                    ctx.fillText("dA", p11.x + 8, p11.y - 4);
+                    
+                    // 緩慢動態自轉（當不拖曳時）
+                    if (!isDragging) {
+                        camAlpha += 0.05;
+                    }
+                    
+                    coordAnimFrameId = requestAnimationFrame(draw);
+                }
+                
+                // 鼠標 3D 拖曳網格事件
+                canvas.addEventListener("mousedown", (e) => {
+                    isDragging = true;
+                    dragStartX = e.clientX;
+                    dragStartY = e.clientY;
+                    canvas.style.cursor = "grabbing";
+                });
+                
+                window.addEventListener("mousemove", (e) => {
+                    if (!isDragging) return;
+                    const dx = e.clientX - dragStartX;
+                    const dy = e.clientY - dragStartY;
+                    
+                    camAlpha -= dx * 0.4;
+                    camBeta += dy * 0.4;
+                    
+                    // 限制
+                    if (camBeta > 85) camBeta = 85;
+                    if (camBeta < -85) camBeta = -85;
+                    
+                    dragStartX = e.clientX;
+                    dragStartY = e.clientY;
+                });
+                
+                window.addEventListener("mouseup", () => {
+                    if (isDragging) {
+                        isDragging = false;
+                        canvas.style.cursor = "grab";
+                    }
+                });
+                
+                thSlider.addEventListener("input", () => {
+                    updateReadouts();
+                });
+                phSlider.addEventListener("input", () => {
+                    updateReadouts();
+                });
+                
+                updateReadouts();
+                if (coordAnimFrameId) {
+                    cancelAnimationFrame(coordAnimFrameId);
+                }
+                draw();
+            }
+            window.initPageL4_7 = initPageL4_7;
+            </script>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 1;
+        const DEFAULT_PAGE = 1;
+    </script>
+    <script src="resource/common_l4.js"></script>
+</body>
+</html>

@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《麥克斯韋方程組：電磁宇宙的終極交響詩》動態電磁物理可視化手冊</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax for rendering equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #070a13;
+            --panel-bg: rgba(13, 19, 33, 0.75);
+            --border-glow: rgba(0, 242, 254, 0.15);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --neon-blue: #00f2fe;
+            --neon-cyan: #38bdf8;
+            --neon-purple: #c084fc;
+            --neon-pink: #f43f5e;
+            --neon-green: #34d399;
+            --neon-orange: #fb923c;
+            
+            --card-radius: 20px;
+            --font-main: 'Outfit', 'Noto Sans TC', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(192, 132, 252, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(52, 211, 153, 0.03) 0px, transparent 60%);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .system-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            color: var(--neon-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.1);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 50px rgba(0, 242, 254, 0.15);
+        }
+
+        .header-desc {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Nav Bar */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            padding: 0.7rem 1.4rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.12), rgba(192, 132, 252, 0.12));
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Equation Cards Grid */
+        .equations-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .equation-section {
+            scroll-margin-top: 2rem;
+        }
+
+        .equation-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 2.5rem;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 992px) {
+            .equation-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .equation-card:hover {
+            border-color: rgba(0, 242, 254, 0.35);
+            box-shadow: 0 15px 50px 0 rgba(0, 242, 254, 0.12);
+        }
+
+        /* Card Content Left */
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .equation-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            align-self: flex-start;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .badge-gauss-e { background: rgba(56, 189, 248, 0.12); color: var(--neon-cyan); border-color: rgba(56, 189, 248, 0.2); }
+        .badge-gauss-m { background: rgba(52, 211, 153, 0.12); color: var(--neon-green); border-color: rgba(52, 211, 153, 0.2); }
+        .badge-faraday { background: rgba(251, 146, 60, 0.12); color: var(--neon-orange); border-color: rgba(251, 146, 60, 0.2); }
+        .badge-ampere { background: rgba(244, 63, 94, 0.12); color: var(--neon-pink); border-color: rgba(244, 63, 94, 0.2); }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        /* Mathematical Formulas Container */
+        .formulas-container {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 576px) {
+            .formulas-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .formula-box {
+            text-align: center;
+        }
+
+        .formula-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .formula-math {
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            padding: 0.5rem;
+        }
+
+        .explanation-text {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .explanation-text p {
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-glow {
+            color: var(--neon-blue);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        .highlight-green { color: var(--neon-green); font-weight: 600; }
+        .highlight-orange { color: var(--neon-orange); font-weight: 600; }
+        .highlight-pink { color: var(--neon-pink); font-weight: 600; }
+
+        /* Engineering Application Box */
+        .app-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--neon-blue);
+            padding: 1rem 1.2rem;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .app-box-gauss-e { border-left-color: var(--neon-cyan); }
+        .app-box-gauss-m { border-left-color: var(--neon-green); }
+        .app-box-faraday { border-left-color: var(--neon-orange); }
+        .app-box-ampere { border-left-color: var(--neon-pink); }
+
+        .app-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        /* Card Visual Right */
+        .card-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: var(--card-radius);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.1;
+            max-width: 400px;
+            margin-bottom: 1rem;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #090d16;
+            border-radius: 12px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* Interactive Controls */
+        .controls-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 0.8rem 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 120px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.15);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-blue);
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.3);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .radio-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .radio-btn.active {
+            background: var(--neon-blue);
+            border-color: var(--neon-blue);
+            color: var(--bg-dark);
+            box-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Electomagnetic Wave Visualizer Section */
+        .em-wave-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 3rem 2.5rem;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 15px 50px 0 rgba(0, 0, 0, 0.5);
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .em-wave-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .em-wave-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .wave-canvas-container {
+            width: 100%;
+            aspect-ratio: 1.5;
+            background: #090d16;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            position: relative;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+    
+        /* Symbol Table Styling */
+        .symbol-table-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 2rem;
+            margin-bottom: 3.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .symbol-table-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .symbol-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        .symbol-table th {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--neon-cyan);
+            padding: 0.8rem 1rem;
+            font-weight: 700;
+        }
+
+        .symbol-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.8rem 1rem;
+            color: #cbd5e1;
+        }
+
+        .symbol-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-primary);
+        }
+
+        /* Div & Curl Section Styling */
+        .math-base-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 2.5rem;
+            margin-bottom: 3.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .math-base-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .math-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .math-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .math-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .math-card:hover {
+            border-color: rgba(0, 242, 254, 0.25);
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .math-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .math-card-title-div { color: var(--neon-cyan); }
+        .math-card-title-curl { color: var(--neon-purple); }
+
+        .math-formula-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            font-family: var(--font-mono);
+        }
+        
+        .highlight-cyan { color: var(--neon-cyan); font-weight: 600; }
+</style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="system-badge">
+                <i class="fa-solid fa-wave-square"></i> 電磁場理論動態可視化手冊
+            </div>
+            <h1>麥克斯韋方程組</h1>
+            <p class="header-desc">
+                電磁宇宙的終極交響詩 — 透過動態物理場線模擬，由淺入深揭示支配電磁波、無線通訊與天線輻射的四道天規。
+            </p>
+            
+            <!-- Navigation -->
+            <div class="nav-bar">
+                <a href="#section-gauss-e" class="nav-btn"><i class="fa-solid fa-bolt"></i> 高斯電場定律</a>
+                <a href="#section-gauss-m" class="nav-btn"><i class="fa-solid fa-magnet"></i> 高斯磁場定律</a>
+                <a href="#section-faraday" class="nav-btn"><i class="fa-solid fa-rotate-left"></i> 法拉第定律</a>
+                <a href="#section-ampere" class="nav-btn"><i class="fa-solid fa-bolt-lightning"></i> 安培-麥克斯韋定律</a>
+                <a href="#section-em-wave" class="nav-btn"><i class="fa-solid fa-wifi"></i> 電磁波自傳播模擬</a>
+                <a href="Antenna_Study_L2.html" class="nav-btn" style="border-color: rgba(0,242,254,0.3); color: var(--neon-blue);"><i class="fa-solid fa-arrow-left"></i> 返回天線選單</a>
+            </div>
+        </header>
+        <!-- 物理量與符號定義對照表 -->
+        <section class="symbol-table-section">
+            <h3 class="symbol-table-title">
+                <i class="fa-solid fa-list-check"></i> 核心電磁物理量與符號定義對照表
+            </h3>
+            <div class="table-responsive">
+                <table class="symbol-table">
+                    <thead>
+                        <tr>
+                            <th>符號</th>
+                            <th>物理量名稱</th>
+                            <th>物理學定義與描述</th>
+                            <th>國際標準單位 (SI)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--neon-cyan);">$\mathbf{E}$</td>
+                            <td><strong>電場強度</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">Electric Field</span></td>
+                            <td>描述單位電荷在電場中所受到的靜電力作用。</td>
+                            <td>伏特/米 ($\text{V/m}$)</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--neon-cyan);">$\mathbf{D}$</td>
+                            <td><strong>電位移向量</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">Electric Flux Density</span></td>
+                            <td>描述電介質在電場中的極化與感應電位移響應，物理關係為 $\mathbf{D} = \epsilon \mathbf{E}$。</td>
+                            <td>庫侖/平方米 ($\text{C/m}^2$)</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--neon-green);">$\mathbf{H}$</td>
+                            <td><strong>磁場強度</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">Magnetic Field</span></td>
+                            <td>描述磁介質中的高頻磁場激發狀態與流動強度。</td>
+                            <td>安培/米 ($\text{A/m}$)</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--neon-green);">$\mathbf{B}$</td>
+                            <td><strong>磁感應強度</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">Magnetic Flux Density</span></td>
+                            <td>描述運動電荷在磁場中所受到的洛倫茲力作用，物理關係為 $\mathbf{B} = \mu \mathbf{H}$。</td>
+                            <td>特斯拉 ($\text{T}$) 或 韋伯/平方米 ($\text{Wb/m}^2$)</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--neon-pink);">$\mathbf{J}$</td>
+                            <td><strong>自由電流密度</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">Current Density</span></td>
+                            <td>描述單位截面積在單位時間內通過的自由導體電荷流量。</td>
+                            <td>安培/平方米 ($\text{A/m}^2$)</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight: 700; color: var(--neon-pink);">$\rho$</td>
+                            <td><strong>自由電荷密度</strong><br><span style="font-size: 0.75rem; color: var(--text-muted);">Charge Density</span></td>
+                            <td>描述單位體積空間或金屬表面分布的有源電荷總量。</td>
+                            <td>庫侖/立方米 ($\text{C/m}^3$)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- 電磁向量微積分：散度與旋度的數學奧秘 -->
+        <section class="math-base-section">
+            <h3 class="math-base-title">
+                <i class="fa-solid fa-calculator"></i> 電磁向量微積分：散度與旋度的數學奧秘
+            </h3>
+            <div class="math-grid">
+                
+                <!-- 散度 Div Card -->
+                <div class="math-card">
+                    <h4 class="math-card-title math-card-title-div">
+                        <i class="fa-solid fa-expand"></i> 散度 (Divergence, $\nabla \cdot$)
+                    </h4>
+                    <p class="explanation-text" style="font-size:0.92rem; margin-bottom:1rem;">
+                        描述向量場在某個微小點處向外發散（或向內匯聚）的<strong>淨源頭強度</strong>。物理上代表單位體積向外噴湧場線的電通量面密度。
+                    </p>
+                    
+                    <div class="math-formula-panel">
+                        <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">幾何極限定義 (座標無關)</div>
+                        <div style="font-size:1rem; text-align:center;">
+                            $$\nabla \cdot \mathbf{E} \equiv \lim_{\Delta V \to 0} \frac{1}{\Delta V} \oint_{S} \mathbf{E} \cdot d\mathbf{S}$$
+                        </div>
+                    </div>
+
+                    <div class="math-formula-panel">
+                        <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">直角座標展開式</div>
+                        <div style="font-size:1.05rem; text-align:center;">
+                            $$\nabla \cdot \mathbf{E} = \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z}$$
+                        </div>
+                    </div>
+
+                    <ul style="padding-left:1.2rem; font-size:0.85rem; color:var(--text-secondary); margin-top:1rem;">
+                        <li style="margin-bottom:5px;"><span class="highlight-cyan">$\nabla \cdot \mathbf{E} > 0$</span>：空間源點，存在正電荷，發射電場線。</li>
+                        <li style="margin-bottom:5px;"><span class="highlight-purple">$\nabla \cdot \mathbf{E} < 0$</span>：空間匯點，存在負電荷，吸收電場線。</li>
+                        <li><span class="highlight-green">$\nabla \cdot \mathbf{E} = 0$</span>：無源場，場線流入量等於流出量（如純磁場）。</li>
+                    </ul>
+                </div>
+
+                <!-- 旋度 Curl Card -->
+                <div class="math-card">
+                    <h4 class="math-card-title math-card-title-curl">
+                        <i class="fa-solid fa-arrows-spin"></i> 旋度 (Curl, $\nabla \times$)
+                    </h4>
+                    <p class="explanation-text" style="font-size:0.92rem; margin-bottom:1rem;">
+                        描述向量場在某個微小點處呈現<strong>旋渦狀旋轉流動的強度與旋轉軸方向</strong>。物理上代表單位面積內的最大環量面密度。
+                    </p>
+                    
+                    <div class="math-formula-panel">
+                        <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">幾何極限定義 (座標無關)</div>
+                        <div style="font-size:1rem; text-align:center;">
+                            $$(\nabla \times \mathbf{E}) \cdot \hat{\mathbf{n}} \equiv \lim_{\Delta S \to 0} \frac{1}{\Delta S} \oint_{C} \mathbf{E} \cdot d\mathbf{l}$$
+                        </div>
+                    </div>
+
+                    <div class="math-formula-panel">
+                        <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:5px;">直角座標展開式</div>
+                        <div style="font-size:0.88rem; text-align:center;">
+                            $$\nabla \times \mathbf{E} = \begin{vmatrix}
+                            \hat{\mathbf{a}}_x & \hat{\mathbf{a}}_y & \hat{\mathbf{a}}_z \\
+                            \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\
+                            E_x & E_y & E_z
+                            \end{vmatrix}$$
+                        </div>
+                    </div>
+
+                    <ul style="padding-left:1.2rem; font-size:0.85rem; color:var(--text-secondary); margin-top:1rem;">
+                        <li style="margin-bottom:5px;"><span class="highlight-orange">靜電無旋保守場</span>：靜電場旋度處處為零（$\nabla \times \mathbf{E} = 0$），電場線絕不閉合。</li>
+                        <li><span class="highlight-pink">時變旋渦非保守場</span>：隨時間變化的磁場會產生旋渦電場（$\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}$），電場線呈閉合環。</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- Main Content -->
+        <main class="equations-grid">
+            
+            <!-- 1. Gauss Law for Electricity -->
+            <section id="section-gauss-e" class="equation-section">
+                <div class="equation-card">
+                    <div class="card-content">
+                        <div>
+                            <span class="equation-badge badge-gauss-e"><i class="fa-solid fa-shield"></i> 第 一 方 程</span>
+                            <h2 class="card-title">高斯電場定律 (Gauss's Law)</h2>
+                            
+                            <div class="formulas-container">
+                                <div class="formula-box">
+                                    <div class="formula-label">微分形式</div>
+                                    <div class="formula-math">$$\nabla \cdot \mathbf{D} = \rho$$</div>
+                                </div>
+                                <div class="formula-box">
+                                    <div class="formula-label">積分形式</div>
+                                    <div class="formula-math">$$\oint_{S} \mathbf{D} \cdot d\mathbf{S} = Q_{enc}$$</div>
+                                </div>
+                            </div>
+
+                            <div class="explanation-text">
+                                <p>
+                                    這道方程式精確揭示了<span class="highlight-glow">「電荷如何激發電場」</span>的物理機制。
+                                </p>
+                                <p>
+                                    物理上，電位移向量 $\mathbf{D}$ 的<strong>散度（Divergence, $\nabla \cdot$）</strong>代表了空間中電場的發散強度。當空間某點存在正自由電荷（$\rho > 0$）時，電場線會像泉水般噴湧而出；若為負電荷則像漩渦般向內收攏。
+                                </p>
+                                <p>
+                                    這在幾何拓撲上宣示了：<strong>靜電場線必然起於正電荷，終於負電荷</strong>。電磁宇宙中存在著可以獨立存在的「單一電荷源」（電單極子）。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="app-box app-box-gauss-e">
+                            <div class="app-title"><i class="fa-solid fa-graduation-cap"></i> 天線與射頻工程實務心法：</div>
+                            在半波偶極子天線中，當交變電流使兩端積聚相反的正負電荷（$\rho$）時，會激發出極強的空間電場。這是天線端子處**電容性近場儲能電抗 $X_A$** 的最底層物理起源。
+                        </div>
+                    </div>
+
+                    <div class="card-visual">
+                        <div class="canvas-container">
+                            <canvas id="canvas-gauss-e"></canvas>
+                        </div>
+                        <div class="controls-container">
+                            <div class="control-row">
+                                <span class="control-label">電荷極性：</span>
+                                <div class="radio-group" id="polarity-group-e">
+                                    <button class="radio-btn active" onclick="setGaussEPolarity('positive', this)">➕ 正電荷 (源)</button>
+                                    <button class="radio-btn" onclick="setGaussEPolarity('negative', this)">➖ 負電荷 (匯)</button>
+                                    <button class="radio-btn" onclick="setGaussEPolarity('dipole', this)">🔋 偶極子</button>
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <span class="control-label">電量大小：</span>
+                                <input type="range" id="slider-charge-e" min="1" max="5" value="3" oninput="drawGaussE()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Gauss Law for Magnetism -->
+            <section id="section-gauss-m" class="equation-section">
+                <div class="equation-card">
+                    <div class="card-content">
+                        <div>
+                            <span class="equation-badge badge-gauss-m"><i class="fa-solid fa-magnet"></i> 第 二 方 程</span>
+                            <h2 class="card-title">高斯磁場定律 (Gauss's Law for Magnetism)</h2>
+                            
+                            <div class="formulas-container">
+                                <div class="formula-box">
+                                    <div class="formula-label">微分形式</div>
+                                    <div class="formula-math">$$\nabla \cdot \mathbf{B} = 0$$</div>
+                                </div>
+                                <div class="formula-box">
+                                    <div class="formula-label">積分形式</div>
+                                    <div class="formula-math">$$\oint_{S} \mathbf{B} \cdot d\mathbf{S} = 0$$</div>
+                                </div>
+                            </div>
+
+                            <div class="explanation-text">
+                                <p>
+                                    這道方程式是物理學中最深刻的無源宣告：<span class="highlight-green">「大自然中不存在磁單極子（Magnetic Monopole）」</span>。
+                                </p>
+                                <p>
+                                    不論您將一塊磁鐵切割得有多小，它都必然同時擁有 N 極與 S 極。磁感應強度 $\mathbf{B}$ 的散度在空間中任何一點都<strong>恆等於零</strong>。
+                                </p>
+                                <p>
+                                    在幾何圖示上，這意味著<strong>磁場線絕對沒有起點也沒有終點</strong>。它們在空間中永遠呈現為**閉合的環形曲線**。穿入任何一個閉合曲面 $S$ 的磁場線數量，必然與穿出該曲面的磁場線數量完全相等。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="app-box app-box-gauss-m">
+                            <div class="app-title"><i class="fa-solid fa-graduation-cap"></i> 天線與射頻工程實務心法：</div>
+                            同軸線傳輸 TEM 波時，其磁場線呈完美的同心圓環環繞著內導體，這在邊界幾何上完全服從了 $\nabla \cdot \mathbf{B} = 0$。無源環形場的拓撲結構保證了高頻電磁能量得以被緊緊約束在線體內部，不向外洩漏。
+                        </div>
+                    </div>
+
+                    <div class="card-visual">
+                        <div class="canvas-container">
+                            <canvas id="canvas-gauss-m"></canvas>
+                        </div>
+                        <div class="controls-container">
+                            <div class="control-row">
+                                <span class="control-label">磁鐵磁力強度：</span>
+                                <input type="range" id="slider-mag-m" min="1" max="5" value="3" oninput="drawGaussM()">
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-secondary); text-align:center; margin-top:5px;">
+                                💡 您可以用滑鼠在畫布內拖拽移動磁鐵，觀察磁力線如何永遠封閉！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Faraday's Law -->
+            <section id="section-faraday" class="equation-section">
+                <div class="equation-card">
+                    <div class="card-content">
+                        <div>
+                            <span class="equation-badge badge-faraday"><i class="fa-solid fa-rotate-left"></i> 第 三 方 程</span>
+                            <h2 class="card-title">法拉第電磁感應定律 (Faraday's Law)</h2>
+                            
+                            <div class="formulas-container">
+                                <div class="formula-box">
+                                    <div class="formula-label">微分形式</div>
+                                    <div class="formula-math">$$\nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}$$</div>
+                                </div>
+                                <div class="formula-box">
+                                    <div class="formula-label">積分形式</div>
+                                    <div class="formula-math">$$\oint_{C} \mathbf{E} \cdot d\mathbf{l} = -\frac{d\Phi_m}{dt}$$</div>
+                                </div>
+                            </div>
+
+                            <div class="explanation-text">
+                                <p>
+                                    這是偉大的<span class="highlight-orange">「動態磁生電」</span>定律，也是現代發電機的物理核心。
+                                </p>
+                                <p>
+                                    當空間中的磁感應強度隨時間發生變化（$\frac{\partial \mathbf{B}}{\partial t} \neq 0$）時，它會在垂直於磁場變化的周圍空間激發出一個具有<strong>旋度（Curl, $\nabla \times$）</strong>的感應旋渦電場。
+                                </p>
+                                <p>
+                                    方程中的**負號**（楞次定律）極為關鍵，代表感應電場所產生的物理電流會反過來激發出新的磁通量，以阻止原有磁通量的改變。這是一種宇宙級的電磁抗衡。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="app-box app-box-faraday">
+                            <div class="app-title"><i class="fa-solid fa-graduation-cap"></i> 天線與射頻工程實務心法：</div>
+                            在高頻交流狀態下，導線內部隨時間劇烈變化的磁場，會依此定律反向激發出旋渦電場（阻礙電流改變），這就是**電感效應**的最底層起源，也是傳輸線理論中單位長度分佈電感 $L$ 的物理基石。
+                        </div>
+                    </div>
+
+                    <div class="card-visual">
+                        <div class="canvas-container">
+                            <canvas id="canvas-faraday"></canvas>
+                        </div>
+                        <div class="controls-container">
+                            <div class="control-row">
+                                <span class="control-label">磁場變化頻率：</span>
+                                <input type="range" id="slider-freq-faraday" min="1" max="10" value="4">
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-secondary); text-align:center; margin-top:5px;">
+                                🔵 藍色發光線：隨時間交變的磁通量 $\mathbf{B}(t)$ <br>
+                                🟠 橙色旋渦線：被磁場激發的感應電場旋度 $\nabla \times \mathbf{E}$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Ampere-Maxwell Law -->
+            <section id="section-ampere" class="equation-section">
+                <div class="equation-card">
+                    <div class="card-content">
+                        <div>
+                            <span class="equation-badge badge-ampere"><i class="fa-solid fa-bolt-lightning"></i> 第 四 方 程</span>
+                            <h2 class="card-title">安培-麥克斯韋定律 (Ampere-Maxwell Law)</h2>
+                            
+                            <div class="formulas-container">
+                                <div class="formula-box">
+                                    <div class="formula-label">微分形式</div>
+                                    <div class="formula-math">$$\nabla \times \mathbf{H} = \mathbf{J} + \frac{\partial \mathbf{D}}{\partial t}$$</div>
+                                </div>
+                                <div class="formula-box">
+                                    <div class="formula-label">積分形式</div>
+                                    <div class="formula-math">$$\oint_{C} \mathbf{H} \cdot d\mathbf{l} = I + \iint_{S} \frac{\partial \mathbf{D}}{\partial t} \cdot d\mathbf{S}$$</div>
+                                </div>
+                            </div>
+
+                            <div class="explanation-text">
+                                <p>
+                                    這是麥克斯韋封神物理學的終極修正案：<span class="highlight-pink">「變化電場產生磁場（位移電流）」</span>。
+                                </p>
+                                <p>
+                                    原本的安培定律指出電流 $\mathbf{J}$ 會產生旋渦磁場。然而，麥克斯韋敏銳地洞察到在電容器充放電等高頻時變系統下，極板間雖沒有自由電流，卻依然有磁場被激發。
+                                </p>
+                                <p>
+                                    他創造性地加入了<strong>位移電流（Displacement Current） $\frac{\partial \mathbf{D}}{\partial t}$</strong>（即變化的電場），證明了變化的電場在產生磁場的作用上，與真實導體中的電流完全等價。這打破了介質的藩籬，為電磁波的真空傳播鋪平了最後一哩路。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="app-box app-box-ampere">
+                            <div class="app-title"><i class="fa-solid fa-graduation-cap"></i> 天線與射頻工程實務心法：</div>
+                            位移電流是天線能向自由空間發射電磁波的命脈！在空間中，天線近場發射出去的交變電場，通過位移電流項在沒有任何導線的情況下源源不斷地激發出交變磁場，磁又生電，形成了能自我繁殖傳播的電磁輻射。
+                        </div>
+                    </div>
+
+                    <div class="card-visual">
+                        <div class="canvas-container">
+                            <canvas id="canvas-ampere"></canvas>
+                        </div>
+                        <div class="controls-container">
+                            <div class="control-row">
+                                <span class="control-label">位移電流強度：</span>
+                                <input type="range" id="slider-jd-ampere" min="1" max="5" value="3">
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-secondary); text-align:center; margin-top:5px;">
+                                🟢 綠色箭頭：極板間時變電場位移電流 $\frac{\partial \mathbf{D}}{\partial t}$ <br>
+                                🔴 紅色旋渦線：激發的感應磁場旋度 $\nabla \times \mathbf{H}$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Electromagnetic Wave Propagation Visualizer (The ultimate WOW factor) -->
+            <section id="section-em-wave" class="em-wave-section">
+                <div class="em-wave-layout">
+                    <div>
+                        <span class="system-badge" style="background:rgba(192, 132, 252, 0.08); border-color:rgba(192, 132, 252, 0.25); color:var(--neon-purple);">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 終極合流：電磁波自我繁殖傳播
+                        </span>
+                        <h2 class="card-title" style="margin-bottom:1.5rem; font-size:2rem;">時空共舞的電磁波動方程</h2>
+                        
+                        <div style="background: rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.03); border-radius:12px; padding:1.2rem; margin-bottom:1.5rem; font-family:var(--font-mono); font-size:0.95rem; text-align:center;">
+                            $$\nabla^2 \mathbf{E} - \mu_0 \epsilon_0 \frac{\partial^2 \mathbf{E}}{\partial t^2} = 0$$
+                            $$\nabla^2 \mathbf{H} - \mu_0 \epsilon_0 \frac{\partial^2 \mathbf{H}}{\partial t^2} = 0$$
+                        </div>
+
+                        <div class="explanation-text" style="font-size:0.95rem;">
+                            <p>
+                                當我們將法拉第定律與安培-麥克斯韋定律在無源無損真空空間中聯立時，神奇的事情發生了：我們可以完全消去中間場變量，推導出獨立的**二階波動方程式**。
+                            </p>
+                            <p>
+                                麥克斯韋由此推導出電磁波的真空相速度速度為 <span class="highlight-glow">$c = 1/\sqrt{\mu_0 \epsilon_0}$</span>，數值與實驗測量出的光速完全吻合！
+                            </p>
+                            <p>
+                                右側動畫完美還原了這一經典物理物理圖像：**藍色的交變電場 $\mathbf{E}$** 與 **紅色的交變磁場 $\mathbf{B}$** 互為因果、互相垂直、互抱共生，以完美的正弦波姿態，以光速 $c$ 向前發射。這也是所有無線電通訊、毫米波雷達與衛星天線發射訊號的根本原理。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card-visual" style="padding:1rem;">
+                        <div class="wave-canvas-container">
+                            <canvas id="canvas-em-wave"></canvas>
+                        </div>
+                        <div class="controls-container">
+                            <div class="control-row">
+                                <span class="control-label">電磁波頻率 (f)：</span>
+                                <input type="range" id="slider-freq-wave" min="1" max="5" value="3">
+                            </div>
+                            <div style="font-size:0.75rem; color:var(--text-secondary); text-align:center; margin-top:5px; display:flex; justify-content:space-around;">
+                                <span style="color:var(--neon-blue); font-weight:700;">🔵 電場 E 向量 (Y軸)</span>
+                                <span style="color:var(--neon-pink); font-weight:700;">🔴 磁場 B 向量 (X軸)</span>
+                                <span style="color:var(--neon-green); font-weight:700;">🟢 傳播方向 Z 軸 (光速 c)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>《麥克斯韋方程組動態可視化手冊》· 採用 HTML5 Canvas & Web 霓虹發光渲染技術</p>
+            <p style="margin-top:0.5rem;">台北科技大學天線課程輔助教材 · Dr. Yen-Sheng Chen 課程專屬重構模組</p>
+        </footer>
+
+    </div>
+
+    <!-- Live Physics Engines Scripts -->
+    <script>
+        // Global variables for canvases
+        let cvsE, ctxE;
+        let cvsM, ctxM;
+        let cvsF, ctxF;
+        let cvsA, ctxA;
+        let cvsW, ctxW;
+        
+        let gaussEPolarity = 'positive'; // positive, negative, dipole
+        let mouseX = 200, mouseY = 200;
+        let isDraggingMagnet = false;
+        let magnetX = 200, magnetY = 200;
+        let magnetWidth = 100, magnetHeight = 40;
+        
+        let faradayPhase = 0;
+        let amperePhase = 0;
+        let wavePhase = 0;
+
+        window.onload = function() {
+            initCanvases();
+            setupEventListeners();
+            animate();
+        };
+
+        function initCanvases() {
+            // Gauss E
+            cvsE = document.getElementById('canvas-gauss-e');
+            ctxE = cvsE.getContext('2d');
+            resizeCanvas(cvsE);
+            
+            // Gauss M
+            cvsM = document.getElementById('canvas-gauss-m');
+            ctxM = cvsM.getContext('2d');
+            resizeCanvas(cvsM);
+            
+            // Faraday
+            cvsF = document.getElementById('canvas-faraday');
+            ctxF = cvsF.getContext('2d');
+            resizeCanvas(cvsF);
+            
+            // Ampere
+            cvsA = document.getElementById('canvas-ampere');
+            ctxA = cvsA.getContext('2d');
+            resizeCanvas(cvsA);
+            
+            // EM Wave
+            cvsW = document.getElementById('canvas-em-wave');
+            ctxW = cvsW.getContext('2d');
+            resizeCanvas(cvsW);
+            
+            // Initial draws for static/interactive ones
+            drawGaussE();
+            drawGaussM();
+        }
+
+        function resizeCanvas(canvas) {
+            // Set internal resolution based on bounding box
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * window.devicePixelRatio;
+            canvas.height = rect.height * window.devicePixelRatio;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        function setupEventListeners() {
+            // Drag magnet in Gauss M canvas
+            cvsM.addEventListener('mousedown', function(e) {
+                const rect = cvsM.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                
+                // Check if inside magnet
+                if (mx >= magnetX - magnetWidth/2 && mx <= magnetX + magnetWidth/2 &&
+                    my >= magnetY - magnetHeight/2 && my <= magnetY + magnetHeight/2) {
+                    isDraggingMagnet = true;
+                }
+            });
+
+            window.addEventListener('mouseup', function() {
+                isDraggingMagnet = false;
+            });
+
+            cvsM.addEventListener('mousemove', function(e) {
+                if (isDraggingMagnet) {
+                    const rect = cvsM.getBoundingClientRect();
+                    magnetX = e.clientX - rect.left;
+                    magnetY = e.clientY - rect.top;
+                    
+                    // Constrain within bounds
+                    magnetX = Math.max(magnetWidth/2, Math.min(rect.width - magnetWidth/2, magnetX));
+                    magnetY = Math.max(magnetHeight/2, Math.min(rect.height - magnetHeight/2, magnetY));
+                    
+                    drawGaussM();
+                }
+            });
+            
+            // Handle window resizing
+            window.addEventListener('resize', function() {
+                resizeCanvas(cvsE);
+                resizeCanvas(cvsM);
+                resizeCanvas(cvsF);
+                resizeCanvas(cvsA);
+                resizeCanvas(cvsW);
+                drawGaussE();
+                drawGaussM();
+            });
+        }
+
+        // ==================== ENGINE 1: GAUSS ELECTRIC LAW ====================
+        function setGaussEPolarity(polarity, btn) {
+            gaussEPolarity = polarity;
+            const btns = document.querySelectorAll('#polarity-group-e .radio-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            drawGaussE();
+        }
+
+        function drawGaussE() {
+            if (!ctxE) return;
+            const w = cvsE.width / window.devicePixelRatio;
+            const h = cvsE.height / window.devicePixelRatio;
+            ctxE.clearRect(0, 0, w, h);
+            
+            const strength = parseInt(document.getElementById('slider-charge-e').value);
+            const numLines = strength * 8;
+            
+            ctxE.lineWidth = 1.5;
+            ctxE.shadowBlur = 8;
+            
+            if (gaussEPolarity === 'positive') {
+                const cx = w / 2;
+                const cy = h / 2;
+                ctxE.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+                ctxE.shadowColor = 'rgba(56, 189, 248, 0.8)';
+                
+                // Draw outward radial field lines
+                for (let i = 0; i < numLines; i++) {
+                    const angle = (i * 2 * Math.PI) / numLines;
+                    ctxE.beginPath();
+                    ctxE.moveTo(cx, cy);
+                    ctxE.lineTo(cx + Math.cos(angle) * 150, cy + Math.sin(angle) * 150);
+                    ctxE.stroke();
+                    
+                    // Draw arrows
+                    drawArrow(ctxE, cx + Math.cos(angle) * 80, cy + Math.sin(angle) * 80, angle, 'rgba(56, 189, 248, 0.9)');
+                }
+                
+                // Draw positive charge circle
+                drawChargeNode(ctxE, cx, cy, 18, '+', '#ef4444');
+            } 
+            else if (gaussEPolarity === 'negative') {
+                const cx = w / 2;
+                const cy = h / 2;
+                ctxE.strokeStyle = 'rgba(192, 132, 252, 0.4)';
+                ctxE.shadowColor = 'rgba(192, 132, 252, 0.8)';
+                
+                // Draw inward radial field lines
+                for (let i = 0; i < numLines; i++) {
+                    const angle = (i * 2 * Math.PI) / numLines;
+                    ctxE.beginPath();
+                    ctxE.moveTo(cx + Math.cos(angle) * 150, cy + Math.sin(angle) * 150);
+                    ctxE.lineTo(cx, cy);
+                    ctxE.stroke();
+                    
+                    // Draw arrows
+                    drawArrow(ctxE, cx + Math.cos(angle) * 70, cy + Math.sin(angle) * 70, angle + Math.PI, 'rgba(192, 132, 252, 0.9)');
+                }
+                
+                // Draw negative charge circle
+                drawChargeNode(ctxE, cx, cy, 18, '-', '#3b82f6');
+            } 
+            else if (gaussEPolarity === 'dipole') {
+                const q1x = w / 2 - 60;
+                const q2x = w / 2 + 60;
+                const qy = h / 2;
+                
+                // Simple electric dipole fields plotting (analytical approximation)
+                ctxE.strokeStyle = 'rgba(0, 242, 254, 0.25)';
+                ctxE.shadowColor = 'rgba(0, 242, 254, 0.5)';
+                
+                // Plot field lines by solving equations roughly for rendering
+                const numDipoleLines = 16;
+                for (let i = 0; i < numDipoleLines; i++) {
+                    const angle = (i * 2 * Math.PI) / numDipoleLines;
+                    if (Math.abs(Math.cos(angle)) > 0.98) continue; // Skip straight horizontal
+                    
+                    ctxE.beginPath();
+                    let px = q1x + Math.cos(angle) * 8;
+                    let py = qy + Math.sin(angle) * 8;
+                    ctxE.moveTo(px, py);
+                    
+                    for (let step = 0; step < 200; step++) {
+                        // Field vector at (px, py)
+                        const d1_3 = Math.pow(Math.hypot(px - q1x, py - qy), 3);
+                        const d2_3 = Math.pow(Math.hypot(px - q2x, py - qy), 3);
+                        
+                        if (d1_3 < 20 || d2_3 < 20) break;
+                        
+                        // E_x and E_y
+                        const ex = (px - q1x)/d1_3 - (px - q2x)/d2_3;
+                        const ey = (py - qy)/d1_3 - (py - qy)/d2_3;
+                        const emag = Math.hypot(ex, ey);
+                        
+                        // Norm step
+                        px += (ex/emag) * 4;
+                        py += (ey/emag) * 4;
+                        
+                        ctxE.lineTo(px, py);
+                        
+                        if (px > w || px < 0 || py > h || py < 0) break;
+                    }
+                    ctxE.stroke();
+                }
+                
+                // Draw charge nodes
+                drawChargeNode(ctxE, q1x, qy, 14, '+', '#ef4444');
+                drawChargeNode(ctxE, q2x, qy, 14, '-', '#3b82f6');
+            }
+        }
+
+        function drawChargeNode(ctx, x, y, r, label, color) {
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = color;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, 2*Math.PI);
+            ctx.fill();
+            
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px Outfit';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, x, y);
+        }
+
+        function drawArrow(ctx, x, y, angle, color) {
+            ctx.save();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = color;
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-8, -4);
+            ctx.lineTo(-8, 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // ==================== ENGINE 2: GAUSS MAGNET LAW ====================
+        function drawGaussM() {
+            if (!ctxM) return;
+            const w = cvsM.width / window.devicePixelRatio;
+            const h = cvsM.height / window.devicePixelRatio;
+            ctxM.clearRect(0, 0, w, h);
+            
+            const magStrength = parseInt(document.getElementById('slider-mag-m').value);
+            
+            // Draw magnetic field lines (Closed loop curves)
+            const nx = magnetX - 40; // North pole
+            const sx = magnetX + 40; // South pole
+            const cy = magnetY;
+            
+            ctxM.lineWidth = 1.5;
+            ctxM.strokeStyle = 'rgba(52, 211, 153, 0.3)';
+            ctxM.shadowColor = 'rgba(52, 211, 153, 0.6)';
+            ctxM.shadowBlur = 8;
+            
+            // Draw closed loop dipole field lines
+            const numLoops = magStrength * 4;
+            for (let i = 1; i <= numLoops; i++) {
+                const rx = 40 + i * 20;
+                const ry = 20 + i * 15;
+                
+                ctxM.beginPath();
+                ctxM.ellipse(magnetX, magnetY, rx, ry, 0, 0, 2 * Math.PI);
+                ctxM.stroke();
+                
+                // Draw direction arrows along the curves (clockwise loop N -> S)
+                drawArrow(ctxM, magnetX, magnetY - ry, 0, 'rgba(52, 211, 153, 0.8)');
+                drawArrow(ctxM, magnetX, magnetY + ry, Math.PI, 'rgba(52, 211, 153, 0.8)');
+            }
+            
+            // Draw bar magnet
+            ctxM.shadowBlur = 15;
+            ctxM.shadowColor = 'rgba(0,0,0,0.5)';
+            
+            // North Pole (Red)
+            ctxM.fillStyle = '#ef4444';
+            ctxM.beginPath();
+            ctxM.roundRect(magnetX - magnetWidth/2, magnetY - magnetHeight/2, magnetWidth/2, magnetHeight, [8, 0, 0, 8]);
+            ctxM.fill();
+            
+            // South Pole (Blue)
+            ctxM.fillStyle = '#3b82f6';
+            ctxM.beginPath();
+            ctxM.roundRect(magnetX, magnetY - magnetHeight/2, magnetWidth/2, magnetHeight, [0, 8, 8, 0]);
+            ctxM.fill();
+            
+            // N and S labels
+            ctxM.shadowBlur = 0;
+            ctxM.fillStyle = '#ffffff';
+            ctxM.font = 'bold 16px Outfit';
+            ctxM.textAlign = 'center';
+            ctxM.textBaseline = 'middle';
+            ctxM.fillText('N', magnetX - 25, magnetY);
+            ctxM.fillText('S', magnetX + 25, magnetY);
+        }
+
+        // ==================== ANIMATION LOOP FOR LIVE PHYSICS ====================
+        function animate() {
+            drawFaraday();
+            drawAmpere();
+            drawEMWave();
+            
+            requestAnimationFrame(animate);
+        }
+
+        // ==================== ENGINE 3: FARADAY'S INDUCTION ====================
+        function drawFaraday() {
+            if (!ctxF) return;
+            const w = cvsF.width / window.devicePixelRatio;
+            const h = cvsF.height / window.devicePixelRatio;
+            ctxF.clearRect(0, 0, w, h);
+            
+            const freq = parseInt(document.getElementById('slider-freq-faraday').value) * 0.01;
+            faradayPhase += freq;
+            
+            const cx = w / 2;
+            const cy = h / 2;
+            
+            // Magnetic flux density sinusoidally oscillating in Z (out of page represented by size/opacity of dots/flux lines)
+            const bIntensity = Math.sin(faradayPhase);
+            const bRateOfChange = Math.cos(faradayPhase); // Derivative of sin is cos
+            
+            // 1. Draw central magnetic flux lines (going through page)
+            ctxF.shadowBlur = 10;
+            ctxF.shadowColor = 'rgba(56, 189, 248, 0.8)';
+            ctxF.lineWidth = 3;
+            
+            const numFlux = 8;
+            for (let i = 0; i < numFlux; i++) {
+                const angle = (i * 2 * Math.PI) / numFlux;
+                const fx = cx + Math.cos(angle) * 30;
+                const fy = cy + Math.sin(angle) * 30;
+                
+                // Oscillation representation (cross for in, dot for out)
+                ctxF.strokeStyle = bIntensity >= 0 ? 'rgba(56, 189, 248, 0.7)' : 'rgba(192, 132, 252, 0.7)';
+                if (Math.abs(bIntensity) > 0.15) {
+                    ctxF.beginPath();
+                    if (bIntensity >= 0) {
+                        // Dot for field out of page
+                        ctxF.arc(fx, fy, Math.abs(bIntensity) * 6, 0, 2*Math.PI);
+                        ctxF.fillStyle = 'rgba(56, 189, 248, 0.9)';
+                        ctxF.fill();
+                    } else {
+                        // Cross for field into page
+                        const size = Math.abs(bIntensity) * 6;
+                        ctxF.moveTo(fx - size, fy - size); ctxF.lineTo(fx + size, fy + size);
+                        ctxF.moveTo(fx - size, fy + size); ctxF.lineTo(fx + size, fy - size);
+                        ctxF.stroke();
+                    }
+                }
+            }
+            
+            // 2. Draw induced curly Electric field (Faraday Law curl E)
+            // Curl size/strength is proportional to dB/dt (which is bRateOfChange)
+            const curlIntensity = -bRateOfChange; 
+            
+            ctxF.strokeStyle = curlIntensity >= 0 ? 'rgba(251, 146, 60, 0.6)' : 'rgba(251, 146, 60, 0.2)';
+            ctxF.shadowColor = 'rgba(251, 146, 60, 0.8)';
+            ctxF.lineWidth = 3;
+            ctxF.shadowBlur = 12;
+            
+            // Dynamic ring represent curl
+            const ringRadius = 75;
+            ctxF.beginPath();
+            ctxF.arc(cx, cy, ringRadius, 0, 2 * Math.PI);
+            ctxF.stroke();
+            
+            // Draw curl arrows rotating clockwise or counterclockwise based on sign of dB/dt
+            const rotDir = curlIntensity >= 0 ? 1 : -1;
+            const numArrows = 4;
+            const arrowAmp = Math.min(1.5, Math.abs(curlIntensity) * 1.5);
+            
+            if (Math.abs(curlIntensity) > 0.05) {
+                for (let i = 0; i < numArrows; i++) {
+                    const angle = (i * 2 * Math.PI) / numArrows + (rotDir * faradayPhase * 0.5);
+                    const ax = cx + Math.cos(angle) * ringRadius;
+                    const ay = cy + Math.sin(angle) * ringRadius;
+                    
+                    const arrowAngle = angle + (rotDir * Math.PI / 2);
+                    drawArrow(ctxF, ax, ay, arrowAngle, `rgba(251, 146, 60, ${Math.abs(curlIntensity)})`);
+                }
+            }
+            
+            // Center Labels
+            ctxF.shadowBlur = 0;
+            ctxF.fillStyle = '#ffffff';
+            ctxF.font = '10px Fira Code';
+            ctxF.textAlign = 'center';
+            ctxF.fillText(`B(t) = ${bIntensity.toFixed(2)}`, cx, cy - 100);
+            ctxF.fillText(`-dB/dt = ${curlIntensity.toFixed(2)} (Curl E)`, cx, cy + 105);
+        }
+
+        // ==================== ENGINE 4: AMPERE-MAXWELL DISPLACEMENT CURRENT ====================
+        function drawAmpere() {
+            if (!ctxA) return;
+            const w = cvsA.width / window.devicePixelRatio;
+            const h = cvsA.height / window.devicePixelRatio;
+            ctxA.clearRect(0, 0, w, h);
+            
+            const jdMult = parseInt(document.getElementById('slider-jd-ampere').value);
+            amperePhase += 0.03;
+            
+            const cx = w / 2;
+            const cy = h / 2;
+            
+            // Draw a capacitor plates cross-section
+            const plateWidth = 140;
+            const plateGap = 60;
+            
+            ctxA.shadowBlur = 0;
+            ctxA.lineWidth = 4;
+            ctxA.strokeStyle = '#64748b';
+            
+            // Top plate
+            ctxA.beginPath(); ctxA.moveTo(cx - plateWidth/2, cy - plateGap/2); ctxA.lineTo(cx + plateWidth/2, cy - plateGap/2); ctxA.stroke();
+            // Bottom plate
+            ctxA.beginPath(); ctxA.moveTo(cx - plateWidth/2, cy + plateGap/2); ctxA.lineTo(cx + plateWidth/2, cy + plateGap/2); ctxA.stroke();
+            
+            // Charging cycle
+            const chargeVal = Math.sin(amperePhase);
+            const jdVal = Math.cos(amperePhase) * jdMult; // Jd = dD/dt
+            
+            // Draw charge polarity signs on plates
+            ctxA.font = '12px Outfit';
+            ctxA.fillStyle = chargeVal >= 0 ? '#ef4444' : '#3b82f6';
+            ctxA.textAlign = 'center';
+            for (let i = -3; i <= 3; i++) {
+                const px = cx + i * 20;
+                ctxA.fillText(chargeVal >= 0 ? '+' : '-', px, cy - plateGap/2 - 10);
+                ctxA.fillText(chargeVal >= 0 ? '-' : '+', px, cy + plateGap/2 + 15);
+            }
+            
+            // Draw Displacement current (Electric field change) Jd lines going from top to bottom
+            const numJdLines = 6;
+            ctxA.lineWidth = 1.5;
+            ctxA.shadowBlur = 8;
+            
+            if (Math.abs(jdVal) > 0.1) {
+                ctxA.strokeStyle = jdVal >= 0 ? 'rgba(52, 211, 153, 0.5)' : 'rgba(244, 63, 94, 0.3)';
+                ctxA.shadowColor = jdVal >= 0 ? 'rgba(52, 211, 153, 0.8)' : 'rgba(244, 63, 94, 0.6)';
+                
+                for (let i = -2; i <= 2; i++) {
+                    const lx = cx + i * 25;
+                    ctxA.beginPath();
+                    if (jdVal >= 0) {
+                        ctxA.moveTo(lx, cy - plateGap/2); ctxA.lineTo(lx, cy + plateGap/2);
+                    } else {
+                        ctxA.moveTo(lx, cy + plateGap/2); ctxA.lineTo(lx, cy - plateGap/2);
+                    }
+                    ctxA.stroke();
+                    
+                    // Draw direction arrows
+                    const arrowY = cy + Math.sin(amperePhase + i) * 10;
+                    drawArrow(ctxA, lx, arrowY, jdVal >= 0 ? Math.PI/2 : -Math.PI/2, jdVal >= 0 ? 'rgba(52, 211, 153, 0.9)' : 'rgba(244, 63, 94, 0.9)');
+                }
+            }
+            
+            // Draw magnetic field curly loops wrapping around the capacitor gap
+            const bLoopRadius = 90;
+            ctxA.strokeStyle = 'rgba(244, 63, 94, 0.5)';
+            ctxA.shadowColor = 'rgba(244, 63, 94, 0.8)';
+            ctxA.shadowBlur = 10;
+            ctxA.lineWidth = 3;
+            
+            ctxA.beginPath();
+            ctxA.arc(cx, cy, bLoopRadius, 0, 2*Math.PI);
+            ctxA.stroke();
+            
+            // Draw direction arrows of H loop (clockwise or counterclockwise based on sign of dD/dt)
+            const hRotDir = jdVal >= 0 ? 1 : -1;
+            if (Math.abs(jdVal) > 0.1) {
+                for (let i = 0; i < 4; i++) {
+                    const angle = (i * 2 * Math.PI) / 4 + (hRotDir * amperePhase * 0.3);
+                    const hx = cx + Math.cos(angle) * bLoopRadius;
+                    const hy = cy + Math.sin(angle) * bLoopRadius;
+                    const arrowAngle = angle + (hRotDir * Math.PI / 2);
+                    
+                    drawArrow(ctxA, hx, hy, arrowAngle, `rgba(244, 63, 94, ${Math.min(1.0, Math.abs(jdVal)*0.4)})`);
+                }
+            }
+            
+            // Labels
+            ctxA.shadowBlur = 0;
+            ctxA.fillStyle = '#ffffff';
+            ctxA.font = '10px Fira Code';
+            ctxA.textAlign = 'center';
+            ctxA.fillText(`Jd = dD/dt = ${jdVal.toFixed(2)}`, cx, cy - 90);
+            ctxA.fillText(`Curl H = ${Math.abs(jdVal).toFixed(2)}`, cx, cy + 110);
+        }
+
+        // ==================== ENGINE 5: EM WAVE SELF-PROPAGATION ====================
+        function drawEMWave() {
+            if (!ctxW) return;
+            const w = cvsW.width / window.devicePixelRatio;
+            const h = cvsW.height / window.devicePixelRatio;
+            ctxW.clearRect(0, 0, w, h);
+            
+            const speed = parseInt(document.getElementById('slider-freq-wave').value) * 0.015;
+            wavePhase += speed;
+            
+            // 3D Isometric-like Axis drawing
+            // Propagation direction Z goes from left-bottom to right-top
+            const startX = 50, startY = h - 60;
+            const endX = w - 60, endY = 60;
+            
+            const dx = endX - startX;
+            const dy = endY - startY;
+            const len = Math.hypot(dx, dy);
+            const angleZ = Math.atan2(dy, dx);
+            
+            // Draw axis Z
+            ctxW.shadowBlur = 0;
+            ctxW.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+            ctxW.lineWidth = 2;
+            ctxW.beginPath();
+            ctxW.moveTo(startX, startY);
+            ctxW.lineTo(endX, endY);
+            ctxW.stroke();
+            
+            // Wave propagation plotting
+            const numPoints = 120;
+            const waveLength = len * 0.45;
+            
+            // Let's plot both Electric E (vertical, along Y) and Magnetic B (horizontal, along X in 3D projection)
+            // Projected Y axis is straight up.
+            // Projected X axis is 3D offset, say at angleZ + Math.PI/2 (orthogonal to propagation)
+            
+            ctxW.shadowBlur = 10;
+            
+            // 1. Draw Magnetic field B first (Red) - orthogonal horizontal oscillation
+            ctxW.strokeStyle = 'rgba(244, 63, 94, 0.4)';
+            ctxW.shadowColor = 'rgba(244, 63, 94, 0.8)';
+            ctxW.lineWidth = 2;
+            ctxW.beginPath();
+            for (let i = 0; i <= numPoints; i++) {
+                const t = i / numPoints;
+                const pz_x = startX + t * dx;
+                const pz_y = startY + t * dy;
+                
+                // Sine wave term
+                const distZ = t * len;
+                const val = Math.sin((2 * Math.PI * distZ / waveLength) - wavePhase) * 35;
+                
+                // Offset along horizontal orthogonal axis (say angleZ + 120 degrees for 3D look)
+                const projX = pz_x + Math.cos(angleZ + 2.1) * val;
+                const projY = pz_y + Math.sin(angleZ + 2.1) * val;
+                
+                if (i === 0) ctxW.moveTo(projX, projY);
+                else ctxW.lineTo(projX, projY);
+                
+                // Draw vector arrows at intervals
+                if (i % 8 === 0) {
+                    ctxW.save();
+                    ctxW.shadowBlur = 0;
+                    ctxW.strokeStyle = 'rgba(244, 63, 94, 0.6)';
+                    ctxW.lineWidth = 1;
+                    ctxW.beginPath();
+                    ctxW.moveTo(pz_x, pz_y);
+                    ctxW.lineTo(projX, projY);
+                    ctxW.stroke();
+                    ctxW.restore();
+                }
+            }
+            ctxW.stroke();
+            
+            // 2. Draw Electric field E (Blue) - vertical oscillation
+            ctxW.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+            ctxW.shadowColor = 'rgba(56, 189, 248, 0.8)';
+            ctxW.lineWidth = 2;
+            ctxW.beginPath();
+            for (let i = 0; i <= numPoints; i++) {
+                const t = i / numPoints;
+                const pz_x = startX + t * dx;
+                const pz_y = startY + t * dy;
+                
+                // Sine wave term
+                const distZ = t * len;
+                const val = Math.sin((2 * Math.PI * distZ / waveLength) - wavePhase) * 45;
+                
+                // Offset along Y (straight up)
+                const projX = pz_x;
+                const projY = pz_y - val; // Subtract to go upwards
+                
+                if (i === 0) ctxW.moveTo(projX, projY);
+                else ctxW.lineTo(projX, projY);
+                
+                // Draw vector arrows at intervals
+                if (i % 8 === 0) {
+                    ctxW.save();
+                    ctxW.shadowBlur = 0;
+                    ctxW.strokeStyle = 'rgba(56, 189, 248, 0.7)';
+                    ctxW.lineWidth = 1;
+                    ctxW.beginPath();
+                    ctxW.moveTo(pz_x, pz_y);
+                    ctxW.lineTo(projX, projY);
+                    ctxW.stroke();
+                    ctxW.restore();
+                }
+            }
+            ctxW.stroke();
+            
+            // Wavefront end arrow marker
+            drawArrow(ctxW, endX, endY, angleZ, 'rgba(52, 211, 153, 0.9)');
+            
+            // Labels
+            ctxW.shadowBlur = 0;
+            ctxW.fillStyle = 'rgba(255,255,255,0.4)';
+            ctxW.font = '10px Fira Code';
+            ctxW.fillText('Propagation Z Axis (c)', endX - 40, endY + 20);
+        }
+    </script>
+</body>
+</html>

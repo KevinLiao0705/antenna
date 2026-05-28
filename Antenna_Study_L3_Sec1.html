@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阻抗匹配網路導讀手冊 (Lecture 3: Impedance Matching Networks)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Formula Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="resource/common.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span>阻抗匹配網路深度導讀</span>
+            </div>
+            <div class="sidebar-subtitle">Lecture 3: Matching Networks</div>
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>研讀進度解鎖</span>
+                    <strong id="unlocked-count">129 / 129 頁</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <ul class="page-list" id="pageListContainer"></ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- PAGE 1 CONTENT -->
+        <div id="page-1" class="page-content-card active">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 1 頁 (Page 01)
+                </div>
+                <h1 class="main-title">Lecture 3: <span>Impedance Matching Networks</span></h1>
+                <p class="main-description">
+                    歡迎進入射頻與天線工程最為耀眼、也是最考驗工程師電磁直覺的靈魂章節 —— **阻抗匹配網路 (Impedance Matching Networks)**。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 1 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-1" style="background: linear-gradient(135deg, #070913 0%, #0d122b 100%); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; height: 350px;">
+                    <div style="position: absolute; top: 20px; left: 20px; font-family: var(--font-outfit); font-size: 0.8rem; color: var(--color-primary); font-weight: 700; letter-spacing: 2px;">TAIPEI TECH</div>
+                    <div style="margin-bottom: 20px;">
+                        <h1 style="font-size: 2.2rem; font-weight: 800; font-family: var(--font-outfit); color: white; margin: 0; letter-spacing: 1px; text-shadow: 0 0 20px rgba(0, 242, 254, 0.4);">Lecture 3</h1>
+                        <h2 style="font-size: 2.4rem; color: #00f2fe; font-weight: 800; font-family: var(--font-outfit); margin: 5px 0 20px 0; text-shadow: 0 0 15px rgba(0, 242, 254, 0.2);">Impedance Matching Networks</h2>
+                    </div>
+                    <div style="font-family: var(--font-inter); font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                        <strong>Dr. Yen-Sheng Chen</strong><br>
+                        <span>Spring 2022</span><br>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Electronic Engineering, Taipei Tech.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Interpretation Section -->
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="grid-2">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span>1. 為什麼說阻抗匹配是射頻工程的「期中大考」？</span>
+                        </div>
+                        <div class="card-text">
+                            <p>
+                                阻抗匹配（Impedance Matching）是高頻電磁理論過渡到實務電路板設計的第一道雄關。在 Lecture 2 中，我們學習了高頻下電壓與電流如何像波一樣在傳輸線中移動，並推導了負載反射係數：
+                            </p>
+                            <div class="formula-box">
+                                $$\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}$$
+                            </div>
+                            <p>
+                                但僅僅知道反射是「有害的」還遠遠不夠。作為電子工程師，我們必須能夠**主動消除它**！Lecture 3 就是為了解決這個工程終極目標而生的。不論你面對的是折極天線、PCB 上的微帶線，還是複雜的射頻接收機前段，阻抗匹配都是確保系統工作在最佳效率的基石。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>2. 本章的終極任務與學習心法</span>
+                        </div>
+                        <div class="card-text">
+                            <p>
+                                本章厚達 129 頁，陳彥升教授以極其嚴密的工程邏輯，由淺入深解鎖了四大層面的匹配手段：
+                            </p>
+                            <ul class="spec-list" style="margin-top: 10px;">
+                                <li class="spec-item">
+                                    <i class="fa-solid fa-chevron-right" style="color: var(--color-primary);"></i>
+                                    <div><strong>四分之一波長變換器：</strong> 最純粹的無損分佈參數匹配，天線微帶饋電段首選。</div>
+                                </li>
+                                <li class="spec-item">
+                                    <i class="fa-solid fa-chevron-right" style="color: var(--color-primary);"></i>
+                                    <div><strong>L型集中參數電路 (LC)：</strong> 手機射頻晶片內部與窄頻匹配的代數與圓圖設計魂。</div>
+                                </li>
+                                <li class="spec-item">
+                                    <i class="fa-solid fa-chevron-right" style="color: var(--color-primary);"></i>
+                                    <div><strong>單/雙枝節 (Stub) 分佈參數電路：</strong> PCB 毫米波電路的實體物理匹配線設計。</div>
+                                </li>
+                                <li class="spec-item">
+                                    <i class="fa-solid fa-chevron-right" style="color: var(--color-primary);"></i>
+                                    <div><strong>Bode-Fano 終極物理極限：</strong> 解鎖阻抗匹配帶寬與反射模長的上帝天花板。</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2 CONTENT -->
+        <div id="page-2" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 2 頁 (Page 02)
+                </div>
+                <h1 class="main-title">Lecture 3 Contents <span>課程大綱</span></h1>
+                <p class="main-description">
+                    本頁系統化展示了本章的各大核心研究模組。從阻抗匹配的目的開始，經歷四種設計體系的演變，最終收尾於品質因數、終極物理限制與實務整流器匹配電路的效能展示。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 2 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-2" style="background: #090b16; padding: 30px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.5rem; color: white; font-weight: 800; border-bottom: 2px solid var(--color-primary); padding-bottom: 8px; width: 100%; margin-bottom: 20px;">
+                        Contents
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; font-family: var(--font-inter); font-size: 0.8rem; line-height: 1.8;">
+                        <ul style="list-style-type: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>3.1</strong> Objective of Impedance Matching</li>
+                            <li><strong>3.2</strong> Quarter-Wavelength Transformers</li>
+                            <li><strong>3.3</strong> Single Stub Matching</li>
+                            <li><strong>3.4</strong> Double Stub Matching</li>
+                        </ul>
+                        <ul style="list-style-type: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>3.5</strong> L-Section Networks (Lumped Elements)</li>
+                            <li><strong>3.6</strong> Q Factor and Bandwidth</li>
+                            <li><strong>3.7</strong> The Bode-Fano Criterion</li>
+                            <li><strong>3.8</strong> Practical Matching Examples</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-diagram-project"></i> 4 大匹配方法體系的演化邏輯</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        這套大綱編排並非隨機，而是有著一條清晰的**技術進化鏈**：
+                        <br><br>
+                        1. **3.2 四分之一波長變換器**：最直觀的傳輸線段阻抗變換，雖然原理極度優美，但致命缺陷是**只能匹配純實數負載**。如果天線在諧振點外呈複數阻抗，此方法直接宣告失效。
+                        <br>
+                        2. **3.5 L型集中參數電路 (LC)**：為了解決複數負載問題，引入了集中的電阻、電容和電感。雖然非常適合窄頻系統且體積極小，但在更高頻率（如毫米波，>10 GHz）下，集中元件的寄生效應（Self-Resonance）會引發崩潰。
+                        <br>
+                        3. **3.3 & 3.4 單/雙枝節 (Stub) 分佈匹配**：用帶有特定長度、開路或短路的傳輸線段來取代 LC 集中元件，這徹底解決了極高頻下的寄生漏場效應，是毫米波微波電路最核心的實物設計手法。
+                        <br>
+                        4. **3.6 & 3.7 品質因數與 Bode-Fano 限制**：告訴工程師，沒有任何電路能實現「頻寬無窮大且反射完美歸零」的匹配。電子的物理本質，註定了頻寬與匹配深度之間的永恆折衷。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3 CONTENT -->
+        <div id="page-3" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 3 頁 (Page 03)
+                </div>
+                <h1 class="main-title">3.1 Objective of <span>Impedance Matching</span></h1>
+                <p class="main-description">
+                    本節開宗明義，為我們界定了在高速射頻工程中，為什麼「阻抗匹配」具有一票否決權的統治地位。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 3 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-3" style="background: linear-gradient(135deg, #090e24 0%, #050714 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 350px;">
+                    <h2 style="font-family: var(--font-outfit); font-size: 2.2rem; font-weight: 800; color: white; margin: 0 0 10px 0;">3.1 Objective of<br>Impedance Matching</h2>
+                    <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-primary); letter-spacing: 2px;">LECTURE 3: IMPEDANCE MATCHING NETWORKS</p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card">
+                    <div class="card-title"><i class="fa-solid fa-bullseye"></i> 阻抗匹配的三大物理工程目的</div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在高頻工程中，阻抗匹配主要有以下三大核心物理目的：
+                        <br><br>
+                        1. **最大化功率傳輸 (Maximize Power Transfer)**：
+                           當負載阻抗與源端呈共軛匹配時，能量傳遞效率達到極限。這對於發射天線來說至關重要，能保證 PA 的大部分能量能成功輻射出去。
+                        <br>
+                        2. **改善接收前端雜訊比與靈敏度 (Improve SNR & Sensitivity)**：
+                           在接收端（如低雜訊放大器 LNA 前端），匹配不僅是為了傳輸功率，更是為了實現**最小雜訊匹配**，使天線感應出的極其微弱的空間訊號不會被噪聲吞沒。
+                        <br>
+                        3. **降低傳輸線內信號失真與相位失配 (Minimize Amplitude and Phase Errors)**：
+                           在雷達陣列與相控陣天線中，信號的相位和振幅精度是靈魂。不匹配引發的駐波會導致各通道的相位偏移失控，造成天線波束指向發生嚴重偏差。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4 CONTENT -->
+        <div id="page-4" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-fire" style="color: var(--color-danger);"></i> 當前研讀章節：第 4 頁 (Page 04) - 反射波的物理危害
+                </div>
+                <h1 class="main-title">Effect of <span>Reflected Voltage Waves</span></h1>
+                <p class="main-description">
+                    本頁揭示了當傳輸線阻抗 $Z_0$ 與負載 $Z_L$ 不匹配時，反射電壓波 $V^- e^{j\beta z}$ 所引發的電路安全隱患與熱量耗散災難。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 4 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-4" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; width: 100%; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-danger); padding-bottom: 5px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Effect of Reflected Voltage Waves</span>
+                        <span style="font-size: 0.75rem; color: var(--color-danger); font-family: var(--font-mono);">Z₀ ≠ Z_L</span>
+                    </div>
+                    
+                    <div style="margin-top: 20px; font-family: var(--font-inter); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                        <ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; color: white;">
+                            <li>When the loading impedance $Z_L$ is not equal to the characteristic impedance $Z_0$ of the transmission line, <strong>reflected waves</strong> are generated.</li>
+                            <li>The total voltage along the line: <span style="color: var(--color-primary); font-family: var(--font-mono);">$V(z) = V^+ e^{-j\beta z} + V^- e^{j\beta z}$</span></li>
+                            <li><strong>Reflected waves travel back to the source</strong>, causing power loss, waveform distortion, and potential hardware damage (PA burnout due to high VSWR).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="grid-2">
+                    <div class="card card-accent-border" style="border-left-color: var(--color-danger);">
+                        <div class="card-title" style="color: var(--color-danger);">
+                            <i class="fa-solid fa-skull-crossbones"></i>
+                            <span>1. 射頻放大器（PA）的終極殺手：高 VSWR 燒毀機制</span>
+                        </div>
+                        <div class="card-text">
+                            在射頻發射端，功率放大器（PA）負責將高頻訊號放大並送往天線。如果天線阻抗發生嚴重偏離（例如天線損壞或人手碰觸），電磁波會在天線端發生劇烈反射。
+                            <br><br>
+                            反射電壓相量與入射波在線上的特定坐標相遇，發生**同向疊加**，產生一個高達數倍的**電壓極大值（波峰）**。這個極高電壓會直接反作用於 PA 的輸出端電晶體，導致漏源極（Drain-Source）發生過壓擊穿，或者因為反射功率倒灌產生極大焦耳熱，燒毀晶片。這就是為什麼商用發射機必須配備「過載反射保護電路」的原因。
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border" style="border-left-color: var(--color-danger);">
+                        <div class="card-title" style="color: var(--color-danger);">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>2. 數位高速電路（SI）中的信號完整性災難</span>
+                        </div>
+                        <div class="card-text">
+                            在數位高速 PCB 設計（如 DDR5, PCIe Gen5 總線）中，不匹配同樣致命。數位訊號的本質是由無數正弦波疊加而成的方波。
+                            <br><br>
+                            如果 PCB 走線（特徵阻抗為 $50\,\Omega$）與 IC 接收端阻抗不匹配，高速方波的邊緣會在接收端發生來回反射。反射波與後續送達的波形發生干涉，在時域上呈現為嚴重的**過衝 (Overshoot)、下衝 (Undershoot) 與振鈴 (Ringing)**。這會直接導致眼圖（Eye Diagram）閉合，引發嚴重的碼間干擾（ISI），導致系統頻繁出現邏輯誤碼。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5 CONTENT -->
+        <div id="page-5" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 5 頁 (Page 05)
+                </div>
+                <h1 class="main-title">How to Eliminate the <span>Reflected Waves?</span></h1>
+                <p class="main-description">
+                    本頁介紹了解決反射波的終極方案 —— 在信號源與天線（負載）之間，插入一個量身定制的「無源匹配網絡 (Matching Network)」。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 5 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-5" style="background: #0b0f19; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        How to Eliminate the Reflected Voltage Waves?
+                    </div>
+                    
+                    <!-- Diagram -->
+                    <div style="display: flex; justify-content: center; align-items: center; width: 100%; margin: 25px 0; gap: 10px;">
+                        <div style="background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.3); border-radius: 6px; padding: 10px; font-family: var(--font-mono); font-size: 0.7rem; text-align: center; width: 80px; color: #a0aec0;">
+                            Source<br>($V_S, Z_S$)
+                        </div>
+                        <div style="height: 2px; background: var(--color-primary); width: 40px; position: relative;">
+                            <div style="position: absolute; top: -12px; left: 10px; font-size: 0.55rem; color: var(--color-primary); font-family: var(--font-mono);">$Z_0$ TL</div>
+                        </div>
+                        <!-- Matching Box -->
+                        <div style="background: linear-gradient(135deg, rgba(0, 242, 254, 0.15) 0%, rgba(177, 99, 255, 0.15) 100%); border: 1.5px solid var(--color-primary); border-radius: 8px; padding: 12px; font-family: var(--font-mono); font-size: 0.75rem; text-align: center; width: 120px; font-weight: bold; color: white; box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);">
+                            Matching<br>Network
+                        </div>
+                        <div style="height: 2px; background: var(--color-secondary); width: 40px;"></div>
+                        <div style="background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.3); border-radius: 6px; padding: 10px; font-family: var(--font-mono); font-size: 0.7rem; text-align: center; width: 80px; color: #a0aec0;">
+                            Load<br>($Z_L \neq Z_0$)
+                        </div>
+                    </div>
+                    
+                    <p style="font-family: var(--font-inter); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+                        By inserting a <strong>matching network</strong> between the transmission line and the load, we ensure that the input impedance looking into the matching network is exactly equal to <span style="color: var(--color-primary); font-weight: bold;">$Z_0$</span>. Thus, no reflection occurs on the main transmission line!
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>物理透視：匹配網絡並不是「消除反射」，而是「利用二次反射相互抵消」</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        許多初學者會產生一個誤解，以為匹配電路具備某種魔法，能將反射波在負載端直接消滅掉。然而，從波動的物理本質來看，情況恰恰相反：
+                        <br><br>
+                        匹配網絡內部是由電感、電容或傳輸線接頭組成，這些元件本身在電路中就是一個個**阻抗不連續點 (Discontinuity)**。當前進波從主傳輸線入射到匹配網絡時，它在匹配網絡的「前邊界」就會發生**第一次反射（反射波 A）**。
+                        <br><br>
+                        同時，部分波穿透前邊界，繼續在匹配網絡內部傳播，並在與負載的交界面發生**第二次反射**，該反射波再次穿透前邊界回到主線（**反射波 B**）。
+                        <br><br>
+                        阻抗匹配設計的精妙之處，就在於通過精確計算匹配電路的尺寸或數值，使得：
+                        <ol style="margin-top: 6px; padding-left: 20px;">
+                            <li>反射波 A 與反射波 B 的**振幅大小完全相同**。</li>
+                            <li>反射波 A 與反射波 B 的**相位恰好相差 180°（反相）**。</li>
+                        </ol>
+                        這樣一來，反射波 A 與反射波 B 在主傳輸線上會發生完美的**破壞性相干干涉 (Destructive Interference)**，兩者完全抵消！從而在主線上觀測不到任何往源端移動的反射波，電磁能量被迫全部穿透匹配網絡並完全注入負載！這正是微波電學中最美麗的波動物理機制。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 6 CONTENT -->
+        <div id="page-6" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 6 頁 (Page 06)
+                </div>
+                <h1 class="main-title">How Does a <span>Matching Circuit Look Like?</span></h1>
+                <p class="main-description">
+                    本頁闡述了匹配電路的材料選擇天花板 —— 為了避免電路自身發熱和降低信號純度，阻抗匹配網絡必須完全由「無源、無損元件 (Lossless)」所組成。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 6 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-6" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        How Does a Matching Circuit Looks Like?
+                    </div>
+                    
+                    <div style="margin-top: 25px; font-family: var(--font-inter); font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7; width: 100%;">
+                        <strong style="color: white; font-size: 0.9rem; display: block; margin-bottom: 10px;">A matching circuit should comprise:</strong>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                            <div style="background: rgba(0, 242, 254, 0.05); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 6px; padding: 10px; text-align: center;">
+                                <i class="fa-solid fa-cube" style="color: var(--color-primary); font-size: 1.2rem; margin-bottom: 5px;"></i>
+                                <span style="display:block; color:white; font-weight:bold; font-size: 0.75rem;">1. Lumped Elements</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted);">Capacitors & Inductors (LC)</span>
+                            </div>
+                            <div style="background: rgba(177, 99, 255, 0.05); border: 1px solid rgba(177, 99, 255, 0.2); border-radius: 6px; padding: 10px; text-align: center;">
+                                <i class="fa-solid fa-wave-square" style="color: var(--color-secondary); font-size: 1.2rem; margin-bottom: 5px;"></i>
+                                <span style="display:block; color:white; font-weight:bold; font-size: 0.75rem;">2. Distributed Elements</span>
+                                <span style="font-size:0.65rem; color:var(--text-muted);">Transmission line sections / Stubs</span>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 0.75rem; color: var(--color-danger); font-weight: bold; text-align: center;">
+                            ⚠️ A matching circuit must NOT contain resistive elements (No Resistors)!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-ban"></i>
+                        <span>射頻工程大忌：為什麼绝对不能用電阻進行阻抗匹配？</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        在低頻電路中，如果我們想把一個 $300\,\Omega$ 的負載降到 $75\,\Omega$，最簡單直觀的想法就是直接「並聯一個 $100\,\Omega$ 的電阻」。但在射頻與天線設計中，這種做法是絕對被禁止的物理災難，原因如下：
+                        <br><br>
+                        1. **嚴重的功率耗散與效率崩潰 (Power Dissipation)**：
+                           電阻的物理本質是將電能轉化為無用的焦耳熱耗散掉。如果發射天線前端接入電阻，寶貴的功率會直接變成熱能散發，大幅降低了天線的輻射效率。
+                        <br>
+                        2. **噪聲係數 (Noise Figure, NF) 毀滅性惡化**：
+                           根據電磁統計物理學，任何實體電阻都是一個**熱噪聲源 (Thermal Noise)**，其產生的單邊噪聲功率譜密度為 $N_0 = k T$。接收天線前端一旦引入並聯電阻，該電阻的熱噪聲會直接灌入接收機低噪放大器（LNA）的輸入端，使整個接收前端的噪聲係數飆升，接收靈敏度徹底報廢。
+                        <br><br>
+                        因此，不論匹配電路結構多麼複雜，其構成基石只能是**純虛數阻抗元件**（無損電感、電容或傳輸線枝節）。它們在近場中只負責暫存能量並進行相位搬移，不消耗任何有功功率，這才是不影響系統噪聲係數與傳輸效率的唯一工業解法。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 7 CONTENT -->
+        <div id="page-7" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 7 頁 (Page 07)
+                </div>
+                <h1 class="main-title">Classification of <span>Matching Circuits</span></h1>
+                <p class="main-description">
+                    本頁介紹了阻抗匹配電路在實務設計中的三大劃時代分類。掌握這三大維度，是工程師在面對具體天線設計時選用正確拓撲結構的起點。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 7 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-7" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Classification of Matching Circuit
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.65; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom:8px;">Impedance matching techniques are classified by:</strong>
+                        <ol style="margin: 0; padding-left: 18px; color: white; display: flex; flex-direction: column; gap: 8px;">
+                            <li><strong>By Load Type:</strong> Real load impedance ($R_L$) vs. Complex load impedance ($Z_L = R_L + jX_L$).</li>
+                            <li><strong>By Component Type:</strong> Lumped elements (LC L-networks) vs. Distributed elements (microstrip stubs).</li>
+                            <li><strong>By Frequency Bandwidth:</strong> Narrowband matching vs. Broadband matching (multi-section / Bode-Fano).</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="grid-2">
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>1. 集中參數 (LC) vs. 分佈參數 (Stub) 選擇法則</span>
+                        </div>
+                        <div class="card-text">
+                            在實際工程應用中，這兩者有著清晰的工作頻譜邊界：
+                            <br><br>
+                            * **集中參數元件 (Lumped Elements)**：
+                              電容與電感由於體積極小，非常利於積體電路封裝與手機電路設計。然而，當頻率超過 **3 GHz** (特別是 5G 毫米波或雷達頻段) 後，電容板和電感線圈的物理尺寸與信號波長變得可比擬，元件將激發嚴重的寄生電感與電壓自共振，導致電感性元件在高頻下反轉呈電容量，設計徹底失效。
+                            <br><br>
+                            * **分佈參數元件 (Distributed Elements)**：
+                              直接在 PCB 上刻出特定長度與寬度的微帶走線。在 **GHz 級高頻與毫米波** 頻段，由於波長極短（如 24 GHz 下 $\lambda \approx 12.5\text{ mm}$），傳輸線段尺寸小巧，沒有任何寄生自共振限制，是微波高階設計的黃金守護者。
+                        </div>
+                    </div>
+
+                    <div class="card card-accent-border">
+                        <div class="card-title">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <span>2. 窄頻 (Narrowband) 與寬頻 (Broadband) 的設計宿命</span>
+                        </div>
+                        <div class="card-text">
+                            匹配電路本質上是高度頻率敏感的。
+                            <br><br>
+                            * **窄頻匹配**：使用單一的 L 型 LC 電路或單一分佈式 Stub。通常只能在中心頻率 $f_0$ 處實現反射完美歸零，頻率稍有偏離反射就迅速攀升。這適合單一通道的定頻通訊（如 900 MHz RFID）。
+                            <br><br>
+                            * **寬頻匹配**：當負載在寬頻帶內（如 2.4 GHz ~ 5.8 GHz 雙頻段，或 UWB 寬頻天線）需要極低反射時，我們必須採用**多節匹配網絡 (Multi-section Network)** 或者是動態的**可重構調諧匹配網路 (Reconfigurable Matching Network)**，其設計難度會是指數級攀升。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 8 CONTENT -->
+        <div id="page-8" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 8 頁 (Page 08)
+                </div>
+                <h1 class="main-title">An Example of <span>Matching Circuit</span></h1>
+                <p class="main-description">
+                    本頁介紹了一個極具實務價值的經典天線匹配案例 —— 折疊偶極子天線 (Folded Dipole) 與 $75\,\Omega$ 同軸線之間的阻抗平衡變換與阻抗匹配。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 8 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-8" style="background: #0b1329; padding: 22px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        An Example of Matching Circuit
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 15px; width: 100%; margin-top: 15px; align-items: center;">
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+                            <span style="font-size:0.65rem; color: var(--color-primary); font-family:var(--font-mono); font-weight:bold;">Folded Dipole Antenna</span>
+                            <!-- Schematic -->
+                            <svg width="100" height="60" viewBox="0 0 100 60">
+                                <rect x="10" y="15" width="80" height="6" rx="3" fill="none" stroke="white" stroke-width="1.5" />
+                                <rect x="10" y="27" width="80" height="6" rx="3" fill="none" stroke="white" stroke-width="1.5" />
+                                <line x1="45" y1="27" x2="45" y2="45" stroke="var(--color-secondary)" stroke-width="1.5" />
+                                <line x1="55" y1="27" x2="55" y2="45" stroke="var(--color-secondary)" stroke-width="1.5" />
+                                <circle cx="45" cy="45" r="2.5" fill="var(--color-primary)" />
+                                <circle cx="55" cy="45" r="2.5" fill="var(--color-primary)" />
+                            </svg>
+                            <span style="font-size: 0.75rem; color: white; font-weight:bold;">$Z_A \approx 300\,\Omega$</span>
+                        </div>
+                        
+                        <div style="font-family: var(--font-inter); font-size: 0.72rem; color: var(--text-secondary); line-height: 1.6;">
+                            <strong style="color: white; font-size: 0.78rem;">Impedance Matching Challenge:</strong>
+                            <ul style="margin: 5px 0 0 15px; padding:0; display:flex; flex-direction:column; gap:4px; color: white;">
+                                <li>Antenna Impedance: $Z_A = 300\,\Omega$ (Folded dipole)</li>
+                                <li>Main Transmission Line: $Z_0 = 75\,\Omega$ (Coaxial cable)</li>
+                                <li>Matching Goal: Solve the $4:1$ mismatch to prevent strong signal loss!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>雙重物理挑戰：4:1 阻抗變換與巴倫 (Balun) 平衡轉換</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        折疊偶極子天線（Folded Dipole）在諧振狀態下的輸入阻抗高達 **$300\,\Omega$**。若直接使用常見的 **$75\,\Omega$ 同軸電纜** 進行連接，兩者存在極為嚴重的阻抗不匹配：
+                        <br><br>
+                        $$\Gamma = \frac{300 - 75}{300 + 75} = \frac{225}{375} = 0.6 \quad \implies \quad \text{反射功率比例} = |\Gamma|^2 = 0.36 \text{ (即高達 36% 的能量被折返)}$$
+                        
+                        但除了 4:1 的阻抗失配外，這裡還隱含著另一個致命的物理衝突 —— **平衡 (Balanced) 與不平衡 (Unbalanced) 的幾何對稱衝突**：
+                        <br><br>
+                        * **折極天線** 是一個對稱的**平衡結構**，兩個饋電端子對大地的電位呈對稱的 $+V_0$ 與 $-V_0$。
+                        * **同軸電纜** 是一個天生的**不平衡結構**，內導體是訊號正端（對地電位 $V_0$），外導體則是屏蔽接地端（對地電位 $0$）。
+                        
+                        如果將不平衡的同軸線直接焊接到平衡的天線上，外導體屏蔽層的外側會感應出沿線流回的高頻**共模電流 (Common-mode Current)**。這會使同軸線本身也變成一個輻射源，嚴重扭曲天線的輻射方向圖 (Radiation Pattern)，甚至破壞屏蔽效果，引發強烈的 EM 干涉干擾。
+                        <br><br>
+                        **工程師的終極解法：**
+                        我們必須在此處插入一個兼具「阻抗匹配」與「平衡轉換」的無源元件 —— **4:1 巴倫 (Balun, Balance-to-Unbalance)**。在實務上，可以使用繞製在鐵氧體磁芯（Ferrite Core）上的雙線傳輸線變壓器，或者是特定長度（半波長）的同軸線延遲線段（Balun Loop）。它在物理上能將 $300\,\Omega$ 的對稱平衡阻抗，完美變換為 $75\,\Omega$ 的不對稱不平衡阻抗，一舉解決阻抗失配與共模電流兩大核心難題！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 9 CONTENT -->
+        <div id="page-9" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 9 頁 (Page 09)
+                </div>
+                <h1 class="main-title">More Examples of <span>Matching Circuits</span></h1>
+                <p class="main-description">
+                    本頁展示了微波天線工程在真實世界中的實物匹配構造，展示了多種高階無線信號傳輸天線的阻抗匹配。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 9 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-9" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        More Examples of Matching Circuits
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.6; width:100%;">
+                        <strong style="color: white; display:block; margin-bottom: 8px;">Real-world implementations of Matching Systems:</strong>
+                        <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 15px; align-items: center; margin-top: 10px;">
+                            <div style="background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px; padding:15px; text-align:center;">
+                                <i class="fa-solid fa-tower-broadcast" style="font-size: 2.2rem; color: var(--color-secondary); margin-bottom:8px;"></i>
+                                <span style="display:block; color:white; font-size:0.75rem; font-weight:bold;">WA7X Beacon Antenna</span>
+                            </div>
+                            <div>
+                                <p style="margin: 0; font-size:0.7rem; color: var(--text-muted);">
+                                    The Cycloid Dipole incorporates a <strong>gamma-match</strong> system (a parallel rod and a series capacitor) to tune out the reactive part of the complex antenna impedance, enabling maximum power delivery for long-range high-frequency beacons.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>實務高頻調諧的靈魂：伽馬匹配 (Gamma Match) 物理機制</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        投影片中提到的 WA7X 信標天線實例，展示了經典的**伽馬匹配 (Gamma Match)** 技術。這是在大型戶外天線（如八木天線、偶極天線）設計中，實務調諧難度最高卻也最精妙的匹配構造：
+                        <br><br>
+                        一個標準的對稱半波偶極天線，其中央饋電點的阻抗大約是 $73\,\Omega$。但在實務製作時，為了機械結構的穩固，我們通常希望能使用一根**連續完整的金屬桿**作為主輻射體（不能從中央截斷）。此時，饋電同軸線該如何連接？
+                        <br><br>
+                        這時我們就需要使用 **伽馬匹配**：
+                        1. **同軸線外導體（屏蔽層）** 直接焊接在偶極天線的金屬中央接點處（此處對地高頻電位為 0，安全接地）。
+                        2. **同軸線內導體（信號正端）** 則連接到一根與天線本體平行、長度為 $d$ 的**伽馬短接棒 (Gamma Rod)** 上，短接棒的末端通過一個滑動金屬夾與天線主體相連。
+                        
+                        **它的物理變換本質：**
+                        這相當於將同軸線的訊號正端「偏心饋電」接入天線。隨著滑動夾的位置往天線末端移動，夾接點與中央接地點之間的實體距離變大，使得該點的輸入阻抗電阻部分呈**平方關係急劇上升**，這能讓我們將阻抗從幾歐姆調諧至數百歐姆！
+                        <br><br>
+                        然而，這種偏心接法會感應出額外的磁通量，在輸入阻抗中引入一個不希望出現的**感性電抗虛部**。為了消除這個電感，我們必須在同軸內導體與短接棒之間**串聯一個微調可變電容 (Gamma Capacitor)**。
+                        <br><br>
+                        通過**滑動金屬夾（調節電阻實部）** 與 **調整可變電容（調諧並抵消電抗虛部）**，我們可以將任何極端失配的偶極天線完美匹配至 $50\,\Omega$ 特徵阻抗。這正是射頻工程師在真實物理世界中，將代數理論與實體機械結構完美融合的傑作！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 10 CONTENT -->
+        <div id="page-10" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 10 頁 (Page 10)
+                </div>
+                <h1 class="main-title">Is All the Power <span>Delivered Into The Load?</span></h1>
+                <p class="main-description">
+                    本頁以嚴密的波動方程式解析了阻抗失配反射波倒灌時，傳輸到負載的有功功率損失，並確立了 Return Loss 與傳輸效率的數學邊界。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 10 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-10" style="background: #090b11; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        Is All the Power Delivered Into The Load?
+                    </div>
+                    
+                    <div style="margin-top: 20px; font-family: var(--font-inter); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom:8px;">Power Delivery under Mismatch:</strong>
+                        <p style="margin: 0;">
+                            The average real power delivered to the load $P_L$ is:
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-primary); font-size:0.95rem; font-family:var(--font-mono); font-weight:bold;">
+                                $P_L = P_{inc} - P_{ref} = P_{inc} (1 - |\Gamma|^2)$
+                            </span>
+                            Where:
+                            <br>
+                            $P_{inc}$ is the incident power from the source.
+                            <br>
+                            $P_{ref} = P_{inc} |\Gamma|^2$ is the reflected power traveling backward.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>反射係數與功率流分貝尺度的工程對照思維</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        公式 $P_L = P_{inc} (1 - |\Gamma|^2)$ 直觀揭示了不匹配對功率傳輸的物理懲罰。在微波射頻實務中，我們很少直接使用反射係數百分比，而是使用兩個分貝（dB）尺度指標 —— **回波損耗 (Return Loss, RL)** 與 **插入損耗 (Insertion Loss, IL)**：
+                        <br><br>
+                        $$\text{Return Loss (RL)} = -20 \log_{10} |\Gamma| \quad (\text{dB})$$
+                        $$\text{Insertion Loss (IL)} = -10 \log_{10} (1 - |\Gamma|^2) \quad (\text{dB})$$
+                        
+                        為了培養您的工程直覺，我們來剖析以下三個關鍵的臨界工程阻抗匹配點：
+                        <br><br>
+                        1. **RL = 10 dB 標準（工業商用綠線）**：
+                           這對應反射係數模長 $|\Gamma| \approx 0.316$。
+                           $$\text{反射功率比例} = |\Gamma|^2 \approx 0.10 \text{ (即 10% 的功率被反射，90% 注入負載)}$$
+                           此時對應的插入損耗僅為 $\text{IL} \approx 0.46\text{ dB}$。在消費電子與天線商用帶寬界定中，**$\text{RL} \ge 10\text{ dB}$ (或 $\text{VSWR} \le 2.0$)** 被廣泛定為系統能正常匹配工作的門檻標準。
+                        <br><br>
+                        2. **RL = 20 dB 標準（軍規與高精度儀器標準）**：
+                           這對應反射係數模長 $|\Gamma| = 0.10$。
+                           $$\text{反射功率比例} = |\Gamma|^2 = 0.01 \text{ (僅 1% 的功率被反射，99% 注入負載)}$$
+                           此時對應的插入損耗僅為 $\text{IL} \approx 0.04\text{ dB}$。這代表極佳的電磁相容匹配狀態，也是向量網路分析儀（VNA）等精密測量儀器對端口阻抗匹配的嚴苛要求。
+                        <br><br>
+                        3. **RL = 3 dB（嚴重的物理灾難）**：
+                           這對應反射係數模長 $|\Gamma| \approx 0.707$。
+                           $$\text{反射功率比例} = |\Gamma|^2 = 0.50 \text{ (高達 50% 的能量被反射折返，僅一半能量注入負載)}$$
+                           此時插入損耗高達 $\text{IL} \approx 3\text{ dB}$（意味著功率直接腰斬減半）。這在任何發射機天線系統中，都是絕對不可接受的系統匹配災難。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 11 CONTENT -->
+        <div id="page-11" class="page-content-card">
+            <div class="header-section">
+                <div class="badge">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 已解鎖章節：第 11 頁 (Page 11)
+                </div>
+                <h1 class="main-title">The Best Situation of <span>Power Transfer</span></h1>
+                <p class="main-description">
+                    本頁介紹了高頻與射頻電路的物理核心基石 —— 共軛匹配與最大有功功率傳輸定理。
+                </p>
+            </div>
+
+            <!-- Slide Preview -->
+            <div class="slide-preview-container">
+                <div class="slide-header">
+                    <span class="slide-header-title">
+                        <i class="fa-regular fa-image"></i> 投影片畫面模擬 (Slide Simulation)
+                    </span>
+                    <span>Page 11 of 129</span>
+                </div>
+                
+                <div class="slide-sim-card slide-sim-page-11" style="background: #090b16; padding: 24px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; height: 350px;">
+                    <div style="font-family: var(--font-outfit); font-size: 1.3rem; color: white; font-weight: 700; border-bottom: 2px solid var(--color-primary); padding-bottom: 5px; width: 100%;">
+                        The Best Situation of Power Transfer
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-family: var(--font-inter); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; width: 100%;">
+                        <strong style="color: white; display:block; margin-bottom:6px;">Maximum Power Transfer Theorem:</strong>
+                        <p style="margin: 0;">
+                            To transfer the maximum real power from a source with complex impedance $Z_S = R_S + jX_S$ to a load $Z_L = R_L + jX_L$:
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-secondary); font-size:0.95rem; font-family:var(--font-mono); font-weight:bold;">
+                                $Z_L = Z_S^* \quad \implies \quad R_L = R_S, \quad X_L = -X_S$
+                            </span>
+                            Under conjugate match, the maximum average power delivered to the load is:
+                            <span style="display:block; text-align:center; margin:10px 0; color:var(--color-primary); font-size:0.95rem; font-family:var(--font-mono); font-weight:bold;">
+                                $P_{L,max} = \frac{|V_g|^2}{8 R_g}$
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-brain"></i> 電子工程師深度導讀與解析
+                </h2>
+                <div class="card card-accent-border">
+                    <div class="card-title">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>共軛匹配的代數公式推導與近場能量共振本質</span>
+                    </div>
+                    <div class="card-text" style="font-size: 0.95rem; line-height: 1.7;">
+                        為什麼偏偏是**共軛匹配 (Conjugate Match)** 能傳遞最大功率？這背後有著極其嚴密且具備深厚物理含義的代數推導：
+                        <br><br>
+                        設戴維寧等效源電壓相量為 $V_g$（有效值為 $V_g/\sqrt{2}$），源內阻為 $Z_g = R_g + jX_g$，接有複數負載阻抗 $Z_L = R_L + jX_L$。
+                        <br>
+                        此時電路中的高頻電流有效值為：
+                        $$|I| = \frac{|V_g|}{|Z_g + Z_L|} = \frac{|V_g|}{\sqrt{(R_g + R_L)^2 + (X_g + X_L)^2}}$$
+                        
+                        注入負載的有功功率（Active Power）為：
+                        $$P_L = \frac{1}{2} |I|^2 R_L = \frac{1}{2} \frac{|V_g|^2 R_L}{(R_g + R_L)^2 + (X_g + X_L)^2}$$
+                        
+                        **第一步：調諧抵消無功功率（抗性抵消）**
+                        為了讓分母最小以最大化 $P_L$，我們需要將分母中括號裡的虛數抗部分徹底清除。因為 $X_g$ 是源端固定的阻抗虛部，我們只能調整負載虛部 $X_L$。顯而易見，當：
+                        $$X_L = -X_g$$
+                        虛數部分平方項完美歸零！此時分母降到最低。
+                        在物理上，**$X_L = -X_g$ 代表電路發生了「近場諧振」**。如果源端呈感性（儲存磁場無功功率），負載端就必須呈等值的容性（儲存電場無功功率）。在正弦電場交變過程中，近場能量在電感和電容之間來回激盪，電阻與電抗完全解耦，源端與負載之間不再有任何無功功率的交換！
+                        <br><br>
+                        **第二步：匹配電阻部分（電阻匹配）**
+                        當虛部歸零後，功率方程式簡化為：
+                        $$P_L = \frac{|V_g|^2 R_L}{2 (R_g + R_L)^2}$$
+                        我們對負載電阻 $R_L$ 求一階導數，以求出最大值：
+                        $$\frac{d P_L}{d R_L} = \frac{|V_g|^2}{2} \cdot \frac{(R_g + R_L)^2 - R_L \cdot 2(R_g + R_L)}{(R_g + R_L)^4} = 0$$
+                        整理分子可得：
+                        $$(R_g + R_L) - 2R_L = 0 \quad \implies \quad R_L = R_g$$
+                        
+                        **結論：**
+                        當 $Z_L = Z_g^* = R_g - jX_g$（共軛匹配）成立時，最大傳輸功率為：
+                        $$P_{L,max} = \frac{1}{2} \frac{|V_g|^2 R_g}{(R_g + R_g)^2} = \frac{|V_g|^2 R_g}{8 R_g^2} = \frac{|V_g|^2}{8 R_g}$$
+                        
+                        這就是著名的**最大功率傳輸定理**。它是所有發射天線設計的終極指針。我們後續進行的所有集中參數（LC）或分佈式單/雙枝節匹配，在本質上都是為了在系統工作頻率處，強行建立起這個神聖的**共軛匹配**物理邊界！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Lock Toast Notification -->
+    <div class="toast" id="lockToast">
+        <div class="toast-header">
+            <span id="toastTitle">章節鎖定</span>
+        </div>
+        <div class="toast-body" id="toastSub">
+            請輸入指令以解鎖此頁面的深度導讀。
+        </div>
+    </div>
+
+    <!-- Page navigation variables -->
+    <script>
+        const CURRENT_SECTION_ID = 1;
+        const DEFAULT_PAGE = 1;
+    </script>
+    <script src="resource/common_l3.js"></script>
+</body>
+</html>

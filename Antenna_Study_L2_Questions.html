@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《天線 Lecture 2: Circuit Parameters》100道精選練習題解題手冊</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --panel-bg: rgba(16, 22, 36, 0.7);
+            --border-glow: rgba(0, 242, 254, 0.15);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --neon-blue: #00f2fe;
+            --neon-cyan: #4facfe;
+            --neon-purple: #b163ff;
+            --neon-green: #00f5a0;
+            --neon-orange: #ff9f43;
+            --neon-red: #ff4757;
+            --card-radius: 16px;
+            --font-main: 'Outfit', 'Noto Sans TC', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(79, 172, 254, 0.05) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(177, 99, 255, 0.05) 0px, transparent 50%);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Header UI */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            background: rgba(0, 242, 254, 0.08);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-link:hover {
+            background: rgba(0, 242, 254, 0.15);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .back-link span {
+            margin-right: 0.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 40px rgba(0, 242, 254, 0.1);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(79, 172, 254, 0.15));
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+
+        .search-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .search-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .stats-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .stats-counter {
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+
+        /* Question Cards Layout */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .question-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 1.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 8px 30px 0 rgba(0, 242, 254, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-sec1 { background: rgba(0, 242, 254, 0.12); color: var(--neon-blue); border: 1px solid rgba(0, 242, 254, 0.2); }
+        .badge-sec2 { background: rgba(177, 99, 255, 0.12); color: var(--neon-purple); border: 1px solid rgba(177, 99, 255, 0.2); }
+        .badge-sec3 { background: rgba(0, 245, 160, 0.12); color: var(--neon-green); border: 1px solid rgba(0, 245, 160, 0.2); }
+        .badge-sec4 { background: rgba(255, 159, 67, 0.12); color: var(--neon-orange); border: 1px solid rgba(255, 159, 67, 0.2); }
+        .badge-sec5 { background: rgba(255, 71, 87, 0.12); color: var(--neon-red); border: 1px solid rgba(255, 71, 87, 0.2); }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .question-desc {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .question-desc p {
+            font-size: 0.98rem;
+            color: #d1d5db;
+        }
+
+        /* Buttons styles */
+        .toggle-btn {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(177, 99, 255, 0.1));
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: var(--neon-blue);
+            padding: 0.7rem 1.4rem;
+            border-radius: 10px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-btn:hover {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(177, 99, 255, 0.2));
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, rgba(177, 99, 255, 0.15), rgba(79, 172, 254, 0.15));
+            border-color: var(--neon-purple);
+            color: var(--neon-purple);
+        }
+
+        /* Solution Container (Collapsible) */
+        .solution-container {
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .solution-inner {
+            margin-top: 1.2rem;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-top: 1.2rem;
+        }
+
+        .sol-header {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .sol-body {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        .sol-body p {
+            margin-bottom: 0.8rem;
+        }
+
+        .sol-body ul {
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .sol-body li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Back to top btn */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(10, 14, 23, 0.8);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Custom list style */
+        .list-disc {
+            list-style-type: disc;
+        }
+
+        /* Scrollbar styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 242, 254, 0.3);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-secondary);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: var(--card-radius);
+            background: rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <a href="Antenna_Study_L2.html" class="back-link">
+                <span>←</span> 返回 Lecture 2 主選單
+            </a>
+            <h1>《天線 Lecture 2: Circuit Parameters》</h1>
+            <p class="subtitle">100道精選練習題解題手冊 — 由淺入深，攻克射頻與天線電路學術核心</p>
+        </header>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <!-- Section Filtering Buttons -->
+            <div class="filter-section">
+                <button class="filter-btn active" onclick="filterSection('all', this)">全部章節 (100題)</button>
+                <button class="filter-btn" onclick="filterSection('sec1', this)">1. 傳輸線理論 (1-20)</button>
+                <button class="filter-btn" onclick="filterSection('sec2', this)">2. 反射與阻抗變換 (21-40)</button>
+                <button class="filter-btn" onclick="filterSection('sec3', this)">3. 史密斯圓圖 (41-70)</button>
+                <button class="filter-btn" onclick="filterSection('sec4', this)">4. 有損線與微帶線 (71-90)</button>
+                <button class="filter-btn" onclick="filterSection('sec5', this)">5. 天線電抗與匹配 (91-100)</button>
+            </div>
+
+            <!-- Search box & Collapse toggle actions -->
+            <div class="search-actions">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" class="search-input" placeholder="輸入關鍵字或題號（例如 '電報方程' 或 '02'）快速檢索題庫..." oninput="handleSearch()">
+                </div>
+                <div class="action-btns">
+                    <button class="action-btn" onclick="toggleAllSolutions(true)">🔓 顯示所有解答</button>
+                    <button class="action-btn" onclick="toggleAllSolutions(false)">🔒 隱藏所有解答</button>
+                </div>
+            </div>
+
+            <div class="stats-panel">
+                <div>當前顯示：<span id="showing-count" class="stats-counter">100</span> / 100 道題</div>
+                <div id="filter-status">目前篩選：全部章節</div>
+            </div>
+        </section>
+
+        <!-- Questions Card List Container -->
+        <main class="questions-list" id="questions-container">
+            
+    <div class="question-card" data-num="1" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 01</span>
+            <h3 class="question-title">電報方程微元推導</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>給定有損傳輸線的長度微元 $\Delta z$，其分佈電阻為 $R$，分佈電感為 $L$，分佈電導為 $G$，分佈電容為 $C$。請寫出電壓 $v(z,t)$ 與電流 $i(z,t)$ 在相量域（Phasor Domain）下滿足的一階耦合微分方程（即相量域電報方程）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(1)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-1" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>依據基爾霍夫電壓定律 (KVL) 與電流定律 (KCL)，對微元進行電路分析：</p>
+<p class='my-2 leading-relaxed'>$$\Delta V = V(z+\Delta z) - V(z) = - (R + j\omega L) I(z) \Delta z$$</p>
+<p class='my-2 leading-relaxed'>$$\Delta I = I(z+\Delta z) - I(z) = - (G + j\omega C) V(z) \Delta z$$</p>
+<p class='my-2 leading-relaxed'>令 $\Delta z \to 0$，取極限得到一階耦合微分方程：</p>
+<p class='my-2 leading-relaxed'>$$\frac{dV(z)}{dz} = -(R + j\omega L) I(z)$$</p>
+<p class='my-2 leading-relaxed'>$$\frac{dI(z)}{dz} = -(G + j\omega C) V(z)$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="2" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 02</span>
+            <h3 class="question-title">特徵阻抗 Z0 複數公式求解</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>某實際射頻同軸線在工作頻率 $f = 1\text{ GHz}$ 下，其單位長度分佈參數為 $R = 2.0\,\Omega/\text{m}$，$L = 250\text{ nH}/\text{m}$，$G = 1.0\text{ mS}/\text{m}$，$C = 100\text{ pF}/\text{m}$。請精確計算其複數特徵阻抗 $Z_0$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(2)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-2" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>特徵阻抗公式為 $Z_0 = \sqrt{\frac{R + j\omega L}{G + j\omega C}}$。</p>
+<p class='my-2 leading-relaxed'>已知 $f = 10^9\text{ Hz}$，$\omega = 2\pi f \approx 6.283 \times 10^9\text{ rad/s}$。</p>
+<p class='my-2 leading-relaxed'>計算分子：$R + j\omega L = 2.0 + j(6.283 \times 10^9 \times 250 \times 10^{-9}) = 2.0 + j 1570.8\,\Omega/\text{m}$。</p>
+<p class='my-2 leading-relaxed'>計算分母：$G + j\omega C = 10^{-3} + j(6.283 \times 10^9 \times 100 \times 10^{-12}) = 0.001 + j 0.6283\text{ S}/\text{m}$。</p>
+<p class='my-2 leading-relaxed'>計算比值：</p>
+<p class='my-2 leading-relaxed'>$$Z_0^2 = \frac{2.0 + j 1570.8}{0.001 + j 0.6283} \approx \frac{j 1570.8}{j 0.6283} \approx 2500$$</p>
+<p class='my-2 leading-relaxed'>求平方根：$Z_0 \approx 50.0\,\Omega$。若保留微小實部與虛部，經複數除法運算，其精確值為 $Z_0 \approx 50.0 - j 0.04\,\Omega$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="3" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 03</span>
+            <h3 class="question-title">無損傳輸線特徵阻抗實數關係</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>若傳輸線為完美無損（$R = 0$, $G = 0$），且已知分佈參數 $L = 240\text{ nH}/\text{m}$，$C = 96\text{ pF}/\text{m}$。求其特徵阻抗 $Z_0$ 與線上電磁波傳播速度 $v_p$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(3)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-3" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>對於無損傳輸線：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = \sqrt{\frac{L}{C}} = \sqrt{\frac{240 \times 10^{-9}}{96 \times 10^{-12}}} = \sqrt{2500} = 50\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>相速度為：</p>
+<p class='my-2 leading-relaxed'>$$v_p = \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{240 \times 10^{-9} \times 96 \times 10^{-12}}} = \frac{1}{\sqrt{2.304 \times 10^{-17}}} \approx 2.08 \times 10^8\text{ m/s}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="4" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 04</span>
+            <h3 class="question-title">複數傳播常數 gamma 計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>使用題 02 中給出的高頻有損參數，計算其傳播常數 $\gamma = \alpha + j\beta$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(4)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-4" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>傳播常數公式為 $\gamma = \sqrt{(R + j\omega L)(G + j\omega C)}$。</p>
+<p class='my-2 leading-relaxed'>帶入數值：</p>
+<p class='my-2 leading-relaxed'>$$\gamma = \sqrt{(2.0 + j 1570.8)(0.001 + j 0.6283)}$$</p>
+<p class='my-2 leading-relaxed'>使用極坐標進行複數相乘：</p>
+<p class='my-2 leading-relaxed'>$$R + j\omega L \approx 1570.8 \angle 89.93^\circ$$</p>
+<p class='my-2 leading-relaxed'>$$G + j\omega C \approx 0.6283 \angle 89.91^\circ$$</p>
+<p class='my-2 leading-relaxed'>$$\gamma^2 = 1570.8 \times 0.6283 \angle 179.84^\circ \approx 986.9 \angle 179.84^\circ$$</p>
+<p class='my-2 leading-relaxed'>開平方根：</p>
+<p class='my-2 leading-relaxed'>$$\gamma \approx \sqrt{986.9} \angle 89.92^\circ \approx 31.41 \angle 89.92^\circ = 31.41 \cos(89.92^\circ) + j 31.41 \sin(89.92^\circ)$$</p>
+<p class='my-2 leading-relaxed'>計算出 $\alpha \approx 0.044\text{ Np/m}$，$\beta \approx 31.41\text{ rad/m}$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="5" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 05</span>
+            <h3 class="question-title">有損傳輸線衰減常數的泰勒一階近似</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>證明在「高頻低損耗」（$R \ll \omega L$，$G \ll \omega C$）條件下，衰減常數 $\alpha$ 的一階泰勒近似值為 $\alpha \approx \frac{R}{2Z_0} + \frac{G Z_0}{2}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(5)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-5" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>$$\gamma = \sqrt{(R+j\omega L)(G+j\omega C)} = j\omega\sqrt{LC}\sqrt{\left(1 - j\frac{R}{\omega L}\right)\left(1 - j\frac{G}{\omega C}\right)}$$</p>
+<p class='my-2 leading-relaxed'>當 $R \ll \omega L, G \ll \omega C$ 時，展開根式：</p>
+<p class='my-2 leading-relaxed'>$$\gamma \approx j\omega\sqrt{LC} \left(1 - j\frac{R}{2\omega L} - j\frac{G}{2\omega C}\right) = j\omega\sqrt{LC} + \frac{R}{2}\sqrt{\frac{C}{L}} + \frac{G}{2}\sqrt{\frac{L}{C}}$$</p>
+<p class='my-2 leading-relaxed'>因為 $\gamma = \alpha + j\beta$，且無損阻抗 $Z_0 = \sqrt{\frac{L}{C}}$，對比實部與虛部得到：</p>
+<p class='my-2 leading-relaxed'>$$\alpha \approx \frac{R}{2Z_0} + \frac{G Z_0}{2}$$</p>
+<p class='my-2 leading-relaxed'>$$\beta \approx \omega\sqrt{LC}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="6" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 06</span>
+            <h3 class="question-title">介質損耗正切與分佈電導 G 的轉換</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>某射頻電纜使用鐵氟龍 (Teflon, $\varepsilon_r = 2.1$) 作為介質，在工作頻率 $f = 2.4\text{ GHz}$ 下，已知其分佈電容 $C = 95\text{ pF/m}$，材料的介質損耗正切值為 $\tan\delta = 2 \times 10^{-4}$。求其等效分佈電導 $G$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(6)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-6" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>高頻下分佈電導 $G$ 與電容 $C$、損耗正切的物理關係式為：</p>
+<p class='my-2 leading-relaxed'>$$G = \omega C \tan\delta$$</p>
+<p class='my-2 leading-relaxed'>帶入 $\omega = 2\pi \times 2.4 \times 10^9 \approx 1.508 \times 10^{10}\text{ rad/s}$：</p>
+<p class='my-2 leading-relaxed'>$$G = 1.508 \times 10^{10} \times 95 \times 10^{-12} \times 2 \times 10^{-4} = 1.433 \times 10^{-3}\text{ S/m} = 1.433\text{ mS/m}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="7" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 07</span>
+            <h3 class="question-title">高頻低損耗傳輸線相常數 beta 估算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一條聚乙烯同軸線 ($\varepsilon_r = 2.25$) 工作在 $f = 3\text{ GHz}$。假設為低損耗狀態，求其導波波長 $\lambda$ 與相常數 $\beta$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(7)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-7" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>在低損耗高頻下，相速度 $v_p \approx \frac{c_0}{\sqrt{\varepsilon_r}}$。</p>
+<p class='my-2 leading-relaxed'>$$v_p = \frac{3 \times 10^8}{\sqrt{2.25}} = \frac{3 \times 10^8}{1.5} = 2.0 \times 10^8\text{ m/s}$$</p>
+<p class='my-2 leading-relaxed'>導波波長為：</p>
+<p class='my-2 leading-relaxed'>$$\lambda = \frac{v_p}{f} = \frac{2.0 \times 10^8}{3 \times 10^9} = 0.0667\text{ m} = 6.67\text{ cm}$$</p>
+<p class='my-2 leading-relaxed'>相常數為：</p>
+<p class='my-2 leading-relaxed'>$$\beta = \frac{2\pi}{\lambda} = \frac{2\pi}{0.0667} \approx 94.25\text{ rad/m}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="8" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 08</span>
+            <h3 class="question-title">行波電壓空間相位差</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>無損傳輸線上有一向右傳播的行波，其工作頻率為 $f = 1\text{ GHz}$，相速度為 $2 \times 10^8\text{ m/s}$。求在線上相距 $l = 5\text{ cm}$ 的兩點之間，行波電壓的相位差。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(8)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-8" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>計算波長：$\lambda = v_p / f = 2 \times 10^8 / 10^9 = 0.2\text{ m} = 20\text{ cm}$。</p>
+<p class='my-2 leading-relaxed'>相常數：$\beta = 2\pi / \lambda = 10\pi\text{ rad/m}$。</p>
+<p class='my-2 leading-relaxed'>兩點間空間相位差為：</p>
+<p class='my-2 leading-relaxed'>$$\Delta\phi = \beta l = 10\pi \times 0.05 = 0.5\pi\text{ rad} = 90^\circ$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="9" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 09</span>
+            <h3 class="question-title">二階有損波動方程式推導</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>請從一階耦合電報方程（題 01）出發，通過消去電流相量 $I(z)$，推導出電壓相量 $V(z)$ 滿足的二階有損波動方程式。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(9)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-9" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>已知一階方程：</p>
+<p class='my-2 leading-relaxed'>$$\frac{dV(z)}{dz} = -Z I(z), \quad \text{其中 } Z = R + j\omega L$$</p>
+<p class='my-2 leading-relaxed'>$$\frac{dI(z)}{dz} = -Y V(z), \quad \text{其中 } Y = G + j\omega C$$</p>
+<p class='my-2 leading-relaxed'>對第一式關於 $z$ 再求一次導數：</p>
+<p class='my-2 leading-relaxed'>$$\frac{d^2 V(z)}{dz^2} = -Z \frac{dI(z)}{dz}$$</p>
+<p class='my-2 leading-relaxed'>將第二式代入上式右側：</p>
+<p class='my-2 leading-relaxed'>$$\frac{d^2 V(z)}{dz^2} = -Z (-Y V(z)) = Z Y V(z)$$</p>
+<p class='my-2 leading-relaxed'>令 $\gamma^2 = Z Y = (R+j\omega L)(G+j\omega C)$，得到波動方程：</p>
+<p class='my-2 leading-relaxed'>$$\frac{d^2 V(z)}{dz^2} - \gamma^2 V(z) = 0$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="10" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 10</span>
+            <h3 class="question-title">波動方程式通解形式</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>請寫出二階有損波動方程式 $\frac{d^2 V(z)}{dz^2} - \gamma^2 V(z) = 0$ 的通解，並標明入射波與反射波分量。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(10)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-10" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>該二階常係數線性微分方程的特徵根為 $\pm\gamma$。因此通解為：</p>
+<p class='my-2 leading-relaxed'>$$V(z) = V_0^+ e^{- \gamma z} + V_0^- e^{+ \gamma z}$$</p>
+<p class='my-2 leading-relaxed'>其中：</p>
+<ul class='list-disc pl-6 my-2'>
+<li>$V_0^+ e^{- \gamma z}$ 代表向 $+z$ 方向（負載端）傳播的<strong>入射波（Forward-propagating wave）</strong>。</li>
+<li>$V_0^- e^{+ \gamma z}$ 代表向 $-z$ 方向（源端）傳播的<strong>反射波（Backward-propagating wave）</strong>。</li>
+</ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="11" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 11</span>
+            <h3 class="question-title">特徵阻抗與電流通解關係</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知電壓相量通解為 $V(z) = V_0^+ e^{-\gamma z} + V_0^- e^{+\gamma z}$。請使用電報方程，推導出電流相量 $I(z)$ 的表達式，並說明特徵阻抗 $Z_0$ 在其中的定義。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(11)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-11" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>依據電報方程 $\frac{dV(z)}{dz} = - (R + j\omega L) I(z)$，得到：</p>
+<p class='my-2 leading-relaxed'>$$I(z) = -\frac{1}{R+j\omega L} \frac{dV(z)}{dz}$$</p>
+<p class='my-2 leading-relaxed'>對電壓通解求導：</p>
+<p class='my-2 leading-relaxed'>$$\frac{dV(z)}{dz} = -\gamma V_0^+ e^{-\gamma z} + \gamma V_0^- e^{+\gamma z}$$</p>
+<p class='my-2 leading-relaxed'>代入電流式：</p>
+<p class='my-2 leading-relaxed'>$$I(z) = \frac{\gamma}{R+j\omega L} \left( V_0^+ e^{-\gamma z} - V_0^- e^{+\gamma z} \right)$$</p>
+<p class='my-2 leading-relaxed'>因為 $\gamma = \sqrt{(R+j\omega L)(G+j\omega C)}$，所以：</p>
+<p class='my-2 leading-relaxed'>$$\frac{\gamma}{R+j\omega L} = \frac{\sqrt{(R+j\omega L)(G+j\omega C)}}{R+j\omega L} = \sqrt{\frac{G+j\omega C}{R+j\omega L}} = \frac{1}{Z_0}$$</p>
+<p class='my-2 leading-relaxed'>因此：</p>
+<p class='my-2 leading-relaxed'>$$I(z) = \frac{1}{Z_0} \left( V_0^+ e^{-\gamma z} - V_0^- e^{+\gamma z} \right)$$</p>
+<p class='my-2 leading-relaxed'>這說明特徵阻抗 $Z_0$ 物理上代表了單向傳播行波中電壓相量與電流相量的比值。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="12" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 12</span>
+            <h3 class="question-title">電流反射係數與電壓反射係數的反向關係</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>為什麼在電流通解中，反射波分量前面的符號是負號（$-V_0^- e^{+\gamma z}$）？這代表了什麼物理意義？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(12)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-12" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>物理上，反射波是向 $-z$ 方向傳播的。依據 Poynting 能量流向，為了保證反射波攜帶的能量流向 $-z$ 方向，其電壓與電流的乘積方向必須反向。因此，若電壓反射係數定義為 $+1$，電流反射係數必須為 $-1$。這說明反射波的電流相位相比電壓反轉了 $180^\circ$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="13" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 13</span>
+            <h3 class="question-title">低損耗傳輸線阻抗的虛部近似</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>對於微小有損傳輸線（$R \ll \omega L$，$G \ll \omega C$），請推導出其特徵阻抗 $Z_0$ 的一階虛部近似公式。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(13)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-13" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>$$Z_0 = \sqrt{\frac{R+j\omega L}{G+j\omega C}} = \sqrt{\frac{L}{C}} \sqrt{\frac{1 - j\frac{R}{\omega L}}{1 - j\frac{G}{\omega C}}} \approx \sqrt{\frac{L}{C}} \left(1 - j\frac{R}{2\omega L}\right) \left(1 + j\frac{G}{2\omega C}\right)$$</p>
+<p class='my-2 leading-relaxed'>展開並忽略高階項 $O(R \cdot G)$：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 \approx \sqrt{\frac{L}{C}} \left[ 1 - j\left(\frac{R}{2\omega L} - \frac{G}{2\omega C}\right) \right]$$</p>
+<p class='my-2 leading-relaxed'>這說明有損傳輸線的特徵阻抗帶有微小的活性阻抗部分（虛部），且當 $R/L = G/C$ 時，虛部恰好歸零，此時特徵阻抗退化為純實數。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="14" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 14</span>
+            <h3 class="question-title">無畸變傳輸線條件 (Heaviside Condition)</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>著名的赫維賽德無畸變條件（Heaviside Condition）是指當分佈參數滿足 $\frac{R}{L} = \frac{G}{C}$ 時，傳輸線將不產生色散。請證明在此條件下，特徵阻抗 $Z_0$ 為純實數，且衰減常數 $\alpha$ 與頻率無關。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(14)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-14" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>令 $\frac{R}{L} = \frac{G}{C} = k$，則 $R = kL$，$G = kC$。</p>
+<p class='my-2 leading-relaxed'>帶入特徵阻抗：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = \sqrt{\frac{R+j\omega L}{G+j\omega C}} = \sqrt{\frac{kL + j\omega L}{kC + j\omega C}} = \sqrt{\frac{L(k+j\omega)}{C(k+j\omega)}} = \sqrt{\frac{L}{C}}$$</p>
+<p class='my-2 leading-relaxed'>這是純實數，與頻率無關！</p>
+<p class='my-2 leading-relaxed'>帶入傳播常數：</p>
+<p class='my-2 leading-relaxed'>$$\gamma = \sqrt{L(k+j\omega) \cdot C(k+j\omega)} = (k+j\omega)\sqrt{LC} = k\sqrt{LC} + j\omega\sqrt{LC}$$</p>
+<p class='my-2 leading-relaxed'>因為 $\gamma = \alpha + j\beta$，所以：</p>
+<p class='my-2 leading-relaxed'>$$\alpha = k\sqrt{LC} = \frac{R}{L}\sqrt{LC} = R\sqrt{\frac{C}{L}} = \frac{R}{Z_0}$$</p>
+<p class='my-2 leading-relaxed'>衰減常數 $\alpha$ 為常數，與頻率 $\omega$ 完全無關！這保證了不同頻率的信號在其中傳輸時具有完全相同的衰減，消除了波形色散畸變。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="15" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 15</span>
+            <h3 class="question-title">空氣介質同軸線 L & C 計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一條空氣同軸電纜的外導體內半徑 $b = 5\text{ mm}$，內導體外半徑 $a = 1.5\text{ mm}$。計算其單位長度分佈電感 $L$ 與分佈電容 $C$（空氣 $\varepsilon_r \approx 1$, $\mu_r \approx 1$）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(15)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-15" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>空氣的 $\varepsilon_0 \approx 8.854 \times 10^{-12}\text{ F/m}$，$\mu_0 = 4\pi \times 1e-7\text{ H/m}$。</p>
+<p class='my-2 leading-relaxed'>分佈電容公式：</p>
+<p class='my-2 leading-relaxed'>$$C = \frac{2\pi\varepsilon_0}{\ln(b/a)} = \frac{2\pi \times 8.854 \times 10^{-12}}{\ln(5/1.5)} = \frac{5.563 \times 10^{-11}}{1.204} \approx 4.62 \times 10^{-11}\text{ F/m} = 46.2\text{ pF/m}$$</p>
+<p class='my-2 leading-relaxed'>分佈電感公式：</p>
+<p class='my-2 leading-relaxed'>$$L = \frac{\mu_0}{2\pi} \ln(b/a) = \frac{4\pi \times 10^{-7}}{2\pi} \ln(5/1.5) = 2 \times 10^{-7} \times 1.204 = 2.408 \times 10^{-7}\text{ H/m} = 240.8\text{ nH/m}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="16" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 16</span>
+            <h3 class="question-title">發泡聚乙烯介質同軸阻抗計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>若將題 15 中的空氣同軸線填充發泡聚乙烯介質（相對介電常數 $\varepsilon_r = 1.5$），求填充後其分佈電容 $C'$ 與特性阻抗 $Z_0$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(16)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-16" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>填充後電容增大 $\varepsilon_r$ 倍：</p>
+<p class='my-2 leading-relaxed'>$$C' = \varepsilon_r C = 1.5 \times 46.2\text{ pF/m} = 69.3\text{ pF/m}$$</p>
+<p class='my-2 leading-relaxed'>電感不變：$L' = L = 240.8\text{ nH/m}$。</p>
+<p class='my-2 leading-relaxed'>特性阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = \sqrt{\frac{L'}{C'}} = \sqrt{\frac{240.8 \times 10^{-9}}{69.3 \times 10^{-12}}} = \sqrt{3474.7} \approx 58.95\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="17" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 17</span>
+            <h3 class="question-title">傳輸線截止波長概念</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>為什麼同軸電纜在高頻下僅傳輸 TEM 模式？其第一高階模式 $TE_{11}$ 的截止頻率與同軸幾何尺寸 $a, b$ 有何關係？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(17)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-17" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>同軸電纜是雙導體系統，因此支持沒有截止頻率（$f_c = 0$）的純 TEM 模式。然而，當工作波長小於同軸線周長時，會激發出高階非 TEM 模式（最先出現的是 $TE_{11}$ 模式）。其截止波長大約為：</p>
+<p class='my-2 leading-relaxed'>$$\lambda_c \approx \pi (a+b)$$</p>
+<p class='my-2 leading-relaxed'>為了避免高階模式多徑干擾，同軸線的工作頻率必須嚴格低於 $TE_{11}$ 截止頻率：</p>
+<p class='my-2 leading-relaxed'>$$f < f_c = \frac{v_p}{\lambda_c} \approx \frac{c_0}{\pi (a+b)\sqrt{\varepsilon_r}}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="18" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 18</span>
+            <h3 class="question-title">並聯雙線傳輸線阻抗計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>兩根直徑均為 $d = 2\text{ mm}$ 的平行銅導線，在空氣中平行排列，中心間距 $D = 10\text{ mm}$。求該雙線傳輸線的特性阻抗 $Z_0$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(18)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-18" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>並聯雙線在空氣中的特性阻抗公式為：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = 120 \ln\left[ \frac{D}{d} + \sqrt{\left(\frac{D}{d}\right)^2 - 1} \right] \approx 120 \text{acosh}\left(\frac{D}{d}\right)$$</p>
+<p class='my-2 leading-relaxed'>已知 $D/d = 10/2 = 5$。</p>
+<p class='my-2 leading-relaxed'>$$Z_0 \approx 120 \ln(5 + \sqrt{24}) = 120 \ln(5 + 4.899) = 120 \ln(9.899) = 120 \times 2.292 \approx 275\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="19" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 19</span>
+            <h3 class="question-title">電壓相速度隨線徑關係</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>傳輸線上電壓波的相速度 $v_p = \frac{1}{\sqrt{LC}}$ 是否與傳輸線的金屬線徑寬度（幾何尺寸）有關？請給予物理解釋。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(19)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-19" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>若為<strong>無損傳輸線</strong>，相速度 $v_p = \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{\mu\varepsilon}}$，它完全由傳輸線周圍填充介質的材料磁導率與介電常數唯一決定，與導線的直徑、寬度等幾何尺寸<strong>完全無關</strong>。然而若為<strong>有損傳輸線</strong>，高頻色散會使 $v_p = \omega/\beta$，此時衰減與趨膚表面電阻有關，因此幾何尺寸會通過分佈電阻 $R$ 微弱影響高頻相速度。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="20" data-section="sec1">
+        <div class="card-header">
+            <span class="badge badge-sec1">題號 20</span>
+            <h3 class="question-title">雙層介質同軸線等效電容求解</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>某同軸線內導體外徑 $a = 1\text{ mm}$，外導體內徑 $b = 4\text{ mm}$。其內部一半半徑區域（$1\text{ mm}$ 到 $2\text{ mm}$）填充 Teflon ($\varepsilon_{r1} = 2.0$），外側一半區域（$2\text{ mm}$ 到 $4\text{ mm}$）填充空氣（$\varepsilon_{r2} = 1.0$）。求其單位長度等效分佈電容 $C$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(20)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-20" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>該結構可以等效為兩個圓筒電容的<strong>串聯</strong>。</p>
+<p class='my-2 leading-relaxed'>內層電容：</p>
+<p class='my-2 leading-relaxed'>$$C_1 = \frac{2\pi\varepsilon_0\varepsilon_{r1}}{\ln(2/1)} = \frac{2 \times 2\pi\varepsilon_0}{\ln 2}$$</p>
+<p class='my-2 leading-relaxed'>外層電容：</p>
+<p class='my-2 leading-relaxed'>$$C_2 = \frac{2\pi\varepsilon_0\varepsilon_{r2}}{\ln(4/2)} = \frac{1 \times 2\pi\varepsilon_0}{\ln 2}$$</p>
+<p class='my-2 leading-relaxed'>等效電容 $C$ 滿足串聯關係：</p>
+<p class='my-2 leading-relaxed'>$$\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2} = \frac{\ln 2}{4\pi\varepsilon_0} + \frac{\ln 2}{2\pi\varepsilon_0} = \frac{3\ln 2}{4\pi\varepsilon_0}$$</p>
+<p class='my-2 leading-relaxed'>$$C = \frac{4\pi\varepsilon_0}{3\ln 2} \approx \frac{1.112 \times 10^{-10}}{3 \times 0.693} \approx 53.5\text{ pF/m}$$</p>
+
+<p class='my-2 leading-relaxed'>---</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="21" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 21</span>
+            <h3 class="question-title">負載反射係數複數求解</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>無損傳輸線特徵阻抗 $Z_0 = 50\,\Omega$，終端接有複數負載 $Z_L = 30 + j 40\,\Omega$。請計算終端反射係數 $\Gamma_L$ 的模與相位。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(21)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-21" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>反射係數公式為 $\Gamma_L = \frac{Z_L - Z_0}{Z_L + Z_0}$。</p>
+<p class='my-2 leading-relaxed'>帶入數值：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma_L = \frac{30 + j40 - 50}{30 + j40 + 50} = \frac{-20 + j40}{80 + j40} = \frac{-1 + j2}{4 + j2}$$</p>
+<p class='my-2 leading-relaxed'>複數除法：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma_L = \frac{(-1 + j2)(4 - j2)}{16 + 4} = \frac{-4 + j2 + j8 + 4}{20} = \frac{j10}{20} = 0.5 j = 0.5 \angle 90^\circ$$</p>
+<p class='my-2 leading-relaxed'>反射係數的模 $|\Gamma_L| = 0.5$，相位角度為 $+90^\circ$ (即 $\pi/2$ 弧度)。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="22" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 22</span>
+            <h3 class="question-title">電壓駐波比 VSWR 計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>利用題 21 中計算出的反射係數 $\Gamma_L$，求該傳輸線上的電壓駐波比 VSWR。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(22)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-22" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>駐波比公式為：</p>
+<p class='my-2 leading-relaxed'>$$\text{VSWR} = \frac{1 + |\Gamma_L|}{1 - |\Gamma_L|}$$</p>
+<p class='my-2 leading-relaxed'>帶入 $|\Gamma_L| = 0.5$：</p>
+<p class='my-2 leading-relaxed'>$$\text{VSWR} = \frac{1 + 0.5}{1 - 0.5} = \frac{1.5}{0.5} = 3.0$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="23" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 23</span>
+            <h3 class="question-title">電壓極大與極小值比值</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>若傳輸線上的電壓駐波比 $\text{VSWR} = 2.5$，且已知線上最大電壓振幅為 $|V_{max}| = 10\text{ V}$。求線上的最小電壓振幅 $|V_{min}|$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(23)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-23" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>依據駐波比物理定義，VSWR 就是包絡線上最大電壓與最小電壓的比值：</p>
+<p class='my-2 leading-relaxed'>$$\text{VSWR} = \frac{|V_{max}|}{|V_{min}|}$$</p>
+<p class='my-2 leading-relaxed'>$$|V_{min}| = \frac{|V_{max}|}{\text{VSWR}} = \frac{10}{2.5} = 4.0\text{ V}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="24" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 24</span>
+            <h3 class="question-title">反射功率與傳輸效率</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>若某天線系統的反射係數 $\Gamma_L = 0.3 \angle 30^\circ$。求發射機輸入的電能中，有多少百分比的功率成功注入天線（即接受功率比 $P_{accept}/P_{in}$），有多少被反射？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(24)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-24" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>反射功率比率為：</p>
+<p class='my-2 leading-relaxed'>$$P_{refl}/P_{in} = |\Gamma_L|^2 = (0.3)^2 = 0.09 = 9.0\%$$</p>
+<p class='my-2 leading-relaxed'>天線接受功率比率為：</p>
+<p class='my-2 leading-relaxed'>$$P_{accept}/P_{in} = 1 - |\Gamma_L|^2 = 1 - 0.09 = 0.91 = 91.0\%$$</p>
+<p class='my-2 leading-relaxed'>這說明有 91% 的功率成功注入天線，9% 的功率被反射回源端。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="25" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 25</span>
+            <h3 class="question-title">輸入阻抗變換公式計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一條無損傳輸線特徵阻抗 $Z_0 = 50\,\Omega$，長度 $l = 0.125\lambda$，接有終端負載 $Z_L = 100\,\Omega$。請精確計算其輸入阻抗 $Z_{in}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(25)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-25" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>長度 $l = 0.125\lambda = \lambda / 8$，其電角度為 $\beta l = \frac{2\pi}{\lambda} \times \frac{\lambda}{8} = \frac{\pi}{4} = 45^\circ$。</p>
+<p class='my-2 leading-relaxed'>正切值 $\tan(\beta l) = \tan(45^\circ) = 1.0$。</p>
+<p class='my-2 leading-relaxed'>帶入輸入阻抗變換公式：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = Z_0 \frac{Z_L + j Z_0 \tan\beta l}{Z_0 + j Z_L \tan\beta l} = 50 \frac{100 + j 50 \times 1.0}{50 + j 100 \times 1.0} = 50 \frac{100 + j50}{50 + j100} = 50 \frac{2 + j1}{1 + j2}$$</p>
+<p class='my-2 leading-relaxed'>複數除法：</p>
+<p class='my-2 leading-relaxed'>$$\frac{2+j1}{1+j2} = \frac{(2+j1)(1-j2)}{1+4} = \frac{2 - j4 + j1 + 2}{5} = \frac{4 - j3}{5} = 0.8 - j0.6$$</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = 50 \times (0.8 - j0.6) = 40 - j 30\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="26" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 26</span>
+            <h3 class="question-title">短路無損傳輸線阻抗性質</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一條終端短路（$Z_L = 0$）的無損 $50\,\Omega$ 傳輸線，當長度 $l$ 處於 $0 < l < 0.25\lambda$ 區間時，其輸入阻抗呈現何種電學元件性質（容性或感性）？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(26)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-26" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>短路傳輸線阻抗公式：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = j Z_0 \tan(\beta l)$$</p>
+<p class='my-2 leading-relaxed'>當 $0 < l < 0.25\lambda$ 時，電角度 $0 < \beta l < \pi/2$。</p>
+<p class='my-2 leading-relaxed'>在此區間內，$\tan(\beta l) > 0$，因此 $Z_{in} = j X_{in}$ 且 $X_{in} > 0$（為正數虛部）。</p>
+<p class='my-2 leading-relaxed'>這說明該短路傳輸線在電氣上等效為一個<strong>純感性元件（電感）</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="27" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 27</span>
+            <h3 class="question-title">開路無損傳輸線等效電阻與電抗</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一條終端開路（$Z_L = \infty$）的無損 $50\,\Omega$ 傳輸線，其長度為 $l = 0.35\lambda$。求其輸入阻抗，並說明其等效元件性質。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(27)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-27" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>開路傳輸線阻抗公式為：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = -j Z_0 \cot(\beta l)$$</p>
+<p class='my-2 leading-relaxed'>已知 $l = 0.35\lambda$，$\beta l = 0.35 \times 2\pi = 0.7\pi\text{ rad} = 126^\circ$。</p>
+<p class='my-2 leading-relaxed'>計算餘切值：</p>
+<p class='my-2 leading-relaxed'>$$\cot(126^\circ) = \frac{1}{\tan(126^\circ)} \approx \frac{1}{-1.376} \approx -0.7265$$</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = -j (50) \times (-0.7265) \approx +j 36.33\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>因為電抗為正實數虛部，此時該開路傳輸線等效為一個<strong>感性元件</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="28" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 28</span>
+            <h3 class="question-title">四分之一波長阻抗變換器設計</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>我們需要將一個阻抗為 $Z_L = 100\,\Omega$ 的純電阻天線，完美匹配到一條特徵阻抗為 $Z_0 = 50\,\Omega$ 的主傳輸線上。若採用四分之一波長匹配器，該匹配段的特徵阻抗 $Z_m$ 應設計為多少？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(28)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-28" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>四分之一波長變換器的核心匹配公式為：</p>
+<p class='my-2 leading-relaxed'>$$Z_m = \sqrt{Z_0 Z_L}$$</p>
+<p class='my-2 leading-relaxed'>帶入數值：</p>
+<p class='my-2 leading-relaxed'>$$Z_m = \sqrt{50 \times 100} = \sqrt{5000} \approx 70.71\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="29" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 29</span>
+            <h3 class="question-title">駐波最大點（電壓極大點）的輸入阻抗</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在無損傳輸線上，已知某一位置為電壓最大值點（$|V(z)| = |V_{max}|$）。證明該點處的輸入阻抗為純實數，且數值等於 $Z_0 \times \text{VSWR}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(29)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-29" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>線上反射係數為 $\Gamma(z)$。在電壓最大值點，入射波與反射波同相疊加，此時反射係數為正實數：$\Gamma(z) = |\Gamma_L|$。</p>
+<p class='my-2 leading-relaxed'>帶入阻抗公式：</p>
+<p class='my-2 leading-relaxed'>$$Z(z) = Z_0 \frac{1 + \Gamma(z)}{1 - \Gamma(z)} = Z_0 \frac{1 + |\Gamma_L|}{1 - |\Gamma_L|}$$</p>
+<p class='my-2 leading-relaxed'>因為 $\text{VSWR} = \frac{1+|\Gamma_L|}{1-|\Gamma_L|}$，所以：</p>
+<p class='my-2 leading-relaxed'>$$Z(z) = Z_0 \times \text{VSWR}$$</p>
+<p class='my-2 leading-relaxed'>由於 VSWR 為實數，阻抗為純實數，無任何虛部！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="30" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 30</span>
+            <h3 class="question-title">駐波最小點（電壓極小點）的輸入阻抗</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>同理題 29，證明在電壓最小點處，輸入阻抗同樣為純實數，且數值等於 $Z_0 / \text{VSWR}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(30)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-30" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>在電壓極小點，入射波與反射波相位相反，反射係數為負實數：$\Gamma(z) = -|\Gamma_L|$。</p>
+<p class='my-2 leading-relaxed'>帶入阻抗公式：</p>
+<p class='my-2 leading-relaxed'>$$Z(z) = Z_0 \frac{1 - |\Gamma_L|}{1 + |\Gamma_L|} = Z_0 \frac{1}{\text{VSWR}}$$</p>
+<p class='my-2 leading-relaxed'>這說明該點處的輸入阻抗為純實電阻，阻值小於特徵阻抗。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="31" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 31</span>
+            <h3 class="question-title">利用駐波測量未知阻抗的波節法</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在一個 $50\,\Omega$ 的無損系統中，測得駐波比 $\text{VSWR} = 4.0$。已知第一個電壓極小點（波節）距離負載端為 $d_{min} = 0.125\lambda$。求未知負載阻抗 $Z_L$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(31)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-31" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>依據傳輸線理論，在距離負載第一個電壓極小點處，阻抗為純電阻 $Z(d_{min}) = Z_0 / \text{VSWR} = 50 / 4 = 12.5\,\Omega$。</p>
+<p class='my-2 leading-relaxed'>我們可以將該點視為一個「新負載」反向推回終端。距離為 $l = -0.125\lambda$，電角度 $\beta l = -45^\circ$，$\tan(-45^\circ) = -1.0$。</p>
+<p class='my-2 leading-relaxed'>帶入阻抗反推公式：</p>
+<p class='my-2 leading-relaxed'>$$Z_L = Z_0 \frac{Z(d_{min}) + j Z_0 \tan(-\beta l)}{Z_0 + j Z(d_{min}) \tan(-\beta l)} = 50 \frac{12.5 + j 50 \times 1.0}{50 + j 12.5 \times 1.0} = 50 \frac{1 + j4}{4 + j1}$$</p>
+<p class='my-2 leading-relaxed'>複數除法：</p>
+<p class='my-2 leading-relaxed'>$$\frac{1+j4}{4+j1} = \frac{(1+j4)(4-j1)}{16+1} = \frac{4 - j1 + j16 + 4}{17} = \frac{8 + j15}{17} \approx 0.4706 + j 0.8824$$</p>
+<p class='my-2 leading-relaxed'>$$Z_L = 50 \times (0.4706 + j 0.8824) \approx 23.5 + j 44.1\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="32" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 32</span>
+            <h3 class="question-title">半波長傳輸線阻抗複現性</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>證明不論負載阻抗 $Z_L$ 為何值，只要無損傳輸線的長度為半波長的整數倍（$l = n \frac{\lambda}{2}$），其輸入阻抗都完美等於負載阻抗，即 $Z_{in} = Z_L$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(32)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-32" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>當 $l = n \frac{\lambda}{2}$ 時，電角度為：</p>
+<p class='my-2 leading-relaxed'>$$\beta l = \frac{2\pi}{\lambda} \times n \frac{\lambda}{2} = n\pi$$</p>
+<p class='my-2 leading-relaxed'>正切值：$\tan(n\pi) = 0$。</p>
+<p class='my-2 leading-relaxed'>帶入阻抗變換公式：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = Z_0 \frac{Z_L + j Z_0 \times 0}{Z_0 + j Z_L \times 0} = Z_0 \frac{Z_L}{Z_0} = Z_L$$</p>
+<p class='my-2 leading-relaxed'>這在物理上證明了半波長傳輸線具有阻抗完美複現性，不改變端阻抗特性。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="33" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 33</span>
+            <h3 class="question-title">電壓反射常數與位置 z 的相角關係</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知負載反射係數為 $\Gamma_L = |\Gamma_L| e^{j\theta_L}$。寫出線上任意位置 $z$（$z=0$ 為負載端，向源端延伸方向為 $-z$）處的反射係數 $\Gamma(z)$ 的表達式，並說明相角變化規律。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(33)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-33" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>線上反射係數為：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma(z) = \Gamma_L e^{j2\beta z} = |\Gamma_L| e^{j(\theta_L + 2\beta z)}$$</p>
+<p class='my-2 leading-relaxed'>當我們遠離負載（即 $z$ 變為負數，往源端移動，長度 $l = -z$ 增加）：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma(l) = |\Gamma_L| e^{j(\theta_L - 2\beta l)}$$</p>
+<p class='my-2 leading-relaxed'>相角以 $-2\beta l$ 的速度線性遞減。這說明在複平面上，反射係數隨著遠離負載，呈<strong>順時針方向（角度變小）</strong>繞圓心旋轉。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="34" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 34</span>
+            <h3 class="question-title">半波長同心圓繞行一週證明</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>證明在反射係數複平面上，線上位置往源端移動半個波長（$l = \lambda/2$）時，反射係數向量恰好在複平面上順時針旋轉一整圈（$360^\circ$）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(34)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-34" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>旋轉的角度變化量為 $\Delta\theta = 2\beta l$。</p>
+<p class='my-2 leading-relaxed'>帶入 $l = \lambda/2$，$\beta = 2\pi/\lambda$：</p>
+<p class='my-2 leading-relaxed'>$$\Delta\theta = 2 \times \left(\frac{2\pi}{\lambda}\right) \times \left(\frac{\lambda}{2}\right) = 2\pi\text{ rad} = 360^\circ$$</p>
+<p class='my-2 leading-relaxed'>這在幾何上完美證明了傳輸線空間長度每變化半個波長，線上狀態就在反射複平面（史密斯圓圖）上旋轉一整圈。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="35" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 35</span>
+            <h3 class="question-title">特徵阻抗失配時的線上反射波駐波調幅</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在一條無損 $50\,\Omega$ 線上，已知前進波的振幅為 $|V_0^+| = 5\text{ V}$，負載反射係數為 $\Gamma_L = 0.4 \angle 60^\circ$。求線上電壓的最大包絡振幅 $|V_{max}|$ 與最小包絡振幅 $|V_{min}|$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(35)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-35" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>線上電壓振幅包絡公式為：</p>
+<p class='my-2 leading-relaxed'>$$|V(z)| = |V_0^+| \cdot |1 + \Gamma(z)|$$</p>
+<p class='my-2 leading-relaxed'>最大電壓振幅（兩波同相相加）：</p>
+<p class='my-2 leading-relaxed'>$$|V_{max}| = |V_0^+| (1 + |\Gamma_L|) = 5 \times (1 + 0.4) = 7.0\text{ V}$$</p>
+<p class='my-2 leading-relaxed'>最小電壓振幅（兩波反相相消）：</p>
+<p class='my-2 leading-relaxed'>$$|V_{min}| = |V_0^+| (1 - |\Gamma_L|) = 5 \times (1 - 0.4) = 3.0\text{ V}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="36" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 36</span>
+            <h3 class="question-title">輸入阻抗的極值極限</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知特徵阻抗 $Z_0 = 50\,\Omega$，駐波比 $\text{VSWR} = 3.0$。求該線上所能呈現的輸入電阻（實部）的最大可能值與最小可能值。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(36)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-36" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>線上任意位置的輸入阻抗點，在史密斯圓圖上圍繞圓心旋轉。其實部的最大值出現在電壓最大點，最小值出現在電壓最小點。</p>
+<p class='my-2 leading-relaxed'>$$R_{max} = Z_0 \times \text{VSWR} = 50 \times 3.0 = 150\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>$$R_{min} = Z_0 / \text{VSWR} = 50 / 3.0 \approx 16.67\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>這說明無論線長如何變化，輸入阻抗的實部都嚴格被限制在 $16.67\,\Omega$ 到 $150\,\Omega$ 之間。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="37" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 37</span>
+            <h3 class="question-title">源端發射功率分配計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>信號源的開路電壓相量為 $V_S = 10\text{ V}$，內阻 $R_S = 50\,\Omega$。連接一條無損的 $50\,\Omega$ 傳輸線，其輸入阻抗經變換後為 $Z_{in} = 75 + j 25\,\Omega$。求信號源向傳輸線輸入的淨有功功率 $P_{in}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(37)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-37" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>輸入有功功率公式為：</p>
+<p class='my-2 leading-relaxed'>$$P_{in} = \frac{1}{2} |I_{in}|^2 \text{Re}(Z_{in})$$</p>
+<p class='my-2 leading-relaxed'>其中輸入電流為：</p>
+<p class='my-2 leading-relaxed'>$$I_{in} = \frac{V_S}{R_S + Z_{in}} = \frac{10}{50 + 75 + j25} = \frac{10}{125 + j25} = \frac{2}{25 + j5}\text{ A}$$</p>
+<p class='my-2 leading-relaxed'>電流振幅平方為：</p>
+<p class='my-2 leading-relaxed'>$$|I_{in}|^2 = \frac{4}{25^2 + 5^2} = \frac{4}{625 + 25} = \frac{4}{650} \approx 0.006154\text{ A}^2$$</p>
+<p class='my-2 leading-relaxed'>淨有功輸入功率為：</p>
+<p class='my-2 leading-relaxed'>$$P_{in} = \frac{1}{2} \times 0.006154 \times 75 \approx 0.231\text{ W} = 231\text{ mW}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="38" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 38</span>
+            <h3 class="question-title">輸入導納與輸入阻抗的轉換</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知線上某點的輸入阻抗為 $Z_{in} = 30 - j 40\,\Omega$，求該點的輸入導納 $Y_{in}$，並寫出其等效並聯電阻與電抗分量。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(38)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-38" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>導納是阻抗的倒數：</p>
+<p class='my-2 leading-relaxed'>$$Y_{in} = \frac{1}{Z_{in}} = \frac{1}{30 - j40} = \frac{30 + j40}{30^2 + 40^2} = \frac{30 + j40}{2500} = 0.012 + j 0.016\text{ S}$$</p>
+<p class='my-2 leading-relaxed'>這說明等效並聯電導 $G = 0.012\text{ S}$（等效並聯電阻 $R_p = 1/G \approx 83.33\,\Omega$），並聯電納 $B = 0.016\text{ S}$（等效並聯感性電抗元件）。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="39" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 39</span>
+            <h3 class="question-title">四分之一波長開路線路的寄生特性</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在射頻電路設計中，為什麼一截長度為四分之一波長（$l = 0.25\lambda$）的開路傳輸線，其輸入端可以作為完美的接地點？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(39)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-39" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>因為開路傳輸線阻抗為 $Z_{in} = -j Z_0 \cot(\beta l)$。</p>
+<p class='my-2 leading-relaxed'>當 $l = 0.25\lambda$ 時，$\beta l = 90^\circ$，$\cot(90^\circ) = 0$。</p>
+<p class='my-2 leading-relaxed'>因此其輸入阻抗 $Z_{in} = 0$！</p>
+<p class='my-2 leading-relaxed'>這說明雖然終端是物理開空的，但在輸入端看進去它等效為完美的<strong>零阻抗短路接地</strong>。這在微波集成電路中常用於做「虛擬射頻接地（Virtual RF Ground）」。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="40" data-section="sec2">
+        <div class="card-header">
+            <span class="badge badge-sec2">題號 40</span>
+            <h3 class="question-title">輸入端反射係數與阻抗變換關係的證明</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>證明線上任意點的反射係數 $\Gamma(z)$ 與輸入阻抗 $Z(z)$ 滿足保角變換關係：$\Gamma(z) = \frac{Z(z) - Z_0}{Z(z) + Z_0}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(40)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-40" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>已知線上電壓與電流公式：</p>
+<p class='my-2 leading-relaxed'>$$V(z) = V_0^+ e^{-\gamma z} (1 + \Gamma(z))$$</p>
+<p class='my-2 leading-relaxed'>$$I(z) = \frac{V_0^+}{Z_0} e^{-\gamma z} (1 - \Gamma(z))$$</p>
+<p class='my-2 leading-relaxed'>線上阻抗定義為兩者比值：</p>
+<p class='my-2 leading-relaxed'>$$Z(z) = \frac{V(z)}{I(z)} = Z_0 \frac{1 + \Gamma(z)}{1 - \Gamma(z)}$$</p>
+<p class='my-2 leading-relaxed'>解出 $\Gamma(z)$：</p>
+<p class='my-2 leading-relaxed'>$$\frac{Z(z)}{Z_0} (1 - \Gamma(z)) = 1 + \Gamma(z) \implies \frac{Z(z)}{Z_0} - 1 = \Gamma(z) \left( 1 + \frac{Z(z)}{Z_0} \right)$$</p>
+<p class='my-2 leading-relaxed'>$$\Gamma(z) = \frac{\frac{Z(z)}{Z_0} - 1}{\frac{Z(z)}{Z_0} + 1} = \frac{Z(z) - Z_0}{Z(z) + Z_0}$$</p>
+<p class='my-2 leading-relaxed'>證明完畢。</p>
+
+<p class='my-2 leading-relaxed'>---</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="41" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 41</span>
+            <h3 class="question-title">史密斯圓圖共形變換核心公式</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>史密斯圓圖是將複數阻抗平面（$z = r + jx$）通過什麼共形幾何變換映射到反射係數複平面（$\Gamma = \Gamma_r + j\Gamma_i$）上的？請寫出該共形變換解析公式。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(41)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-41" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>史密斯圓圖的數學本質是<strong>雙線性變換（保角共形映射）</strong>，將右半實阻抗平面映射到單位反射係數圓盤內：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma = \frac{z - 1}{z + 1}$$</p>
+<p class='my-2 leading-relaxed'>其中 $z = \frac{Z}{Z_0} = r + jx$ 為歸一化輸入阻抗。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="42" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 42</span>
+            <h3 class="question-title">常數電阻圓幾何圓心與半徑推導</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>請從 $\Gamma = \frac{r+jx-1}{r+jx+1}$ 出發，分離實部與虛部，證明在 $\Gamma$ 複平面上，常數電阻 $r$ 圓的圓心坐標為 $\left( \frac{r}{r+1}, 0 \right)$，半徑為 $\frac{1}{r+1}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(42)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-42" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>令 $\Gamma = u + jv$，帶入變換公式並整理：</p>
+<p class='my-2 leading-relaxed'>$$u + jv = \frac{r-1+jx}{r+1+jx} = \frac{(r-1+jx)(r+1-jx)}{(r+1)^2 + x^2} = \frac{r^2 - 1 + x^2 + j2x}{(r+1)^2 + x^2}$$</p>
+<p class='my-2 leading-relaxed'>得到實部與虛部方程：</p>
+<p class='my-2 leading-relaxed'>$$u = \frac{r^2 - 1 + x^2}{(r+1)^2 + x^2}, \quad v = \frac{2x}{(r+1)^2 + x^2}$$</p>
+<p class='my-2 leading-relaxed'>消去 $x$，經代數整理可化為標準圓方程：</p>
+<p class='my-2 leading-relaxed'>$$\left( u - \frac{r}{r+1} \right)^2 + v^2 = \left( \frac{1}{r+1} \right)^2$$</p>
+<p class='my-2 leading-relaxed'>這是一個圓的方程，圓心位於實軸 $u = \frac{r}{r+1}$，虛部 $v = 0$，半徑為 $R = \frac{1}{r+1}$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="43" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 43</span>
+            <h3 class="question-title">常數電抗圓幾何圓心與半徑推導</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>同理題 42，證明常數電抗 $x$ 圓在 $\Gamma$ 複平面上的圓心坐標為 $\left( 1, \frac{1}{x} \right)$，半徑為 $\frac{1}{|x|}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(43)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-43" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>同樣利用題 42 的 $u, v$ 方程，這次消去 $r$，經代數整理可化為：</p>
+<p class='my-2 leading-relaxed'>$$(u - 1)^2 + \left( v - \frac{1}{x} \right)^2 = \left( \frac{1}{x} \right)^2$$</p>
+<p class='my-2 leading-relaxed'>這是一個圓的方程，圓心坐標為 $(1, 1/x)$，半徑為 $R_x = 1/|x|$。所有的電抗圓都通過史密斯圓圖的最右端點 $(1, 0)$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="44" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 44</span>
+            <h3 class="question-title">史密斯圓圖中心點物理特徵</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>史密斯圓圖的幾何中心點坐標為 $(0,0)$，求該點對應的歸一化阻抗 $z$、反射係數 $\Gamma$ 以及駐波比 VSWR。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(44)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-44" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>中心點 $\Gamma = 0 + j0$。</p>
+<p class='my-2 leading-relaxed'>帶入阻抗變換：</p>
+<p class='my-2 leading-relaxed'>$$z = \frac{1+\Gamma}{1-\Gamma} = \frac{1+0}{1-0} = 1.0 \implies Z = Z_0$$</p>
+<p class='my-2 leading-relaxed'>因為反射為 0，所以：</p>
+<p class='my-2 leading-relaxed'>$$\text{VSWR} = 1.0$$</p>
+<p class='my-2 leading-relaxed'>這說明圓圖中心點代表<strong>完美匹配狀態</strong>，阻抗等於系統特性阻抗。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="45" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 45</span>
+            <h3 class="question-title">開路點在地標圓圖上的定位</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在史密斯圓圖上，開路地標點（$Z_L = \infty$）定位在圓圖的哪個幾何邊界位置？求其反射係數 $\Gamma$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(45)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-45" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>當 $z \to \infty$ 時：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma = \lim_{z \to \infty} \frac{z-1}{z+1} = 1.0 \angle 0^\circ = 1 + j0$$</p>
+<p class='my-2 leading-relaxed'>在史密斯圓圖上，該點位於<strong>最右側頂點</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="46" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 46</span>
+            <h3 class="question-title">短路點在地標圓圖上的定位</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>同理，短路地標點（$Z_L = 0$）定位在圓圖的哪個幾何邊界位置？求其反射係數 $\Gamma$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(46)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-46" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>當 $z = 0$ 時：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma = \frac{0-1}{0+1} = -1.0 = 1.0 \angle 180^\circ$$</p>
+<p class='my-2 leading-relaxed'>在史密斯圓圖上，該點位於<strong>最左側頂點</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="47" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 47</span>
+            <h3 class="question-title">歸一化阻抗在圓圖上的落點</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知特性阻抗 $Z_0 = 50\,\Omega$，負載阻抗 $Z_L = 25 - j 50\,\Omega$。求其在史密斯圓圖上的歸一化阻抗落點座標 $z_L$，並說明其位於圓圖的哪個象限。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(47)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-47" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>歸一化阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$z_L = \frac{Z_L}{Z_0} = \frac{25 - j50}{50} = 0.5 - j 1.0$$</p>
+<p class='my-2 leading-relaxed'>常數電阻分量 $r = 0.5$，常數電抗分量 $x = -1.0$。</p>
+<p class='my-2 leading-relaxed'>因為電抗為負數，該阻抗點位於史密斯圓圖的<strong>下半圓（容性電抗區）</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="48" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 48</span>
+            <h3 class="question-title">史密斯圓圖阻抗點到導納點的 180 度旋轉證明</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>證明在史密斯圓圖上，若要將歸一化阻抗點 $z$ 轉換為歸一化導納點 $y$，只需將反射係數複平面上的對應點繞幾何中心旋轉 $180^\circ$（即取共軛對角投影）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(48)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-48" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>阻抗與反射係數關係為：</p>
+<p class='my-2 leading-relaxed'>$$z = \frac{1+\Gamma}{1-\Gamma}$$</p>
+<p class='my-2 leading-relaxed'>導納是阻抗的倒數：</p>
+<p class='my-2 leading-relaxed'>$$y = \frac{1}{z} = \frac{1-\Gamma}{1+\Gamma}$$</p>
+<p class='my-2 leading-relaxed'>如果我們將反射係數 $\Gamma$ 旋轉 $180^\circ$，即令 $\Gamma' = -\Gamma$：</p>
+<p class='my-2 leading-relaxed'>$$z' = \frac{1+\Gamma'}{1-\Gamma'} = \frac{1-\Gamma}{1+\Gamma} = y$$</p>
+<p class='my-2 leading-relaxed'>這在數學上精確證明了，繞中心點旋轉 $180^\circ$（反射係數變負）對應的阻抗值，在數值上恰好等於原阻抗點的導納值！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="49" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 49</span>
+            <h3 class="question-title">串聯電容在圓圖上的軌跡流向</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>當我們在一個阻抗元件上<strong>串聯一個無損電容</strong>時，其阻抗點在史密斯圓圖上將沿著什麼軌跡滑動？滑動方向是順時針還是逆時針？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(49)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-49" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>串聯電容的阻抗為 $Z_C = -j \frac{1}{\omega C}$。</p>
+<p class='my-2 leading-relaxed'>串聯後的輸入阻抗為 $Z_{in} = Z_L - j\frac{1}{\omega C}$。</p>
+<p class='my-2 leading-relaxed'>歸一化形式下：</p>
+<p class='my-2 leading-relaxed'>$$z_{in} = r_L + j\left(x_L - \frac{1}{\omega C Z_0}\right)$$</p>
+<p class='my-2 leading-relaxed'>因為實部 $r_L$ 保持恆定不變，僅有虛部減少。因此，阻抗點將沿著<strong>常數電阻圓 $r = r_L$</strong> 向下移動，移動方向為<strong>逆時針方向</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="50" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 50</span>
+            <h3 class="question-title">串聯電感在圓圖上的軌跡流向</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>同理，當<strong>串聯一個無損電感</strong>時，阻抗點在圓圖上將沿著什麼軌跡向哪個方向滑動？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(50)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-50" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>串聯電感阻抗為 $Z_L = +j\omega L$。</p>
+<p class='my-2 leading-relaxed'>歸一化形式下：</p>
+<p class='my-2 leading-relaxed'>$$z_{in} = r_L + j(x_L + \frac{\omega L}{Z_0})$$</p>
+<p class='my-2 leading-relaxed'>實部不變，虛部增加。因此，阻抗點將沿著<strong>常數電阻圓 $r = r_L$</strong> 向上移動，移動方向為<strong>順時針方向</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="51" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 51</span>
+            <h3 class="question-title">並聯電容在圓圖（導納圓圖）上的軌跡流向</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>當我們在電路上<strong>並聯一個無損電容</strong>時，在導納史密斯圓圖（Y-Chart）上，其狀態點將沿著什麼軌跡滑動？方向為何？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(51)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-51" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>並聯電容的導納為 $Y_C = +j\omega C$。</p>
+<p class='my-2 leading-relaxed'>並聯後的輸入導納為 $y_{in} = g_L + j(b_L + \frac{\omega C}{Y_0})$。</p>
+<p class='my-2 leading-relaxed'>等效電導實部 $g_L$ 恆定不變，電納虛部增加。因此，導納點將沿著<strong>常數電導圓 $g = g_L$</strong> 向上移動，移動方向為<strong>順時針方向</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="52" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 52</span>
+            <h3 class="question-title">並聯電感在圓圖上的軌跡流向</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>同理，在導納圖上，<strong>並聯一個無損電感</strong>會使狀態點沿什麼軌跡向哪個方向滑動？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(52)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-52" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>並聯電感導納為 $Y_L = -j \frac{1}{\omega L}$。</p>
+<p class='my-2 leading-relaxed'>並聯後輸入導納為 $y_{in} = g_L + j(b_L - \frac{1}{\omega L Y_0})$。</p>
+<p class='my-2 leading-relaxed'>電導實部不變，虛部減少。因此，導納點將沿著<strong>常數電導圓 $g = g_L$</strong> 向下移動，移動方向為<strong>逆時針方向</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="53" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 53</span>
+            <h3 class="question-title">WTG (Wavelengths Toward Generator) 的幾何定義</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在史密斯圓圖外圈的刻度上，標有「Wavelengths Toward Generator (向源端波長數)」與「Wavelengths Toward Load (向負載端波長數)」。當我們沿著傳輸線從負載端向源端移動距離 $l$ 時，圓圖上的點應該朝哪個刻度旋轉？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(53)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-53" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>向源端移動距離 $l$（即長度增加），依據反射係數公式 $\Gamma(l) = \Gamma_L e^{-j2\beta l}$，相角角度線性減少。因此，我們必須沿著<strong>「順時針 (Clockwise)」</strong>方向旋轉。史密斯圓圖外圈的 WTG 刻度增加方向就是順時針方向。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="54" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 54</span>
+            <h3 class="question-title">恆定 SWR 圓的幾何意義</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在無損傳輸線上移動時，為什麼阻抗狀態點在史密斯圓圖上的軌跡是一個完美的同心圓（恆定 SWR 圓）？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(54)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-54" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>因為線上反射係數為 $\Gamma(l) = |\Gamma_L| e^{j(\theta_L - 2\beta l)}$。</p>
+<p class='my-2 leading-relaxed'>在移動過程中，反射係數的<strong>模（幅度） $|\Gamma_l| = |\Gamma_L|$ 保持恆定不變</strong>，僅有相位發生旋轉。因為反射係數的模就是點到圓圖中心點的幾何距離，所以該軌跡在反射平面上是一個半徑固定為 $|\Gamma_L|$ 的完美同心圓（圓心在幾何中心）。該圓也被稱為恆定駐波比圓（Constant VSWR Circle）。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="55" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 55</span>
+            <h3 class="question-title">史密斯圓圖上的匹配極限半徑</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>若某一負載阻抗在 $50\,\Omega$ 系統下的 $\text{VSWR} = 2.0$。請在反射複平面上寫出對應的恆定 VSWR 圓的幾何半徑（以單位圓半徑 1 為基準）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(55)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-55" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>首先將 VSWR 轉換為反射係數的模：</p>
+<p class='my-2 leading-relaxed'>$$|\Gamma_L| = \frac{\text{VSWR} - 1}{\text{VSWR} + 1} = \frac{2 - 1}{2 + 1} = \frac{1}{3} \approx 0.333$$</p>
+<p class='my-2 leading-relaxed'>因此，在反射係數平面上，該 VSWR=2 圓的幾何半徑為 $1/3 \approx 0.333$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="56" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 56</span>
+            <h3 class="question-title">串聯單元件匹配法限界</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>若負載阻抗為 $Z_L = 75 + j 0\,\Omega$，我們能否僅通過串聯一個無損電感或電容，將其匹配到 $50\,\Omega$ 的主傳輸線上？請利用史密斯圓圖原理解釋。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(56)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-56" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>歸一化阻抗為 $z_L = 1.5 + j0$。</p>
+<p class='my-2 leading-relaxed'>串聯無損電感或電容時，阻抗點僅能沿著常數電阻圓 $r = 1.5$ 移動。</p>
+<p class='my-2 leading-relaxed'>而匹配目標點是圓圖中心點 $z = 1.0 + j0$（其處於常數電阻圓 $r = 1.0$ 上）。</p>
+<p class='my-2 leading-relaxed'>因為常數電阻圓 $r = 1.5$ 與常數電阻圓 $r = 1.0$ <strong>沒有任何交點</strong>，所以無論串聯多大的電容或電感，都不可能將阻抗點移至 $1.0 + j0$。因此，單個串聯元件無法完成匹配。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="57" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 57</span>
+            <h3 class="question-title">並聯單元件匹配法限界</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>同理，若負載阻抗為 $Z_L = 30 + j 0\,\Omega$，特徵阻抗 $Z_0 = 50\,\Omega$。我們能否僅通過並聯一個無損電感或電容將其完美匹配到 $50\,\Omega$ 上？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(57)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-57" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>歸一化阻抗 $z_L = 30/50 = 0.6$。</p>
+<p class='my-2 leading-relaxed'>對應導納點 $y_L = 1 / 0.6 \approx 1.67 + j0$。</p>
+<p class='my-2 leading-relaxed'>並聯無損電抗元件時，狀態點僅能沿著常數電導圓 $g = 1.67$ 移動。</p>
+<p class='my-2 leading-relaxed'>這與目標匹配導納點 $y = 1.0 + j0$ 所在的常數電導圓 $g = 1.0$ 毫無交點。因此，單個並聯元件也無法完成匹配。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="58" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 58</span>
+            <h3 class="question-title">L型匹配網絡（串聯-並聯）匹配域分析</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在什麼樣的阻抗區域下，我們可以使用「先串聯元件、再並聯元件」的 L 型匹配網絡，將未知負載完美匹配到 $Z_0$ 上？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(58)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-58" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>為了使「先串聯、後並聯」的結構能匹配到中心點 $1+j0$，我們從中心點反向推導：</p>
+<p class='my-2 leading-relaxed'>最終並聯前，導納點必須落於常數電導圓 $g = 1.0$ 上。</p>
+<p class='my-2 leading-relaxed'>將其轉換為阻抗，對應的阻抗點必須落於常數電阻圓 $r = 1.0$ 的內部或特定圓弧上。</p>
+<p class='my-2 leading-relaxed'>經過史密斯圓圖區段分析，當負載阻抗的實部 $R_L > Z_0$（歸一化實部 $r_L > 1.0$）時，必須採用「先並聯、後串聯」的拓撲；當 $R_L < Z_0$（$r_L < 1.0$）時，則必須採用「先串聯、後並聯」的拓撲。這就是 L 型匹配網絡著名的阻抗域劃分規律。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="59" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 59</span>
+            <h3 class="question-title">史密斯圓圖上的 VSWR 圓與 r=1 圓的交點求解</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知線上某點反射係數的模為 $|\Gamma| = 0.5$。若我們沿傳輸線移動，阻抗狀態點將沿著恆定 SWR 圓旋轉。求該圓與常數電阻圓 $r = 1.0$ 的兩個交點處的歸一化阻抗值。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(59)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-59" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>在反射係數平面上，常數電阻圓 $r = 1.0$ 的圓方程為（題 42）：</p>
+<p class='my-2 leading-relaxed'>$$\left( u - 0.5 \right)^2 + v^2 = 0.25$$</p>
+<p class='my-2 leading-relaxed'>恆定 SWR 圓的方程為：</p>
+<p class='my-2 leading-relaxed'>$$u^2 + v^2 = |\Gamma|^2 = 0.25$$</p>
+<p class='my-2 leading-relaxed'>聯立求解交點 $(u, v)$：</p>
+<p class='my-2 leading-relaxed'>將第二式帶入第一式展開：</p>
+<p class='my-2 leading-relaxed'>$$u^2 - u + 0.25 + v^2 = 0.25 \implies (u^2 + v^2) - u = 0 \implies 0.25 - u = 0 \implies u = 0.25$$</p>
+<p class='my-2 leading-relaxed'>代入第二式求 $v$：</p>
+<p class='my-2 leading-relaxed'>$$0.25^2 + v^2 = 0.25 \implies v^2 = 0.25 - 0.0625 = 0.1875 \implies v = \pm\sqrt{0.1875} \approx \pm 0.433$$</p>
+<p class='my-2 leading-relaxed'>得到反射係數交點為 $\Gamma = 0.25 \pm j 0.433$。</p>
+<p class='my-2 leading-relaxed'>轉換為歸一化阻抗 $z = \frac{1+\Gamma}{1-\Gamma}$：</p>
+<ul class='list-disc pl-6 my-2'>
+<li>對於 $\Gamma = 0.25 + j0.433$：</li>
+</ul>
+<p class='my-2 leading-relaxed'>$$z = \frac{1.25 + j0.433}{0.75 - j0.433} = 1.0 + j 1.155$$</p>
+<ul class='list-disc pl-6 my-2'>
+<li>對於 $\Gamma = 0.25 - j0.433$：</li>
+</ul>
+<p class='my-2 leading-relaxed'>$$z = 1.0 - j 1.155$$</p>
+<p class='my-2 leading-relaxed'>這說明這兩個交點處的歸一化阻抗實部恰好為 1.0，虛部分別為 $\pm 1.155$！這在單單依靠傳輸線加並聯電容/電感匹配中極為關鍵。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="60" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 60</span>
+            <h3 class="question-title">利用傳輸線進行單單匹配的長度設計</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>接續題 59。我們有一條 $Z_0 = 50\,\Omega$ 的無損傳輸線，接有負載 $Z_L = 15 - j 20\,\Omega$。請設計一截傳輸線長度 $d$，使其輸入阻抗的實部恰好為 $50\,\Omega$（即歸一化實部 $r = 1.0$）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(60)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-60" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>首先歸一化負載阻抗：$z_L = (15 - j20) / 50 = 0.3 - j 0.4$。</p>
+<p class='my-2 leading-relaxed'>計算負載反射係數：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma_L = \frac{0.3 - j0.4 - 1}{0.3 - j0.4 + 1} = \frac{-0.7 - j0.4}{1.3 - j0.4} = \frac{(-0.7-j0.4)(1.3+j0.4)}{1.69+0.16} = \frac{-0.91 - j0.28 - j0.52 + 0.16}{1.85} = \frac{-0.75 - j0.8}{1.85} \approx -0.405 - j0.432$$</p>
+<p class='my-2 leading-relaxed'>反射係數的模為：</p>
+<p class='my-2 leading-relaxed'>$$|\Gamma_L| = \sqrt{0.405^2 + 0.432^2} \approx 0.592$$</p>
+<p class='my-2 leading-relaxed'>我們需要沿線向源端旋轉，直到阻抗實部為 1.0。這等價於恆定 SWR 圓（半徑為 0.592）與常數電阻圓 $r = 1.0$ 的交點。</p>
+<p class='my-2 leading-relaxed'>使用題 59 的解析聯立方程，此時交點滿足：</p>
+<p class='my-2 leading-relaxed'>$$u = \frac{1 - |\Gamma_L|^2}{2} = \frac{1 - 0.592^2}{2} = \frac{1 - 0.35}{2} = 0.325$$</p>
+<p class='my-2 leading-relaxed'>$$v = \pm\sqrt{|\Gamma_L|^2 - u^2} = \pm\sqrt{0.35 - 0.325^2} = \pm\sqrt{0.35 - 0.1056} = \pm\sqrt{0.2444} \approx \pm 0.494$$</p>
+<p class='my-2 leading-relaxed'>取正虛部交點 $\Gamma = 0.325 + j 0.494 = 0.592 \angle 56.7^\circ$。</p>
+<p class='my-2 leading-relaxed'>已知負載端反射係數 $\Gamma_L \approx 0.592 \angle -133.2^\circ$。</p>
+<p class='my-2 leading-relaxed'>向源端移動旋轉的角度為：</p>
+<p class='my-2 leading-relaxed'>$$\Delta\phi = 56.7^\circ - (-133.2^\circ) = 189.9^\circ = 3.314\text{ rad}$$</p>
+<p class='my-2 leading-relaxed'>因為 $\Delta\phi = 2\beta d = 2 \times \frac{2\pi}{\lambda} d = \frac{4\pi}{\lambda} d$。</p>
+<p class='my-2 leading-relaxed'>$$d = \frac{\Delta\phi}{4\pi} \lambda = \frac{3.314}{4\pi} \lambda \approx 0.264\lambda$$</p>
+<p class='my-2 leading-relaxed'>這說明只要截取長度為 $0.264\lambda$ 的傳輸線，其輸入阻抗的實部就恰好為 $50\,\Omega$！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="61" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 61</span>
+            <h3 class="question-title">負載歸一化電導在雙重圖表上的讀數</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知特性阻抗 $Z_0 = 50\,\Omega$，終端接有並聯匹配電路，其輸入阻抗為 $Z_{in} = 20 + j 10\,\Omega$。請計算其在史密斯導納圓圖上的歸一化電導 $g$ 與電納 $b$。</p>
+<ul class='list-disc pl-6 my-2'>
+<li><strong>解法</strong></li>
+</ul>
+<p class='my-2 leading-relaxed'>首先歸一化阻抗：</p>
+<p class='my-2 leading-relaxed'>$$z_{in} = (20 + j10) / 50 = 0.4 + j 0.2$$</p>
+<p class='my-2 leading-relaxed'>轉換為歸一化導納：</p>
+<p class='my-2 leading-relaxed'>$$y_{in} = \frac{1}{z_{in}} = \frac{1}{0.4 + j0.2} = \frac{0.4 - j0.2}{0.16 + 0.04} = \frac{0.4 - j0.2}{0.2} = 2.0 - j 1.0$$</p>
+<p class='my-2 leading-relaxed'>因此，在導納圓圖上，歸一化電導 $g = 2.0$，歸一化電納 $b = -1.0$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(61)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-61" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="62" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 62</span>
+            <h3 class="question-title">EX 2.2 步驟 1 - 史密斯圓圖負載點精確定位</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在天線手冊經典例題 EX 2.2 中，工作頻率 $f = 2\text{ GHz}$，無損線特徵阻抗 $Z_0 = 50\,\Omega$，接有終端負載 $Z_L = 100 + j 50\,\Omega$。求其歸一化阻抗 $z_L$ 及在圓圖上的極坐標反射係數 $\Gamma_L$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(62)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-62" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>歸一化阻抗：</p>
+<p class='my-2 leading-relaxed'>$$z_L = \frac{100 + j50}{50} = 2.0 + j 1.0$$</p>
+<p class='my-2 leading-relaxed'>反射係數：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma_L = \frac{2+j1 - 1}{2+j1 + 1} = \frac{1+j1}{3+j1} = \frac{(1+j1)(3-j1)}{9+1} = \frac{3 - j1 + j3 + 1}{10} = \frac{4 + j2}{10} = 0.4 + j0.2$$</p>
+<p class='my-2 leading-relaxed'>極坐標形式：</p>
+<p class='my-2 leading-relaxed'>$$|\Gamma_L| = \sqrt{0.4^2 + 0.2^2} = \sqrt{0.2} \approx 0.447$$</p>
+<p class='my-2 leading-relaxed'>$$\theta_L = \text{atan2}(0.2, 0.4) \approx 26.57^\circ$$</p>
+<p class='my-2 leading-relaxed'>反射係數為 $\Gamma_L \approx 0.447 \angle 26.57^\circ$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="63" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 63</span>
+            <h3 class="question-title">EX 2.2 步驟 2 - 駐波比 SWR 圓的幾何繪製</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>利用題 62 中 EX 2.2 的參數，求該傳輸線上電壓駐波比 VSWR 的精密計算值，並說明如何在史密斯圓圖上畫出該恆定 VSWR 圓。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(63)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-63" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>已知 $|\Gamma_L| \approx 0.447$：</p>
+<p class='my-2 leading-relaxed'>$$\text{VSWR} = \frac{1 + 0.447}{1 - 0.447} = \frac{1.447}{0.553} \approx 2.62$$</p>
+<p class='my-2 leading-relaxed'>在史密斯圓圖上，以幾何中心點 $(0,0)$ 為圓心，以中心點到 $z_L = 2.0 + j1.0$ 的距離為半徑，畫出一個發光的同心圓，該圓即為 VSWR = 2.62 恆定駐波比圓。它與實數軸右半側的交點處數值恰好為 $2.62$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="64" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 64</span>
+            <h3 class="question-title">EX 2.2 步驟 3 - 沿傳輸線順時針旋轉做圖</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在 EX 2.2 中，傳輸線長度為 $l = 0.12\lambda$。我們需要求在輸入端處的反射係數 $\Gamma_{in}$。請計算其精密數值。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(64)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-64" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>沿線向源端移動，反射係數角度減少 $2\beta l$。</p>
+<p class='my-2 leading-relaxed'>$$2\beta l = 2 \times 360^\circ \times 0.12 = 86.4^\circ$$</p>
+<p class='my-2 leading-relaxed'>已知負載反射角度為 $\theta_L \approx 26.57^\circ$。</p>
+<p class='my-2 leading-relaxed'>輸入端反射角度為：</p>
+<p class='my-2 leading-relaxed'>$$\theta_{in} = 26.57^\circ - 86.4^\circ = -59.83^\circ$$</p>
+<p class='my-2 leading-relaxed'>反射係數模不變：$|\Gamma_{in}| = |\Gamma_L| \approx 0.447$。</p>
+<p class='my-2 leading-relaxed'>因此輸入端反射係數為：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma_{in} \approx 0.447 \angle -59.83^\circ = 0.447(\cos(-59.83^\circ) + j\sin(-59.83^\circ)) \approx 0.225 - j 0.386$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="65" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 65</span>
+            <h3 class="question-title">EX 2.2 步驟 4 - 輸入阻抗精密計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>利用題 64 中得到的輸入端反射係數 $\Gamma_{in} \approx 0.225 - j 0.386$，精確求出該輸入端的歸一化阻抗 $z_{in}$ 與實際輸入阻抗 $Z_{in}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(65)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-65" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>$$z_{in} = \frac{1+\Gamma_{in}}{1-\Gamma_{in}} = \frac{1.225 - j0.386}{0.775 + j0.386}$$</p>
+<p class='my-2 leading-relaxed'>複數除法：</p>
+<p class='my-2 leading-relaxed'>$$z_{in} = \frac{(1.225 - j0.386)(0.775 - j0.386)}{0.775^2 + 0.386^2} = \frac{0.9494 - j0.4729 - j0.2992 - 0.149}{0.6006 + 0.149} = \frac{0.8004 - j0.7721}{0.7496} \approx 1.068 - j 1.030$$</p>
+<p class='my-2 leading-relaxed'>實際輸入阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = Z_0 \times z_{in} = 50 \times (1.068 - j1.030) \approx 53.4 - j 51.5\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="66" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 66</span>
+            <h3 class="question-title">EX 2.2 步驟 5 - 對角投影法直讀輸入導納</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在 EX 2.2 中，若要直接求取該輸入端點的輸入導納 $Y_{in}$，請利用反射係數的角度反轉關係，精密求出 $y_{in}$ 與 $Y_{in}$ 的數值。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(66)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-66" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>輸入端導納對應的反射係數為 $\Gamma_{in}' = -\Gamma_{in} \approx -0.225 + j 0.386 = 0.447 \angle 120.17^\circ$。</p>
+<p class='my-2 leading-relaxed'>帶入導納變換：</p>
+<p class='my-2 leading-relaxed'>$$y_{in} = \frac{1+\Gamma_{in}'}{1-\Gamma_{in}'} = \frac{0.775 + j0.386}{1.225 - j0.386} = \frac{(0.775+j0.386)(1.225+j0.386)}{1.225^2 + 0.386^2} \approx \frac{0.9494 + j0.2992 + j0.4729 - 0.149}{1.5 + 0.149} \approx \frac{0.8004 + j0.7721}{1.649} \approx 0.485 + j 0.468$$</p>
+<p class='my-2 leading-relaxed'>實際輸入導納為：</p>
+<p class='my-2 leading-relaxed'>$$Y_{in} = \frac{y_{in}}{Z_0} = \frac{0.485 + j0.468}{50} \approx 0.0097 + j 0.0094\text{ S} = 9.7 + j 9.4\text{ mS}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="67" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 67</span>
+            <h3 class="question-title">EX 2.3 串聯電抗元件匹配幾何軌跡</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在例題 EX 2.3 中，負載歸一化阻抗為 $z_L = 0.3 - j 0.4$。第一步沿著無損線移動 $0.264\lambda$ 長度後，阻抗點落於 $z_1 = 1.0 + j 1.155$（如題 60 所求）。現在，我們需要在輸入端串聯一個電容，將其完美匹配到 $50\,\Omega$ 主線上。求該串聯電容在 $f = 2\text{ GHz}$ 下的電容量 $C$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(67)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-67" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>已知當前阻抗為 $z_1 = 1.0 + j 1.155$。</p>
+<p class='my-2 leading-relaxed'>我們的匹配目標是 $z_{in} = 1.0 + j0$。</p>
+<p class='my-2 leading-relaxed'>串聯元件的歸一化電抗 $j x_C$ 必須滿足：</p>
+<p class='my-2 leading-relaxed'>$$z_1 + j x_C = z_{in} \implies 1.0 + j1.155 + j x_C = 1.0 + j0 \implies x_C = -1.155$$</p>
+<p class='my-2 leading-relaxed'>這是一個負電抗，代表需要串聯電容！</p>
+<p class='my-2 leading-relaxed'>實際電抗值為：</p>
+<p class='my-2 leading-relaxed'>$$X_C = Z_0 \times x_C = 50 \times (-1.155) = -57.75\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>依據電容電抗公式：</p>
+<p class='my-2 leading-relaxed'>$$-\frac{1}{2\pi f C} = -57.75 \implies C = \frac{1}{2\pi \times 2 \times 10^9 \times 57.75} = \frac{1}{7.257 \times 10^{11}} \approx 1.38 \times 10^{-12}\text{ F} = 1.38\text{ pF}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="68" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 68</span>
+            <h3 class="question-title">複數阻抗隨頻率變化軌跡（串聯 R-C 掃描）</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一個由 $R = 50\,\Omega$ 與 $C = 1.59\text{ pF}$ 組成的串聯 R-C 電路。當工作頻率 $f$ 從 $1\text{ GHz}$ 掃描到 $4\text{ GHz}$ 時，請描述其歸一化阻抗 $z(f)$ 在史密斯圓圖上的幾何變化軌跡。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(68)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-68" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>串聯 R-C 的總阻抗為 $Z(f) = R - j\frac{1}{2\pi f C}$。</p>
+<p class='my-2 leading-relaxed'>歸一化特徵阻抗設為 $Z_0 = 50\,\Omega$。</p>
+<p class='my-2 leading-relaxed'>$$z(f) = \frac{50}{50} - j\frac{1}{2\pi f \times 1.59 \times 10^{-12} \times 50} = 1.0 - j \frac{2.0 \times 10^9}{f}$$</p>
+<ul class='list-disc pl-6 my-2'>
+<li>當 $f = 1\text{ GHz}$ 時：$z = 1.0 - j2.0$。</li>
+<li>當 $f = 2\text{ GHz}$ 時：$z = 1.0 - j1.0$。</li>
+<li>當 $f = 4\text{ GHz}$ 時：$z = 1.0 - j0.5$。</li>
+</ul>
+<p class='my-2 leading-relaxed'>該軌跡的實部始終固定為 1.0。因此，在史密斯圓圖上，阻抗點將沿著<strong>常數電阻圓 $r = 1.0$</strong> 移動，且隨著頻率 $f$ 升高，虛部負電抗逐漸縮小，點向著實軸（中心匹配點）方向<strong>順時針滑動</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="69" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 69</span>
+            <h3 class="question-title">複數導納隨頻率變化軌跡（並聯 R-L 掃描）</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一個由 $R = 50\,\Omega$ 與 $L = 3.98\text{ nH}$ 組成的並聯 R-L 電路。當頻率 $f$ 從 $1\text{ GHz}$ 掃描到 $4\text{ GHz}$ 時，求其在導納史密斯圓圖上的歸一化導納軌跡流向。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(69)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-69" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>並聯 R-L 的輸入導納為 $Y(f) = \frac{1}{R} - j\frac{1}{2\pi f L}$。</p>
+<p class='my-2 leading-relaxed'>歸一化形式下（$Y_0 = 1/50 = 0.02\text{ S}$）：</p>
+<p class='my-2 leading-relaxed'>$$y(f) = \frac{Y(f)}{Y_0} = \frac{0.02 - j\frac{1}{2\pi f \times 3.98 \times 10^{-9}}}{0.02} = 1.0 - j \frac{2.0 \times 10^9}{f}$$</p>
+<p class='my-2 leading-relaxed'>實部電導恆定為 1.0。因此，在導納圓圖上，狀態點將沿著<strong>常數電導圓 $g = 1.0$</strong> 移動。隨著頻率 $f$ 上升，感性電納虛部減小，導納點朝著實數軸方向<strong>順時針向上滑動</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="70" data-section="sec3">
+        <div class="card-header">
+            <span class="badge badge-sec3">題號 70</span>
+            <h3 class="question-title">EX 2.4 四元件並串聯網絡 Step 1 歸一化</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在四元件複合匹配網絡例題 EX 2.4 中，系統阻抗 $Z_0 = 50\,\Omega$，第一個串聯電感為 $L_1 = 12.1\text{ nH}$。在工作頻率 $f = 1\text{ GHz}$ 下，求該電感的歸一化阻抗值。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(70)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-70" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>電感的實際阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$Z_{L1} = j\omega L_1 = j (2\pi \times 10^9) \times 12.1 \times 10^{-9} = j 76.026\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>歸一化阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$z_{L1} = \frac{Z_{L1}}{Z_0} = \frac{j 76.026}{50} \approx +j 1.52$$</p>
+
+<p class='my-2 leading-relaxed'>---</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="71" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 71</span>
+            <h3 class="question-title">有損傳輸線時間平均功率流</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>有損傳輸線上沿 $+z$ 向傳播的行波電壓為 $V(z) = V_0^+ e^{-\alpha z} e^{-j\beta z}$，特徵阻抗假設為實數 $Z_0$。請推導出線上通過橫截面的時間平均功率流 $P_{av}(z)$ 隨距離 $z$ 的分貝衰減規律。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(71)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-71" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>時間平均功率流公式為：</p>
+<p class='my-2 leading-relaxed'>$$P_{av}(z) = \frac{1}{2} \text{Re}(V(z) \cdot I^*(z)) = \frac{1}{2} \text{Re}\left( V_0^+ e^{-\alpha z} e^{-j\beta z} \cdot \frac{V_0^{+*}}{Z_0} e^{-\alpha z} e^{+j\beta z} \right) = \frac{|V_0^+|^2}{2Z_0} e^{-2\alpha z}$$</p>
+<p class='my-2 leading-relaxed'>這說明有損行波的有功功率隨傳播距離呈指數級衰減，衰減因子為 $e^{-2\alpha z}$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="72" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 72</span>
+            <h3 class="question-title">鏈路插入損耗分貝計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>射頻饋線長度 $l = 20\text{ m}$，已知其單位長度衰減常數為 $\alpha = 0.03\text{ Np/m}$。請計算該傳輸段的總插入損耗 $\text{IL}$（以分貝 dB 表示）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(72)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-72" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>尼培（Np）與分貝（dB）的轉換關係為：</p>
+<p class='my-2 leading-relaxed'>$$1\text{ Np} \approx 8.686\text{ dB}$$</p>
+<p class='my-2 leading-relaxed'>因此，單位長度分貝衰減率為：</p>
+<p class='my-2 leading-relaxed'>$$\alpha_{dB} = 8.686 \times \alpha = 8.686 \times 0.03 \approx 0.2606\text{ dB/m}$$</p>
+<p class='my-2 leading-relaxed'>總長度 $20\text{ m}$ 的插入損耗為：</p>
+<p class='my-2 leading-relaxed'>$$\text{IL (dB)} = \alpha_{dB} \times l = 0.2606 \times 20 \approx 5.21\text{ dB}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="73" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 73</span>
+            <h3 class="question-title">趨膚深度精密求解</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>高頻電路板上蝕刻有純銅導線（電導率 $\sigma = 5.8 \times 10^7\text{ S/m}$，磁導率 $\mu \approx \mu_0 = 4\pi \times 10^{-7}\text{ H/m}$）。在工作頻率 $f = 2.5\text{ GHz}$ 下，求銅導線內部的電流趨膚深度 $\delta_s$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(73)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-73" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>趨膚深度公式為：</p>
+<p class='my-2 leading-relaxed'>$$\delta_s = \frac{1}{\sqrt{\pi f \mu \sigma}}$$</p>
+<p class='my-2 leading-relaxed'>帶入數值：</p>
+<p class='my-2 leading-relaxed'>$$\delta_s = \frac{1}{\sqrt{\pi \times 2.5 \times 10^9 \times 4\pi \times 10^{-7} \times 5.8 \times 10^7}} = \frac{1}{\sqrt{5.724 \times 10^{11}}} = \frac{1}{756571} \approx 1.32 \times 10^{-6}\text{ m} = 1.32\text{ μm}$$</p>
+<p class='my-2 leading-relaxed'>這說明在高頻下，銅導線的電流僅集中在表面極薄的 $1.32\text{ μm}$ 薄層內傳輸！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="74" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 74</span>
+            <h3 class="question-title">銅導體高頻表面電阻 Rs 計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>利用題 73 中求得的趨膚深度 $\delta_s = 1.32\text{ μm}$，求該銅導體在 $2.5\text{ GHz}$ 下的表面阻抗 $R_s$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(74)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-74" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>表面電阻為：</p>
+<p class='my-2 leading-relaxed'>$$R_s = \frac{1}{\sigma \delta_s}$$</p>
+<p class='my-2 leading-relaxed'>帶入 $\sigma = 5.8 \times 10^7$：</p>
+<p class='my-2 leading-relaxed'>$$R_s = \frac{1}{5.8 \times 10^7 \times 1.32 \times 10^{-6}} = \frac{1}{76.56} \approx 0.0131\,\Omega/\text{sq}$$</p>
+<p class='my-2 leading-relaxed'>這說明該高頻表面電阻為 $13.1\text{ m}\Omega/\text{sq}$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="75" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 75</span>
+            <h3 class="question-title">介電常數對平面傳輸線輻射場約束規律</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>為什麼在 PCB 平面微帶線設計中，使用高相對介電常數（例如陶瓷基板 $\varepsilon_r = 10.2$）的材料能極大抑制空間場洩漏與相鄰線路的電磁串擾（Crosstalk）？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(75)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-75" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>因為電磁場在不同介質邊界傳播時，介電常數高的介質對電場線具有極強的約束拉拽作用。當基底 $\varepsilon_r$ 很高時，從頂部金屬條射出的電場線在邊界處會發生嚴重的向下彎折，幾乎百分百被「鎖定」約束在金屬正下方的介質基板中，極少有邊緣電場逸出到上方的空氣中。這極大地減少了空間輻射漏電與對相鄰導線的空間耦合雜訊。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="76" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 76</span>
+            <h3 class="question-title">微帶線有效介電常數限界證明</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>證明平面微帶線（MSL）的有效介電常數 $\varepsilon_{eff}$ 必定嚴格限制在以下區間之內：$\frac{\varepsilon_r + 1}{2} < \varepsilon_{eff} < \varepsilon_r$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(76)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-76" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>微帶線上方為空氣（$\varepsilon_{r0} = 1.0$），下方為基底介質（$\varepsilon_r$）。有效介電常數是兩者混合的等效值。</p>
+<ul class='list-disc pl-6 my-2'>
+<li>當微帶線極窄時 ($w/h \to 0$)，電磁場在空氣與介質中各分佈一半，此時等效介電常數達到極小值：</li>
+</ul>
+<p class='my-2 leading-relaxed'>$$\varepsilon_{eff} \approx \frac{\varepsilon_r + 1}{2}$$</p>
+<ul class='list-disc pl-6 my-2'>
+<li>當微帶線極寬時 ($w/h \to \infty$)，電磁場幾乎百分之百被鎖在導線正下方的介質中，空氣漏場歸零，此時達到極大值：</li>
+</ul>
+<p class='my-2 leading-relaxed'>$$\varepsilon_{eff} \approx \varepsilon_r$$</p>
+<p class='my-2 leading-relaxed'>因此，對於任何實際幾何尺寸的微帶線，其有效介電常數都必須介於兩者之間：</p>
+<p class='my-2 leading-relaxed'>$$\frac{\varepsilon_r + 1}{2} < \varepsilon_{eff} < \varepsilon_r$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="77" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 77</span>
+            <h3 class="question-title">FR4 基板微帶線波長縮水與相速度計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>某微帶線採用 FR4 基底 ($\varepsilon_r = 4.4$)，經精密計算其有效介電常數為 $\varepsilon_{eff} = 3.25$。求此微帶線在工作頻率 $f = 2\text{ GHz}$ 下的相速度 $v_p$ 與導波波長 $\lambda_g$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(77)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-77" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>相速度：</p>
+<p class='my-2 leading-relaxed'>$$v_p = \frac{c_0}{\sqrt{\varepsilon_{eff}}} = \frac{3 \times 10^8}{\sqrt{3.25}} = \frac{3 \times 10^8}{1.803} \approx 1.664 \times 10^8\text{ m/s}$$</p>
+<p class='my-2 leading-relaxed'>(約為真空光速的 $55.5\%$)。</p>
+<p class='my-2 leading-relaxed'>導波波長：</p>
+<p class='my-2 leading-relaxed'>$$\lambda_g = \frac{v_p}{f} = \frac{1.664 \times 10^8}{2 \times 10^9} = 0.0832\text{ m} = 8.32\text{ cm}$$</p>
+<p class='my-2 leading-relaxed'>而真空波長為 $\lambda_0 = 3e8 / 2e9 = 15\text{ cm}$。這說明波長壓縮了約 $44.5\%$。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="78" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 78</span>
+            <h3 class="question-title">微帶線經驗公式窄線分析計算 (w/h <= 1)</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知 FR4 基底微帶線的相對介電常數 $\varepsilon_r = 4.4$，基底高度 $h = 0.8\text{ mm}$，金屬線寬 $w = 0.4\text{ mm}$。請利用 Page 122 窄線分析公式，精確計算其有效介電常數 $\varepsilon_{eff}$ 與特性阻抗 $Z_0$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(78)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-78" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>幾何寬高比 $u = w/h = 0.4 / 0.8 = 0.5$。</p>
+<p class='my-2 leading-relaxed'>因為 $u = 0.5 \le 1.0$，滿足窄線分支條件。</p>
+<p class='my-2 leading-relaxed'>計算有效介電常數：</p>
+<p class='my-2 leading-relaxed'>$$\varepsilon_{eff} = \frac{\varepsilon_r + 1}{2} + \frac{\varepsilon_r - 1}{2} \left[ \left(1 + 12\frac{h}{w}\right)^{-0.5} + 0.04 \left(1 - \frac{w}{h}\right)^2 \right]$$</p>
+<p class='my-2 leading-relaxed'>帶入 $\varepsilon_r = 4.4$，$h/w = 2.0$，$w/h = 0.5$：</p>
+<p class='my-2 leading-relaxed'>$$\varepsilon_{eff} = 2.7 + 1.7 \left[ (1 + 24)^{-0.5} + 0.04 (1 - 0.5)^2 \right]$$</p>
+<p class='my-2 leading-relaxed'>$$(25)^{-0.5} = \frac{1}{5} = 0.2$$</p>
+<p class='my-2 leading-relaxed'>$$0.04 \times 0.25 = 0.01$$</p>
+<p class='my-2 leading-relaxed'>$$\varepsilon_{eff} = 2.7 + 1.7 \times [0.2 + 0.01] = 2.7 + 1.7 \times 0.21 = 2.7 + 0.357 = 3.057$$</p>
+<p class='my-2 leading-relaxed'>計算特性阻抗：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = \frac{60}{\sqrt{\varepsilon_{eff}}} \ln\left( 8\frac{h}{w} + 0.25\frac{w}{h} \right)$$</p>
+<p class='my-2 leading-relaxed'>帶入數值：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = \frac{60}{\sqrt{3.057}} \ln(8 \times 2.0 + 0.25 \times 0.5) = \frac{60}{1.7484} \ln(16 + 0.125) = 34.317 \times \ln(16.125) = 34.317 \times 2.780 = 95.4\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="79" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 79</span>
+            <h3 class="question-title">微帶線經驗公式寬線分析計算 (w/h >= 1)</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知 FR4 微帶線的相對介電常數 $\varepsilon_r = 4.4$，基底高度 $h = 0.6\text{ mm}$，金屬線寬 $w = 1.2\text{ mm}$。請利用 Page 122 寬線分析公式，精確計算其有效介電常數 $\varepsilon_{eff}$ 與特性阻抗 $Z_0$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(79)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-79" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>幾何比 $u = w/h = 1.2 / 0.6 = 2.0$。</p>
+<p class='my-2 leading-relaxed'>因為 $u = 2.0 \ge 1.0$，滿足寬線分支條件。</p>
+<p class='my-2 leading-relaxed'>計算有效介電常數：</p>
+<p class='my-2 leading-relaxed'>$$\varepsilon_{eff} = \frac{\varepsilon_r + 1}{2} + \frac{\varepsilon_r - 1}{2} \left(1 + 12\frac{h}{w}\right)^{-0.5}$$</p>
+<p class='my-2 leading-relaxed'>帶入 $h/w = 1/2 = 0.5$：</p>
+<p class='my-2 leading-relaxed'>$$\varepsilon_{eff} = 2.7 + 1.7 \times (1 + 6)^{-0.5} = 2.7 + 1.7 \times (7)^{-0.5} = 2.7 + 1.7 \times 0.3780 = 2.7 + 0.6425 = 3.343$$</p>
+<p class='my-2 leading-relaxed'>計算特性阻抗：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = \frac{120\pi}{\sqrt{\varepsilon_{eff}} \left[ \frac{w}{h} + 1.393 + 0.667 \ln\left(\frac{w}{h} + 1.444\right) \right]}$$</p>
+<p class='my-2 leading-relaxed'>帶入分母中括號部分：</p>
+<p class='my-2 leading-relaxed'>$$\text{Den} = 2.0 + 1.393 + 0.667 \ln(2.0 + 1.444) = 3.393 + 0.667 \ln(3.444) = 3.393 + 0.667 \times 1.2366 = 3.393 + 0.8248 = 4.2178$$</p>
+<p class='my-2 leading-relaxed'>特性阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$Z_0 = \frac{376.99}{1.8284 \times 4.2178} = \frac{376.99}{7.712} \approx 48.9\,\Omega$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="80" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 80</span>
+            <h3 class="question-title">微帶線經驗設計合成計算 (w/h < 2)</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>我們需要設計一條特性阻抗為 $Z_0 = 65\,\Omega$ 的微帶線。選用 FR4 介質基板（$\varepsilon_r = 4.4$），其高度 $h = 0.6\text{ mm}$。請利用 Page 123 窄線合成設計公式，精確反求所需的導線金屬寬度 $w$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(80)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-80" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>首先預估並計算輔助參數 $A$：</p>
+<p class='my-2 leading-relaxed'>$$A = \frac{Z_0}{60} \sqrt{\frac{\varepsilon_r + 1}{2}} + \frac{\varepsilon_r - 1}{\varepsilon_r + 1} \left( 0.23 + \frac{0.11}{\varepsilon_r} \right)$$</p>
+<p class='my-2 leading-relaxed'>帶入數值：</p>
+<p class='my-2 leading-relaxed'>$$A = \frac{65}{60} \sqrt{2.7} + \frac{3.4}{5.4} \left( 0.23 + \frac{0.11}{4.4} \right) = 1.0833 \times 1.6432 + 0.6296 \times (0.23 + 0.025) = 1.7801 + 0.6296 \times 0.255 = 1.7801 + 0.1605 = 1.9406$$</p>
+<p class='my-2 leading-relaxed'>計算對應寬高比 $u$：</p>
+<p class='my-2 leading-relaxed'>$$u = \frac{8 e^A}{e^{2A} - 2}$$</p>
+<p class='my-2 leading-relaxed'>已知 $e^A = e^{1.9406} \approx 6.963$。</p>
+<p class='my-2 leading-relaxed'>$$u = \frac{8 \times 6.963}{6.963^2 - 2} = \frac{55.704}{48.483 - 2} = \frac{55.704}{46.483} \approx 1.198$$</p>
+<p class='my-2 leading-relaxed'>因為 $u = 1.198 < 2.0$，判定窄線公式適用。</p>
+<p class='my-2 leading-relaxed'>所需的金屬導線寬度為：</p>
+<p class='my-2 leading-relaxed'>$$w = u \times h = 1.198 \times 0.6\text{ mm} \approx 0.719\text{ mm}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="81" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 81</span>
+            <h3 class="question-title">微帶線高頻輻射損耗與介質損耗解耦</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>有損傳輸線衰減由導體損耗與介質損耗共同決定（$\alpha = \alpha_c + \alpha_d$）。已知在 $1\text{ GHz}$ 下，某微帶線的導體表面電阻為 $R = 2.5\,\Omega\text{/m}$，介質電導為 $G = 1.2\text{ mS/m}$，系統阻抗 $Z_0 = 50\,\Omega$。請計算兩者分別產生的衰減常數 $\alpha_c$ 與 $\alpha_d$（以 Np/m 及 dB/m 表示）。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(81)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-81" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>使用一階泰勒展開解耦公式（題 05）：</p>
+<p class='my-2 leading-relaxed'>導體表面衰減：</p>
+<p class='my-2 leading-relaxed'>$$\alpha_c \approx \frac{R}{2Z_0} = \frac{2.5}{100} = 0.025\text{ Np/m}$$</p>
+<p class='my-2 leading-relaxed'>分貝形式：$\alpha_{c\_dB} = 8.686 \times 0.025 \approx 0.217\text{ dB/m}$。</p>
+<p class='my-2 leading-relaxed'>介質極化衰減：</p>
+<p class='my-2 leading-relaxed'>$$\alpha_d \approx \frac{G Z_0}{2} = \frac{1.2 \times 10^{-3} \times 50}{2} = 0.03\text{ Np/m}$$</p>
+<p class='my-2 leading-relaxed'>分貝形式：$\alpha_{d\_dB} = 8.686 \times 0.03 \approx 0.261\text{ dB/m}$。</p>
+<p class='my-2 leading-relaxed'>總衰減常數為 $\alpha \approx 0.055\text{ Np/m}$（或 $0.478\text{ dB/m}$）。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="82" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 82</span>
+            <h3 class="question-title">有損傳輸線螺旋收縮軌跡的終極極限</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>為什麼有損傳輸線的輸入阻抗軌跡隨線長 $l$ 增加，在史密斯圓圖上不是一個閉合圓，而是一條向內收縮的「阿基米德螺旋線」？當線長 $l \to \infty$ 時，其輸入阻抗的極限值為何？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(82)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-82" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>因為有損傳輸線線上反射係數為 $\Gamma(l) = \Gamma_L e^{-2\alpha l} e^{-j2\beta l}$。</p>
+<p class='my-2 leading-relaxed'>隨著長度 $l$ 增加，衰減項 $e^{-2\alpha l}$ 呈指數級減小，這使點到圓心的幾何距離（即反射係數的模）不斷縮水萎縮，同時相位旋轉，在圖上呈現螺旋收縮。</p>
+<p class='my-2 leading-relaxed'>當長度趨近於無窮大時（$l \to \infty$）：</p>
+<p class='my-2 leading-relaxed'>$$\lim_{l \to \infty} \Gamma(l) = 0$$</p>
+<p class='my-2 leading-relaxed'>此時反射徹底消失，輸入阻抗達到極限值：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = Z_0$$</p>
+<p class='my-2 leading-relaxed'>這說明足夠長的實際有損電纜，其輸入端阻抗完全與其自身的特徵阻抗相同，負載端發生的任何失配反射都無法傳回輸入端。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="83" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 83</span>
+            <h3 class="question-title">玻印廷向量隨傳播距離衰減計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>同軸線內在 $z=0$ 處測得電場強度為 $E(0) = 100\text{ V/m}$，磁場強度為 $H(0) = 2\text{ A/m}$。已知傳輸線的衰減常數為 $\alpha = 0.05\text{ Np/m}$。求在 $z = 10\text{ m}$ 處，玻印廷向量（Poynting Vector）的振幅大小。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(83)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-83" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>玻印廷向量代表功率密度：$\mathbf{S} = \mathbf{E} \times \mathbf{H}$。</p>
+<p class='my-2 leading-relaxed'>在 $z=0$ 處，玻印廷向量振幅為：</p>
+<p class='my-2 leading-relaxed'>$$S(0) = E(0) H(0) = 100 \times 2 = 200\text{ W/m}^2$$</p>
+<p class='my-2 leading-relaxed'>因為電場與磁場均隨距離以 $e^{-\alpha z}$ 衰減，所以 Poynting 向量隨距離以 $e^{-2\alpha z}$ 衰減：</p>
+<p class='my-2 leading-relaxed'>$$S(z) = S(0) e^{-2\alpha z}$$</p>
+<p class='my-2 leading-relaxed'>在 $z = 10\text{ m}$ 處：</p>
+<p class='my-2 leading-relaxed'>$$S(10) = 200 \times e^{-2 \times 0.05 \times 10} = 200 \times e^{-1.0} \approx 200 \times 0.3679 \approx 73.58\text{ W/m}^2$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="84" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 84</span>
+            <h3 class="question-title">有損雙曲正切阻抗公式求解</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一條有損傳輸線特徵阻抗 $Z_0 = 50\,\Omega$，傳播常數為 $\gamma = 0.05 + j 2.0\text{ m}^{-1}$。線長 $l = 2\text{ m}$，接有負載 $Z_L = 0$（短路）。請計算其複數輸入阻抗 $Z_{in}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(84)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-84" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>有損短路阻抗公式為：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = Z_0 \tanh(\gamma l)$$</p>
+<p class='my-2 leading-relaxed'>已知 $\gamma l = (0.05 + j 2.0) \times 2 = 0.1 + j 4.0\text{ rad}$。</p>
+<p class='my-2 leading-relaxed'>利用雙曲正切複數展開式：</p>
+<p class='my-2 leading-relaxed'>$$\tanh(x + jy) = \frac{\tanh x + j \tan y}{1 + j \tanh x \tan y}$$</p>
+<p class='my-2 leading-relaxed'>帶入 $x = 0.1$，$y = 4.0\text{ rad} = 4.0 \times \frac{180}{\pi} \approx 229.18^\circ$。</p>
+<p class='my-2 leading-relaxed'>計算 $\tanh(0.1) \approx 0.09967$。</p>
+<p class='my-2 leading-relaxed'>計算 $\tan(4.0) \approx 1.1578$。</p>
+<p class='my-2 leading-relaxed'>$$\tanh(0.1 + j4.0) = \frac{0.09967 + j 1.1578}{1 + j 0.09967 \times 1.1578} = \frac{0.09967 + j 1.1578}{1 + j 0.1154}$$</p>
+<p class='my-2 leading-relaxed'>複數除法：</p>
+<p class='my-2 leading-relaxed'>$$\tanh(0.1 + j4.0) \approx \frac{(0.09967 + j1.1578)(1 - j0.1154)}{1 + 0.1154^2} \approx \frac{0.09967 - j0.0115 + j1.1578 + 0.1336}{1.0133} \approx \frac{0.2333 + j1.1463}{1.0133} \approx 0.230 + j 1.131$$</p>
+<p class='my-2 leading-relaxed'>實際輸入阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$Z_{in} = 50 \times (0.230 + j 1.131) \approx 11.5 + j 56.65\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>這說明由於損耗存在，原本應該為純虛數的短路輸入抗，現在帶有了 $11.5\,\Omega$ 的等效實部電阻！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="85" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 85</span>
+            <h3 class="question-title">介質波長縮短對天線尺寸影響</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>若某一射頻天線需要在 $2.4\text{ GHz}$ 下實現半波長諧振。在空氣中設計時，其長度大約為 $\lambda_0/2 = 6.25\text{ cm}$。若將其製作在相對介電常數 $\varepsilon_r = 9.8$ 的氧化鋁陶瓷基板上，在忽略邊緣效應下，天線的物理長度應縮小為多少？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(85)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-85" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>在介質基體中，波長受到介質極化壓縮：</p>
+<p class='my-2 leading-relaxed'>$$\lambda = \frac{\lambda_0}{\sqrt{\varepsilon_r}}$$</p>
+<p class='my-2 leading-relaxed'>因此，介質內的半波長為：</p>
+<p class='my-2 leading-relaxed'>$$l_{dipole} = \frac{\lambda}{2} = \frac{\lambda_0}{2\sqrt{\varepsilon_r}} = \frac{6.25}{\sqrt{9.8}} \approx \frac{6.25}{3.13} \approx 2.0\text{ cm}$$</p>
+<p class='my-2 leading-relaxed'>這說明天線的物理尺寸可以縮小至原先的 $32\%$ 左右，這對天線的微型化（Miniaturization）具有極大意義。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="86" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 86</span>
+            <h3 class="question-title">有損波動方程的特徵傳播常數實部與虛部關係</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>有損傳輸線中，已知 $\alpha^2 - \beta^2 = RG - \omega^2 LC$，且 $2\alpha\beta = \omega(RC + LG)$。請精確證明此關係。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(86)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-86" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>已知複數傳播常數定義為 $\gamma = \alpha + j\beta = \sqrt{(R+j\omega L)(G+j\omega C)}$。</p>
+<p class='my-2 leading-relaxed'>對兩邊求平方：</p>
+<p class='my-2 leading-relaxed'>$$\gamma^2 = (\alpha + j\beta)^2 = \alpha^2 - \beta^2 + j 2\alpha\beta$$</p>
+<p class='my-2 leading-relaxed'>同時展開右側根式下乘積：</p>
+<p class='my-2 leading-relaxed'>$$(R+j\omega L)(G+j\omega C) = RG - \omega^2 LC + j\omega (RC + LG)$$</p>
+<p class='my-2 leading-relaxed'>對比等式兩側的實部與虛部，得到：</p>
+<p class='my-2 leading-relaxed'>$$\alpha^2 - \beta^2 = RG - \omega^2 LC$$</p>
+<p class='my-2 leading-relaxed'>$$2\alpha\beta = \omega(RC + LG)$$</p>
+<p class='my-2 leading-relaxed'>證明完畢。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="87" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 87</span>
+            <h3 class="question-title">極致有損駐波包絡線干涉分析</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>當有損傳輸線的衰減極大時，線上向前傳播波與向後反射波乾涉形成的電壓包絡線呈現何種形狀？這與無損傳輸線有何區別？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(87)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-87" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>在無損傳輸線上，電壓最大值與最小值在空間上呈週期性交替，包絡線是<strong>水平的常數極限線</strong>。然而在有損傳輸線上，前進波向右呈指數衰減，反射波向左呈指數衰減。兩者干涉疊加後，電壓包絡線呈現<strong>「向右逐漸收縮變窄」</strong>的鋸齒波浪形，且隨著遠離負載，駐波起伏振幅越來越微弱，最終徹底平息為前進波的指數衰減單調曲線。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="88" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 88</span>
+            <h3 class="question-title">鐵導線天線損耗電阻計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>某天線導線長度 $L = 50\text{ cm}$，直徑 $d = 2\text{ mm}$。選用軟鐵材質（電導率 $\sigma = 1.0 \times 10^7\text{ S/m}$，相對介磁率 $\mu_r = 200$）。在工作頻率 $f = 100\text{ MHz}$ 下，求該鐵線天線的高頻歐姆熱電阻 $R_L$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(88)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-88" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>首先計算趨膚深度 $\delta_s$。磁導率 $\mu = 200 \times 4\pi \times 10^{-7} \approx 2.513 \times 10^{-4}\text{ H/m}$。</p>
+<p class='my-2 leading-relaxed'>$$\delta_s = \frac{1}{\sqrt{\pi \times 10^8 \times 2.513 \times 10^{-4} \times 1.0 \times 10^7}} = \frac{1}{\sqrt{7.896 \times 10^{11}}} \approx 1.125 \times 10^{-6}\text{ m} = 1.125\text{ μm}$$</p>
+<p class='my-2 leading-relaxed'>表面阻抗為：</p>
+<p class='my-2 leading-relaxed'>$$R_s = \frac{1}{\sigma \delta_s} = \frac{1}{10^7 \times 1.125 \times 10^{-6}} \approx 0.0889\,\Omega/\text{sq}$$</p>
+<p class='my-2 leading-relaxed'>天線高頻熱阻為：</p>
+<p class='my-2 leading-relaxed'>$$R_L = \frac{L}{\pi d} R_s = \frac{0.5}{\pi \times 0.002} \times 0.0889 = 79.58 \times 0.0889 \approx 7.07\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>(由於鐵具備高磁導率，其趨膚深度極薄，導致高頻損耗阻值高達 $7.07\,\Omega$！這遠高於同尺寸銅線的電阻)。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="89" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 89</span>
+            <h3 class="question-title">PCB 共面波導 (CPW) 阻抗優勢</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在微波單片積體電路 (MMIC) 中，為什麼共面波導 (CPW) 比微帶線更受青睞？其結構優勢是什麼？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(89)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-89" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>共面波導 (CPW) 的信號線和接地盤都處於介質基板的同一個表面上。這使得在並聯有源器件（如晶體管接地端）時，可以直接在同側進行物理焊接，<strong>免去了穿透介質基板打通孔 (Via Hole) 的繁瑣高難度工藝</strong>。此外，CPW 的高頻色散特性比微帶線更弱，工作頻帶更寬。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="90" data-section="sec4">
+        <div class="card-header">
+            <span class="badge badge-sec4">題號 90</span>
+            <h3 class="question-title">介質極化產生的分佈電導與材料損耗正切的微分關係</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>證明介質損耗電導 $G$ 與頻率 $\omega$ 的一次方呈正比，並給出物理學解釋。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(90)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-90" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>等效電導公式為 $G = \omega C \tan\delta$。因為材料的極化損耗正切值 $\tan\delta$ 在射頻頻段內通常被視為常數，所以電導 $G$ 與角頻率 $\omega = 2\pi f$ 呈<strong>完美線性正比關係</strong>。物理上，這代表頻率越高，電場交變極化方向變化的摩擦頻率越高，介質分子隨電場劇烈扭轉產生的摩擦熱能耗散速率正比增加。</p>
+
+<p class='my-2 leading-relaxed'>---</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="91" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 91</span>
+            <h3 class="question-title">發射天線複數阻抗與輸入電阻</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>某發射天線在端子處測得輸入阻抗為 $Z_A = 73 + j 42.5\,\Omega$。請寫出其輸入電阻 $R_{total}$ 與電抗 $X_A$，並說明這兩個分量的電磁耗散本質。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(91)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-91" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>輸入阻抗 $Z_A = R_{total} + j X_A$。</p>
+<ul class='list-disc pl-6 my-2'>
+<li>輸入電阻為實部：$R_{total} = 73\,\Omega$。它代表有功功率的消耗（包含天線的有用輻射功率與無用發熱損耗）。</li>
+<li>輸入電抗為虛部：$X_A = +42.5\,\Omega$ (為正數，呈感性電抗)。它代表天線在近場中以磁場形式儲存的無功功率，不隨電磁波發射到空間。</li>
+</ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="92" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 92</span>
+            <h3 class="question-title">天線輻射效率計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>接續題 91。若已知天線金屬導體高頻熱損耗阻值為 $R_L = 2.0\,\Omega$。求該天線的輻射電阻 $R_r$ 與<strong>天線輻射效率 $\eta_{rad}$</strong>。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(92)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-92" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>已知總輸入阻抗實部 $R_{total} = R_r + R_L = 73\,\Omega$。</p>
+<p class='my-2 leading-relaxed'>輻射電阻為：</p>
+<p class='my-2 leading-relaxed'>$$R_r = R_{total} - R_L = 73 - 2 = 71\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>天線輻射效率公式為：</p>
+<p class='my-2 leading-relaxed'>$$\eta_{rad} = \frac{R_r}{R_r + R_L} \times 100\% = \frac{71}{73} \times 100\% \approx 97.26\%$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="93" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 93</span>
+            <h3 class="question-title">微小偶極子天線 Rr 隨長度極速退化計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>某微小偶極天線物理總長度 $L = 5\text{ cm}$。在工作頻率 $f = 300\text{ MHz}$ 下，求該短偶極子的輻射電阻 $R_r$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(93)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-93" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>在 $300\text{ MHz}$ 下，自由空間波長為：</p>
+<p class='my-2 leading-relaxed'>$$\lambda_0 = \frac{3 \times 10^8}{3 \times 10^8} = 1.0\text{ m} = 100\text{ cm}$$</p>
+<p class='my-2 leading-relaxed'>天線的電磁長度比值為：</p>
+<p class='my-2 leading-relaxed'>$$\frac{L}{\lambda} = \frac{5}{100} = 0.05$$</p>
+<p class='my-2 leading-relaxed'>這滿足短偶極子（$L/\lambda \le 0.1$）的經驗條件。</p>
+<p class='my-2 leading-relaxed'>帶入短偶極子輻射電阻經驗公式：</p>
+<p class='my-2 leading-relaxed'>$$R_r = 80 \pi^2 \left( \frac{L}{\lambda} \right)^2 = 80 \pi^2 (0.05)^2 = 80 \pi^2 \times 0.0025 = 0.2\pi^2 \approx 1.97\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>這說明由於電磁尺寸太小，該短天線的輻射電阻僅為 $1.97\,\Omega$，匹配難度極大。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="94" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 94</span>
+            <h3 class="question-title">輻射電阻太小引發的熱效率崩潰災難</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>接續題 93。若該短偶極天線採用普通鋼導線製作，其高頻表面熱電阻測得為 $R_L = 1.5\,\Omega$。求此時該天線的輻射效率 $\eta_{rad}$，並說明為什麼短天線的發熱損耗往往極為嚴重。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(94)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-94" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>帶入輻射效率公式：</p>
+<p class='my-2 leading-relaxed'>$$\eta_{rad} = \frac{R_r}{R_r + R_L} = \frac{1.97}{1.97 + 1.5} = \frac{1.97}{3.47} \approx 56.77\%$$</p>
+<p class='my-2 leading-relaxed'>這說明高達 $43.23\%$ 的輸入電能都變成了無用的焦耳熱流失了！這說明短天線（電磁小天線）由於輻射電阻 $R_r$ 本質上極小，即使導體熱阻 $R_L$ 很微弱，兩者也處於相同數量級，導致極高比例的能量被發熱損耗掉，天線輻射效率發生崩潰性下跌。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="95" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 95</span>
+            <h3 class="question-title">天線諧振頻率定義</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>什麼是天線的諧振狀態？此時天線輸入阻抗的虛部 $X_A$ 滿足什麼條件？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(95)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-95" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>天線諧振是指天線近場儲存的平均電場能量與磁場能量恰好相等的狀態。此時天線與前級電路之間沒有無功功率交換，天線輸入電抗虛部<strong>完美歸零</strong>：</p>
+<p class='my-2 leading-relaxed'>$$X_A = 0$$</p>
+<p class='my-2 leading-relaxed'>此時天線的輸入阻抗表現為純電阻 $Z_A = R_r + R_L$。使此條件成立的工作頻率即為天線的諧振頻率。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="96" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 96</span>
+            <h3 class="question-title">天線匹配時的 Return Loss 分貝計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>已知主饋電電纜特性阻抗 $Z_0 = 50\,\Omega$，天線阻抗測得為 $Z_A = 40 + j 10\,\Omega$。請精確計算該天線接頭處的回波損耗 $\text{RL}$（分貝 dB 值）與駐波比 VSWR。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(96)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-96" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>反射係數為：</p>
+<p class='my-2 leading-relaxed'>$$\Gamma_L = \frac{40 + j10 - 50}{40 + j10 + 50} = \frac{-10 + j10}{90 + j10} = \frac{-1 + j1}{9 + j1}$$</p>
+<p class='my-2 leading-relaxed'>反射係數模的平方為：</p>
+<p class='my-2 leading-relaxed'>$$|\Gamma_L|^2 = \frac{(-1)^2 + 1^2}{9^2 + 1^2} = \frac{2}{82} \approx 0.02439$$</p>
+<p class='my-2 leading-relaxed'>$$|\Gamma_L| = \sqrt{0.02439} \approx 0.156$$</p>
+<p class='my-2 leading-relaxed'>計算回波損耗 RL：</p>
+<p class='my-2 leading-relaxed'>$$\text{RL} = -10 \log_{10} |\Gamma_L|^2 = -10 \log_{10}(0.02439) \approx 16.13\text{ dB}$$</p>
+<p class='my-2 leading-relaxed'>計算駐波比 VSWR：</p>
+<p class='my-2 leading-relaxed'>$$\text{VSWR} = \frac{1 + 0.156}{1 - 0.156} = \frac{1.156}{0.844} \approx 1.37$$</p>
+<p class='my-2 leading-relaxed'>(回波損耗高達 $16.13\,\text{dB}$，遠超 $10\,\text{dB}$ 門檻，這說明該天線系統處於極佳的匹配商用狀態！)。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="97" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 97</span>
+            <h3 class="question-title">接收天線的戴維寧感應電壓計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>一根物理長度 $L = 10\text{ cm}$ 的接收短偶極天線，暴露在空間強度為 $E_0 = 5.0\text{ V/m}$、頻率為 $300\text{ MHz}$ 的入射電磁場中。若假設電場方向與天線導線方向完美平行，求該接收天線的戴維寧等效感應源電壓 $V_S$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(97)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-97" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>對於與入射場方向平行的短偶極接收天線，其等效感應源電壓（開路電壓）為：</p>
+<p class='my-2 leading-relaxed'>$$V_S = E_0 \cdot L$$</p>
+<p class='my-2 leading-relaxed'>帶入數值：</p>
+<p class='my-2 leading-relaxed'>$$V_S = 5.0\text{ V/m} \times 0.1\text{ m} = 0.5\text{ V} = 500\text{ mV}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="98" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 98</span>
+            <h3 class="question-title">接收天線等效阻抗互易定理證明</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>射頻工程中的「天線電磁互易性（Electromagnetic Reciprocity）」是指什麼？這對接收天線的戴維寧等效內阻 $Z_A'$ 有何決定性結論？</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(98)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-98" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>天線互易性定理是指：在無源線性同向介質中，天線在發射模式與接收模式下表現出完全相同的電磁收發特徵。</p>
+<p class='my-2 leading-relaxed'>基於互易定理，<strong>接收天線的戴維寧等效內阻 $Z_A'$ 在數值上與其作為發射天線時的輸入阻抗 $Z_A$ 完全相同</strong>：</p>
+<p class='my-2 leading-relaxed'>$$Z_A' = Z_A = (R_r + R_L) + j X_A$$</p>
+<p class='my-2 leading-relaxed'>這極大簡化了接收天線電路的設計，我們可以直接用發射阻抗參數來代表接收內阻。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="99" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 99</span>
+            <h3 class="question-title">接收天線共軛匹配最大功率傳輸計算</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>接續題 97 與題 98。已知接收天線的等效內阻為 $Z_A' = 50 + j 0\,\Omega$（純阻諧振），等效源電壓 $V_S = 0.5\text{ V}$。若要使後級接收機負載阻抗 $Z_T$ 獲得最大接收功率，負載阻抗應設計為多少？求此時負載獲得的最大時間平均功率 $P_{L\_max}$。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(99)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-99" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>依據戴維寧最大功率傳輸定理，負載阻抗必須為天線內阻的<strong>共軛匹配</strong>：</p>
+<p class='my-2 leading-relaxed'>$$Z_T = Z_A'^* = 50 - j0 = 50\,\Omega$$</p>
+<p class='my-2 leading-relaxed'>當共軛匹配成立時，負載獲得的最大時間平均功率為：</p>
+<p class='my-2 leading-relaxed'>$$P_{L\_max} = \frac{|V_S|^2}{8 \text{Re}(Z_A')} = \frac{(0.5)^2}{8 \times 50} = \frac{0.25}{400} = 6.25 \times 10^{-4}\text{ W} = 0.625\text{ mW}$$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div class="question-card" data-num="100" data-section="sec5">
+        <div class="card-header">
+            <span class="badge badge-sec5">題號 100</span>
+            <h3 class="question-title">接收天線能量散射損失（50% 物理極限）</h3>
+        </div>
+        <div class="card-body">
+            <div class="question-desc">
+                <p class='my-2 leading-relaxed'>在題 99 的共軛匹配最大功率傳輸狀態下，請證明：天線接收到的所有空間電磁波能量中，最多僅有 $50\%$ 被送到了負載 $Z_T$ 上，而另外的 $50\%$ 被無可避免地損耗或二次輻射（散射）掉了。</p>
+            </div>
+            <button class="toggle-btn" onclick="toggleSolution(100)">
+                <span class="btn-icon">👁️</span> <span class="btn-text">顯示解題方法</span>
+            </button>
+            <div class="solution-container" id="sol-100" style="max-height: 0px;">
+                <div class="solution-inner">
+                    <h4 class="sol-header">💡 精密解題步驟：</h4>
+                    <div class="sol-body">
+                        <p class='my-2 leading-relaxed'>當負載 $Z_T = Z_A' = 50\,\Omega$ 時，電路中的總電流為：</p>
+<p class='my-2 leading-relaxed'>$$I = \frac{V_S}{Z_A' + Z_T} = \frac{V_S}{50 + 50} = \frac{V_S}{100}\text{ A}$$</p>
+<p class='my-2 leading-relaxed'>接收等效源產生的總時間平均功率為：</p>
+<p class='my-2 leading-relaxed'>$$P_{total} = \frac{1}{2} V_S \cdot I = \frac{1}{2} V_S \cdot \frac{V_S}{100} = \frac{V_S^2}{200}\text{ W}$$</p>
+<p class='my-2 leading-relaxed'>負載獲得的有功功率為：</p>
+<p class='my-2 leading-relaxed'>$$P_{load} = \frac{1}{2} I^2 Z_T = \frac{1}{2} \left(\frac{V_S}{100}\right)^2 \times 50 = \frac{V_S^2}{400}\text{ W}$$</p>
+<p class='my-2 leading-relaxed'>天線內阻（即輻射電阻 $R_r$ 與損耗阻值 $R_L$）上消耗的有功功率為：</p>
+<p class='my-2 leading-relaxed'>$$P_{loss} = \frac{1}{2} I^2 \text{Re}(Z_A') = \frac{1}{2} \left(\frac{V_S}{100}\right)^2 \times 50 = \frac{V_S^2}{400}\text{ W}$$</p>
+<p class='my-2 leading-relaxed'>這說明：</p>
+<p class='my-2 leading-relaxed'>$$P_{load} = P_{loss} = 0.5 P_{total}$$</p>
+<p class='my-2 leading-relaxed'>負載獲得的能量正好是總感應能量的 $50\%$。而另外的 $50\%$ 在天線內阻上耗散。因為內阻包含輻射電阻 $R_r$，這部分有功功率會以「散射電磁波（Scattered wave）」的形式重新輻射回周圍的空間中！這是接收天線理論中著名的<strong>50%接收極限與散射定律</strong>。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+        </main>
+        
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">↑</button>
+
+    <script>
+        let currentSectionFilter = 'all';
+
+        // Toggle solution accordion
+        function toggleSolution(qNum) {
+            const solContainer = document.getElementById(`sol-${qNum}`);
+            const btn = solContainer.previousElementSibling;
+            const btnText = btn.querySelector('.btn-text');
+            const btnIcon = btn.querySelector('.btn-icon');
+            
+            if (solContainer.style.maxHeight === "0px" || !solContainer.style.maxHeight) {
+                // Expand
+                solContainer.style.maxHeight = solContainer.scrollHeight + 100 + "px";
+                btn.classList.add('active');
+                btnText.textContent = "隱藏解題方法";
+                btnIcon.textContent = "🙈";
+                
+                // Trigger MathJax re-render for this card specifically
+                if (window.MathJax) {
+                    MathJax.typesetPromise([solContainer]);
+                }
+            } else {
+                // Collapse
+                solContainer.style.maxHeight = "0px";
+                btn.classList.remove('active');
+                btnText.textContent = "顯示解題方法";
+                btnIcon.textContent = "👁️";
+            }
+        }
+
+        // Toggle all solutions
+        function toggleAllSolutions(show) {
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach(card => {
+                // Only toggle if card is currently visible
+                if (card.style.display !== 'none') {
+                    const qNum = card.getAttribute('data-num');
+                    const solContainer = document.getElementById(`sol-${qNum}`);
+                    const btn = solContainer.previousElementSibling;
+                    const btnText = btn.querySelector('.btn-text');
+                    const btnIcon = btn.querySelector('.btn-icon');
+                    
+                    if (show) {
+                        solContainer.style.maxHeight = solContainer.scrollHeight + 100 + "px";
+                        btn.classList.add('active');
+                        btnText.textContent = "隱藏解題方法";
+                        btnIcon.textContent = "🙈";
+                    } else {
+                        solContainer.style.maxHeight = "0px";
+                        btn.classList.remove('active');
+                        btnText.textContent = "顯示解題方法";
+                        btnIcon.textContent = "👁️";
+                    }
+                }
+            });
+            
+            if (show && window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Filter by section
+        function filterSection(sectionId, btn) {
+            // Update active state of buttons
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            currentSectionFilter = sectionId;
+            
+            const filterStatus = document.getElementById('filter-status');
+            const sectionsMapping = {
+                'all': '全部章節',
+                'sec1': '第一部分：傳輸線理論與波動方程',
+                'sec2': '第二部分：頻域反射、駐波與阻抗變換',
+                'sec3': '第三部分：史密斯圓圖阻抗與導納匹配',
+                'sec4': '第四部分：有損傳輸線、趨膚效應與微帶線',
+                'sec5': '第五部分：天線阻抗、諧振、互易與回波損耗'
+            };
+            filterStatus.textContent = "目前篩選：" + sectionsMapping[sectionId];
+            
+            applyFilterAndSearch();
+        }
+
+        // Search algorithm
+        function handleSearch() {
+            applyFilterAndSearch();
+        }
+
+        function applyFilterAndSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.question-card');
+            let showingCount = 0;
+            
+            cards.forEach(card => {
+                const sec = card.getAttribute('data-section');
+                const num = card.getAttribute('data-num');
+                const title = card.querySelector('.question-title').textContent.toLowerCase();
+                const desc = card.querySelector('.question-desc').textContent.toLowerCase();
+                
+                // Matches section filter?
+                const matchSec = (currentSectionFilter === 'all' || sec === currentSectionFilter);
+                
+                // Matches query?
+                const matchQuery = !query || 
+                                   num.includes(query) || 
+                                   title.includes(query) || 
+                                   desc.includes(query);
+                                   
+                if (matchSec && matchQuery) {
+                    card.style.display = 'block';
+                    showingCount++;
+                } else {
+                    card.style.display = 'none';
+                    // Collapse hidden cards to prevent visual glitch
+                    const solContainer = document.getElementById(`sol-${num}`);
+                    solContainer.style.maxHeight = "0px";
+                    const btn = solContainer.previousElementSibling;
+                    const btnText = btn.querySelector('.btn-text');
+                    const btnIcon = btn.querySelector('.btn-icon');
+                    btn.classList.remove('active');
+                    btnText.textContent = "顯示解題方法";
+                    btnIcon.textContent = "👁️";
+                }
+            });
+            
+            document.getElementById('showing-count').textContent = showingCount;
+            
+            // Show no results banner if 0 matches
+            let noResBanner = document.getElementById('no-results-banner');
+            if (showingCount === 0) {
+                if (!noResBanner) {
+                    noResBanner = document.createElement('div');
+                    noResBanner.id = 'no-results-banner';
+                    noResBanner.className = 'no-results';
+                    noResBanner.innerHTML = '<h3>🔍 未查找到匹配的練習題</h3><p style="margin-top: 0.5rem; color: var(--text-secondary)">嘗試換個關鍵字，例如 "特徵阻抗"、"趨膚效應"、"微帶線" 或特定的題號（如 "15"）。</p>';
+                    document.getElementById('questions-container').appendChild(noResBanner);
+                }
+            } else {
+                if (noResBanner) {
+                    noResBanner.remove();
+                }
+            }
+        }
+
+        // Back to top behavior
+        const backToTopBtn = document.getElementById("backToTopBtn");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.add("visible");
+            } else {
+                backToTopBtn.classList.remove("visible");
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
